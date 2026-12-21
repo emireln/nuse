@@ -50,7 +50,12 @@ create policy configurations_delete on public.configurations
 create policy shares_read on public.configuration_shares
   for select to authenticated using ((select auth.uid()) = owner_id);
 create policy shares_create on public.configuration_shares
-  for insert to authenticated with check ((select auth.uid()) = owner_id);
+  for insert to authenticated with check (
+    (select auth.uid()) = owner_id and exists (
+      select 1 from public.configurations c
+      where c.id = configuration_id and c.owner_id = configuration_shares.owner_id
+    )
+  );
 create policy shares_revoke on public.configuration_shares
   for delete to authenticated using ((select auth.uid()) = owner_id);
 

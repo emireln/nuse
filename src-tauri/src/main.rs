@@ -181,12 +181,20 @@ async fn run_job(app: AppHandle, action: String, ids: Vec<String>) -> Result<(),
 }
 
 #[tauri::command]
-async fn open_compatibility(app: AppHandle) -> Result<(), String> {
+async fn open_compatibility(app: AppHandle, tab: u8) -> Result<(), String> {
+    if !(1..=6).contains(&tab) {
+        return Err("selection".into());
+    }
+    if BUSY.load(Ordering::Acquire) {
+        return Err("busy".into());
+    }
     let path = engine_path(&app)?;
     // The upstream GUI manages its own UAC prompt and process lifecycle.
     powershell()?
         .arg("-File")
         .arg(path)
+        .arg("-NuseTab")
+        .arg(tab.to_string())
         .spawn()
         .map_err(|_| "engine")?;
     Ok(())

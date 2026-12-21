@@ -310,14 +310,15 @@ function Start-WinUtilUserInterface {
             Write-Host "Offline mode detected - Install tab disabled." -ForegroundColor Yellow
 
             # Optionally switch to a different tab if install tab was going to be default
-            Invoke-WPFTab "WPFTab2BT" -Yield  # Switch to Tweaks tab instead
+            $startupTab = if ($sync.NuseStartupTab -eq "WPFTab1BT") { "WPFTab2BT" } else { $sync.NuseStartupTab }
+            Invoke-WPFTab $startupTab -Yield
         }
         else {
             # Online - ensure install tab is enabled
             $sync.WPFTab1BT.IsEnabled = $true
             $sync.WPFTab1BT.Opacity = 1.0
             $sync.WPFTab1BT.ToolTip = $null
-            Invoke-WPFTab "WPFTab1BT" -Yield  # Default to install tab
+            Invoke-WPFTab $sync.NuseStartupTab -Yield
         }
 
         $sync["Form"].Focus()
@@ -562,7 +563,7 @@ Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sy
     if (-not $PARAM_OFFLINE) {
         $sync.BuildingBeforeShow = $true
         try {
-            Measure-WinUtilStep -Scope "UI" -Name "build default tab before show" -ScriptBlock { Invoke-WPFTab "WPFTab1BT" }
+            Measure-WinUtilStep -Scope "UI" -Name "build default tab before show" -ScriptBlock { Invoke-WPFTab $sync.NuseStartupTab }
         } finally {
             $sync.BuildingBeforeShow = $false
         }

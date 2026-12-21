@@ -28,7 +28,7 @@ Set the project's public client settings locally or as GitHub Actions variables.
 - `VITE_NUSE_SUPABASE_URL`
 - `VITE_NUSE_SUPABASE_PUBLISHABLE_KEY`
 
-In Supabase Auth, enable email sign-in, use the email OTP template in `supabase/email-otp.html` for passwordless sign-in, and configure SMTP for delivery outside the project team if needed. Use publishable keys in the app. Keep administrative credentials in your secret manager.
+In Supabase Auth, enable email sign-in and use `supabase/email-otp.html` for both the Confirm sign up and Magic link or OTP templates. Configure SMTP for delivery outside the project team. Use publishable keys in the app. Keep administrative credentials in your secret manager.
 
 ## Releases
 

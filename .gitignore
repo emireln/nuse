@@ -4,6 +4,7 @@ target/
 vendor/winutil/winutil.ps1
 /generated/
 /src-tauri/target/
+/src-tauri/gen/
 .env
 .env.*
 *.env

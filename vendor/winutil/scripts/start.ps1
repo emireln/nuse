@@ -10,7 +10,9 @@ param (
     [string]$Config,
     [ValidateSet("Standard", "Minimal", "Advanced", "")]
     [string]$Preset,
-    [switch]$Offline
+    [switch]$Offline,
+    [ValidateRange(1, 6)]
+    [int]$NuseTab = 1
 )
 
 function Test-WinUtilOwnsFileProcess {
@@ -224,6 +226,7 @@ if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]:
 
 # Variable to sync between runspaces
 $sync = [Hashtable]::Synchronized(@{})
+$sync.NuseStartupTab = "WPFTab${NuseTab}BT"
 $sync.version = "#{replaceme}"
 $sync.IsLocalCompile = "#{islocalcompile}" -eq "true"
 $sync.configs = @{}

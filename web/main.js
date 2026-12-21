@@ -17,6 +17,7 @@ const notice = document.querySelector('#notice');
 const desktop = '__TAURI_INTERNALS__' in window;
 const windowHandle = desktop ? getCurrentWindow() : null;
 const catalogSections = ['apps', 'tweaks', 'features', 'appx'];
+const compatibilityTabs = { apps:1, tweaks:2, features:3, appx:6, tools:3 };
 const itemsById = new Map(catalog.items.map(item => [item.id, item]));
 const supported = ({ kind }) => kind === 'Selection' || kind === 'Toggle';
 const knownIds = new Set(catalog.items.filter(supported).map(item => item.id));
@@ -93,7 +94,8 @@ function renderCatalog(content) {
   const presets = state.section === 'tweaks' ? dropdown(t('presets'),
     Object.keys(catalog.presets).map(name => button('preset', t(name), '', '', `data-value="${esc(name)}"`))) : '';
   const headerAction = state.section === 'apps'
-    ? button('upgrade', t('upgrade'), '', 'quiet', disabled(state.busy))
+    ? `<div class="actions">${button('upgrade', t('upgrade'), '', 'quiet', disabled(state.busy))}
+       ${button('compat', t('details'), 'external', 'quiet')}</div>`
     : button('compat', t('details'), 'external', 'quiet');
   content.innerHTML = `${heading(state.section, headerAction)}
     <div class="controls"><label class="search">${icon('search',16)}
@@ -137,9 +139,9 @@ function refreshStatus() {
 
 function toolsView() {
   return heading('tools', button('logs', t('activity'), '', 'quiet')) + '<div class="group">' +
-    ['toolIso','toolUpdate','toolRepair','toolDns','toolAdvanced'].map(key =>
+    Object.entries({ toolIso:5, toolUpdate:4, toolRepair:3, toolDns:2, toolAdvanced:2 }).map(([key, tab]) =>
       `<div class="row"><span class="item-icon">${icon('tools',15)}</span><span class="item-text">${t(key)}</span>
-      ${button('compat', t('open'), 'external', 'quiet')}</div>`).join('') + '</div>';
+      ${button('compat', t('open'), 'external', 'quiet', `data-value="${tab}"`)}</div>`).join('') + '</div>';
 }
 
 function configurationRows(configurations, remote = false) {
@@ -337,7 +339,9 @@ document.addEventListener('click', async event => {
     if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
     if (['support','releases','logs','compat'].includes(action)) {
       if (!desktop) return action === 'support' ? window.open('https://buymeacoffee.com/emireln', '_blank', 'noopener') : notify('nativeOnly');
-      return await (action === 'compat' ? invoke('open_compatibility') : invoke('open_link', { kind:action }));
+      return await (action === 'compat'
+        ? invoke('open_compatibility', { tab:Number(value ?? compatibilityTabs[state.section] ?? 1) })
+        : invoke('open_link', { kind:action }));
     }
     if (action === 'category') { state.category = value; renderView(); }
     if (action === 'preset') {
