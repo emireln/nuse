@@ -14,7 +14,7 @@ npm run tauri -- dev
 
 ## WinUtil coverage
 
-- Nuse loads the upstream catalogs for applications, tweaks, toggles, Windows features and Store apps. Those selections run through WinUtil's headless workflow.
+- Nuse loads the upstream catalogs for applications, tweaks, toggles, Windows features and Store apps. Applications use WinGet as the current user, with package logs under Activity logs. Other selections use WinUtil's headless workflow.
 - Nuse also supports WinGet uninstall, upgrade-all, presets, and local JSON import/export and saved configurations.
 - The Tools page opens the bundled WinUtil interface for specialized workflows, including Windows Update profiles, ISO and USB creation, DNS, cleanup and repair, advanced controls, undo, and diagnostics. These have the upstream interface and language.
 - The upstream MIT license is in `vendor/winutil/LICENSE`. Engine source travels with the app and is assembled locally at build time. Windows changes can request administrator permission.

@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
@@ -35,7 +36,7 @@ const state = {
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
   selections: new Set(), busy: false, session: null, authMode:'signIn', authEmail:'', remote: [], shares: [],
   sidebarOpen: localStorage.getItem('nuse.sidebar') === null ? !narrowWindow.matches : localStorage.getItem('nuse.sidebar') === 'open',
-  signingOut:false, maximized:false,
+  signingOut:false, maximized:false, packageProgress:null,
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: desktop ? null : fallbackVersion, availableUpdate: null,
 };
@@ -207,7 +208,11 @@ function refreshStatus() {
     button('apply', t(state.busy ? 'slow' : active === selection.length && state.section === 'apps' ? 'install'
       : active === selection.length && state.section === 'appx' ? 'removeStore' : 'apply'), 'arrow', 'primary', disabled(!active || state.busy)),
   ];
-  status.innerHTML = `<output>${active} ${t('selected')}</output><div class="actions">${actions.join('')}</div>`;
+  const progress = state.busy && state.packageProgress;
+  const statusText = progress
+    ? `${progress.index}/${progress.total} · ${label(itemsById.get(progress.id))}`
+    : `${active} ${t('selected')}`;
+  status.innerHTML = `<output aria-live="polite">${esc(statusText)}</output><div class="actions">${actions.join('')}</div>`;
 }
 
 function toolsView() {
@@ -371,6 +376,7 @@ async function execute(action) {
     notify('done');
   } finally {
     state.busy = false;
+    state.packageProgress = null;
     refreshStatus();
   }
 }
@@ -698,6 +704,11 @@ if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
   applyAuthSession(session);
 });
 if (desktop) {
+  listen('nuse-package-progress', ({ payload }) => {
+    if (!state.busy || !itemsById.has(payload.id)) return;
+    state.packageProgress = payload;
+    refreshStatus();
+  }).catch(() => {});
   const syncWindow = () => syncMaximized().catch(() => {});
   syncWindow();
   windowHandle.onResized(syncWindow).catch(() => {});

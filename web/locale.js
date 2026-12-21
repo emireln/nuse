@@ -10,6 +10,7 @@ export const dictionary = {
   done: ['Completed','Concluído'], job: ['The operation reported an error. Check the activity logs.','A operação encontrou um erro. Confira os registros de atividade.'],
   engine: ['The Windows engine could not start.','Não foi possível iniciar o utilitário do Windows.'],
   winget: ['WinGet is unavailable. Install or repair App Installer.','O WinGet está indisponível. Instale ou repare o Instalador de Aplicativo.'],
+  packageFailed: ['Some apps could not be changed. Check the activity logs.','Não foi possível alterar alguns programas. Confira os registros de atividade.'],
   busy: ['An operation is already running.','Já existe uma operação em andamento.'],
   selection: ['Choose supported items first.','Selecione itens compatíveis primeiro.'],
   logs: ['No activity logs yet.','Ainda não há registros de atividade.'], file: ['Could not write the configuration.','Não foi possível gravar a configuração.'],

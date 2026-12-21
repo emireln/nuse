@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod assistant;
+mod packages;
 
 use serde::Deserialize;
 use std::{
@@ -125,12 +126,26 @@ async fn run_job(app: AppHandle, action: String, ids: Vec<String>) -> Result<(),
         let _job = job;
         match action.as_str() {
             "apply" => {
+                let apps: Vec<_> = entries
+                    .iter()
+                    .copied()
+                    .filter(|item| item.section == "apps")
+                    .collect();
+                let engine_ids: Vec<_> = entries
+                    .iter()
+                    .filter(|item| item.section != "apps")
+                    .map(|item| item.id.as_str())
+                    .collect();
+                packages::run(&app, &apps, false)?;
+                if engine_ids.is_empty() {
+                    return Ok(());
+                }
                 let engine = engine_path(&app)?;
                 let mut config = tempfile::Builder::new()
                     .suffix(".json")
                     .tempfile()
                     .map_err(|_| "file")?;
-                let json = serde_json::to_vec(&ids).map_err(|_| "file")?;
+                let json = serde_json::to_vec(&engine_ids).map_err(|_| "file")?;
                 config.write_all(&json).map_err(|_| "file")?;
                 let status = powershell()?
                     .arg("-File")
@@ -144,25 +159,7 @@ async fn run_job(app: AppHandle, action: String, ids: Vec<String>) -> Result<(),
                 }
             }
             "uninstall" => {
-                let mut failed = false;
-                for item in entries {
-                    if let Some(package) = &item.winget {
-                        let status = windows_command("winget.exe")
-                            .args([
-                                "uninstall",
-                                "--id",
-                                package,
-                                "--exact",
-                                "--disable-interactivity",
-                            ])
-                            .status()
-                            .map_err(|_| "winget")?;
-                        failed |= !status.success();
-                    }
-                }
-                if failed {
-                    return Err("job".into());
-                }
+                packages::run(&app, &entries, true)?;
             }
             "upgrade" => {
                 let status = windows_command("winget.exe")
