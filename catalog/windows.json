@@ -1,0 +1,5100 @@
+{
+  "items": [
+    {
+      "id": "WPFInstall1password",
+      "section": "apps",
+      "title": "1Password",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "AgileBits.1Password",
+      "choco": "1password"
+    },
+    {
+      "id": "WPFInstall7zip",
+      "section": "apps",
+      "title": "7-Zip",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "7zip.7zip",
+      "choco": "7zip"
+    },
+    {
+      "id": "WPFInstallabdownloadmanager",
+      "section": "apps",
+      "title": "AB Download Manager",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "amir1376.ABDownloadManager",
+      "choco": "ab-download-manager"
+    },
+    {
+      "id": "WPFInstalladobe",
+      "section": "apps",
+      "title": "Adobe Acrobat Reader",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Adobe.Acrobat.Reader.64-bit",
+      "choco": "adobereader"
+    },
+    {
+      "id": "WPFInstalladvancedip",
+      "section": "apps",
+      "title": "Advanced IP Scanner",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Famatech.AdvancedIPScanner",
+      "choco": "advanced-ip-scanner"
+    },
+    {
+      "id": "WPFInstallaimp",
+      "section": "apps",
+      "title": "AIMP (Music Player)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "AIMP.AIMP",
+      "choco": "aimp"
+    },
+    {
+      "id": "WPFInstallangryipscanner",
+      "section": "apps",
+      "title": "Angry IP Scanner",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "angryziber.AngryIPScanner",
+      "choco": "angryip"
+    },
+    {
+      "id": "WPFInstallanydesk",
+      "section": "apps",
+      "title": "AnyDesk",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "AnyDesk.AnyDesk",
+      "choco": "anydesk"
+    },
+    {
+      "id": "WPFInstallaudacity",
+      "section": "apps",
+      "title": "Audacity",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "Audacity.Audacity",
+      "choco": "audacity"
+    },
+    {
+      "id": "WPFInstallautoruns",
+      "section": "apps",
+      "title": "Autoruns",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.Autoruns",
+      "choco": "autoruns"
+    },
+    {
+      "id": "WPFInstallrdcman",
+      "section": "apps",
+      "title": "RDCMan",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.RDCMan",
+      "choco": "rdcman"
+    },
+    {
+      "id": "WPFInstallautohotkey",
+      "section": "apps",
+      "title": "AutoHotkey",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "AutoHotkey.AutoHotkey",
+      "choco": "autohotkey"
+    },
+    {
+      "id": "WPFInstallbattlenet",
+      "section": "apps",
+      "title": "Battle.net",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Blizzard.BattleNet"
+    },
+    {
+      "id": "WPFInstallbitwarden",
+      "section": "apps",
+      "title": "Bitwarden",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Bitwarden.Bitwarden",
+      "choco": "bitwarden"
+    },
+    {
+      "id": "WPFInstallblender",
+      "section": "apps",
+      "title": "Blender (3D Graphics)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "BlenderFoundation.Blender",
+      "choco": "blender"
+    },
+    {
+      "id": "WPFInstallbrave",
+      "section": "apps",
+      "title": "Brave",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Brave.Brave",
+      "choco": "brave"
+    },
+    {
+      "id": "WPFInstallbruno",
+      "section": "apps",
+      "title": "Bruno",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Bruno.Bruno",
+      "choco": "bruno"
+    },
+    {
+      "id": "WPFInstallbulkcrapuninstaller",
+      "section": "apps",
+      "title": "Bulk Crap Uninstaller",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Klocman.BulkCrapUninstaller",
+      "choco": "bulk-crap-uninstaller"
+    },
+    {
+      "id": "WPFInstallblurautoclicker",
+      "section": "apps",
+      "title": "BlurAutoClicker",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Blur009.BlurAutoClicker"
+    },
+    {
+      "id": "WPFInstallcalibre",
+      "section": "apps",
+      "title": "Calibre",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "calibre.calibre",
+      "choco": "calibre"
+    },
+    {
+      "id": "WPFInstallcemu",
+      "section": "apps",
+      "title": "Cemu",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Cemu.Cemu",
+      "choco": "cemu"
+    },
+    {
+      "id": "WPFInstallchatgpt",
+      "section": "apps",
+      "title": "ChatGPT Desktop",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "msstore:9NT1R1C2HH7J"
+    },
+    {
+      "id": "WPFInstallchatterino",
+      "section": "apps",
+      "title": "Chatterino",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "ChatterinoTeam.Chatterino",
+      "choco": "chatterino"
+    },
+    {
+      "id": "WPFInstallchrome",
+      "section": "apps",
+      "title": "Chrome",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Google.Chrome",
+      "choco": "googlechrome"
+    },
+    {
+      "id": "WPFInstallchromium",
+      "section": "apps",
+      "title": "Chromium",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Hibbiki.Chromium",
+      "choco": "chromium"
+    },
+    {
+      "id": "WPFInstallcinebenchr23",
+      "section": "apps",
+      "title": "Cinebench R23",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Maxon.CinebenchR23"
+    },
+    {
+      "id": "WPFInstallclaude",
+      "section": "apps",
+      "title": "Claude Desktop",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Anthropic.Claude",
+      "choco": "claude"
+    },
+    {
+      "id": "WPFInstallclaude-code",
+      "section": "apps",
+      "title": "Claude Code",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Anthropic.ClaudeCode",
+      "choco": "claude-code"
+    },
+    {
+      "id": "WPFInstallcmake",
+      "section": "apps",
+      "title": "CMake",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Kitware.CMake",
+      "choco": "cmake"
+    },
+    {
+      "id": "WPFInstallcodex",
+      "section": "apps",
+      "title": "Codex",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "OpenAI.Codex",
+      "choco": "codex"
+    },
+    {
+      "id": "WPFInstallcpuz",
+      "section": "apps",
+      "title": "CPU-Z",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "CPUID.CPU-Z",
+      "choco": "cpu-z"
+    },
+    {
+      "id": "WPFInstallcrystaldiskinfo",
+      "section": "apps",
+      "title": "Crystal Disk Info",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "CrystalDewWorld.CrystalDiskInfo",
+      "choco": "crystaldiskinfo"
+    },
+    {
+      "id": "WPFInstallcrystaldiskmark",
+      "section": "apps",
+      "title": "Crystal Disk Mark",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "CrystalDewWorld.CrystalDiskMark",
+      "choco": "crystaldiskmark"
+    },
+    {
+      "id": "WPFInstallcursor",
+      "section": "apps",
+      "title": "Cursor",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Anysphere.Cursor",
+      "choco": "cursoride"
+    },
+    {
+      "id": "WPFInstallddu",
+      "section": "apps",
+      "title": "Display Driver Uninstaller",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Wagnardsoft.DisplayDriverUninstaller",
+      "choco": "ddu"
+    },
+    {
+      "id": "WPFInstalldiscord",
+      "section": "apps",
+      "title": "Discord",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Discord.Discord",
+      "choco": "discord"
+    },
+    {
+      "id": "WPFInstalldismtools",
+      "section": "apps",
+      "title": "DISMTools",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "CodingWondersSoftware.DISMTools.Stable",
+      "choco": "dismtools"
+    },
+    {
+      "id": "WPFInstallntlite",
+      "section": "apps",
+      "title": "NTLite",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Nlitesoft.NTLite",
+      "choco": "ntlite-free"
+    },
+    {
+      "id": "WPFInstalldorion",
+      "section": "apps",
+      "title": "Dorion",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "SpikeHD.Dorion",
+      "choco": "dorion"
+    },
+    {
+      "id": "WPFInstalldockerdesktop",
+      "section": "apps",
+      "title": "Docker Desktop",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Docker.DockerDesktop",
+      "choco": "docker-desktop"
+    },
+    {
+      "id": "WPFInstalldotnet6",
+      "section": "apps",
+      "title": ".NET Desktop Runtime 6",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.DotNet.DesktopRuntime.6",
+      "choco": "dotnet-6.0-runtime"
+    },
+    {
+      "id": "WPFInstalldotnet8",
+      "section": "apps",
+      "title": ".NET Desktop Runtime 8",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.DotNet.DesktopRuntime.8",
+      "choco": "dotnet-8.0-runtime"
+    },
+    {
+      "id": "WPFInstalldotnet9",
+      "section": "apps",
+      "title": ".NET Desktop Runtime 9",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.DotNet.DesktopRuntime.9",
+      "choco": "dotnet-9.0-runtime"
+    },
+    {
+      "id": "WPFInstalldotnet10",
+      "section": "apps",
+      "title": ".NET Desktop Runtime 10",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.DotNet.DesktopRuntime.10",
+      "choco": "dotnet-10.0-runtime"
+    },
+    {
+      "id": "WPFInstalldropbox",
+      "section": "apps",
+      "title": "Dropbox",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Dropbox.Dropbox",
+      "choco": "dropbox"
+    },
+    {
+      "id": "WPFInstallduckduckgo",
+      "section": "apps",
+      "title": "DuckDuckGo",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "DuckDuckGo.DesktopBrowser"
+    },
+    {
+      "id": "WPFInstalleaapp",
+      "section": "apps",
+      "title": "EA App",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "ElectronicArts.EADesktop",
+      "choco": "ea-app"
+    },
+    {
+      "id": "WPFInstalleartrumpet",
+      "section": "apps",
+      "title": "EarTrumpet (Audio)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "File-New-Project.EarTrumpet",
+      "choco": "eartrumpet"
+    },
+    {
+      "id": "WPFInstalledge",
+      "section": "apps",
+      "title": "Edge",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Microsoft.Edge",
+      "choco": "microsoft-edge"
+    },
+    {
+      "id": "WPFInstalles-de",
+      "section": "apps",
+      "title": "EmulationStation Desktop Edition",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "ES-DE.EmulationStation-DE"
+    },
+    {
+      "id": "WPFInstallenteauth",
+      "section": "apps",
+      "title": "Ente Auth",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "ente-io.auth-desktop",
+      "choco": "ente-auth"
+    },
+    {
+      "id": "WPFInstallepicgames",
+      "section": "apps",
+      "title": "Epic Games Launcher",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "EpicGames.EpicGamesLauncher",
+      "choco": "epicgameslauncher"
+    },
+    {
+      "id": "WPFInstallfiles",
+      "section": "apps",
+      "title": "Files",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "FilesCommunity.Files",
+      "choco": "files"
+    },
+    {
+      "id": "WPFInstallfileconverter",
+      "section": "apps",
+      "title": "File Converter",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "AdrienAllard.FileConverter",
+      "choco": "file-converter"
+    },
+    {
+      "id": "WPFInstallfirefox",
+      "section": "apps",
+      "title": "Firefox",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Mozilla.Firefox",
+      "choco": "firefox"
+    },
+    {
+      "id": "WPFInstallfirefoxesr",
+      "section": "apps",
+      "title": "Firefox ESR",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Mozilla.Firefox.ESR",
+      "choco": "FirefoxESR"
+    },
+    {
+      "id": "WPFInstallfloorp",
+      "section": "apps",
+      "title": "Floorp",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Ablaze.Floorp",
+      "choco": "floorp"
+    },
+    {
+      "id": "WPFInstallflux",
+      "section": "apps",
+      "title": "F.lux",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "flux.flux",
+      "choco": "f.lux"
+    },
+    {
+      "id": "WPFInstallfoobar",
+      "section": "apps",
+      "title": "foobar2000 (Music Player)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "PeterPawlowski.foobar2000",
+      "choco": "foobar2000"
+    },
+    {
+      "id": "WPFInstallfnm",
+      "section": "apps",
+      "title": "Fast Node Manager",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Schniz.fnm",
+      "choco": "fnm"
+    },
+    {
+      "id": "WPFInstallfoxpdfreader",
+      "section": "apps",
+      "title": "Foxit PDF Reader",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Foxit.FoxitReader",
+      "choco": "foxitreader"
+    },
+    {
+      "id": "WPFInstallgeforcenow",
+      "section": "apps",
+      "title": "GeForce NOW",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Nvidia.GeForceNow",
+      "choco": "nvidia-geforce-now"
+    },
+    {
+      "id": "WPFInstallgimp",
+      "section": "apps",
+      "title": "GIMP (Image Editor)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "GIMP.GIMP.3",
+      "choco": "gimp"
+    },
+    {
+      "id": "WPFInstallgit",
+      "section": "apps",
+      "title": "Git",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Git.Git",
+      "choco": "git"
+    },
+    {
+      "id": "WPFInstallgitextensions",
+      "section": "apps",
+      "title": "Git Extensions",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "GitExtensionsTeam.GitExtensions",
+      "choco": "gitextensions"
+    },
+    {
+      "id": "WPFInstallgithubcli",
+      "section": "apps",
+      "title": "GitHub CLI",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "GitHub.cli",
+      "choco": "gh"
+    },
+    {
+      "id": "WPFInstallgithubdesktop",
+      "section": "apps",
+      "title": "GitHub Desktop",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "GitHub.GitHubDesktop"
+    },
+    {
+      "id": "WPFInstallgog",
+      "section": "apps",
+      "title": "GOG Galaxy",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "GOG.Galaxy",
+      "choco": "goggalaxy"
+    },
+    {
+      "id": "WPFInstallgolang",
+      "section": "apps",
+      "title": "Go",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "GoLang.Go",
+      "choco": "golang"
+    },
+    {
+      "id": "WPFInstallgoogledrive",
+      "section": "apps",
+      "title": "Google Drive",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Google.GoogleDrive",
+      "choco": "googledrive"
+    },
+    {
+      "id": "WPFInstallgpuz",
+      "section": "apps",
+      "title": "GPU-Z",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "TechPowerUp.GPU-Z",
+      "choco": "gpu-z"
+    },
+    {
+      "id": "WPFInstallgsudo",
+      "section": "apps",
+      "title": "gsudo",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "gerardog.gsudo",
+      "choco": "gsudo"
+    },
+    {
+      "id": "WPFInstallhelium",
+      "section": "apps",
+      "title": "Helium",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "ImputNet.Helium",
+      "choco": "helium"
+    },
+    {
+      "id": "WPFInstallhugo",
+      "section": "apps",
+      "title": "Hugo",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Hugo.Hugo.Extended",
+      "choco": "hugo-extended"
+    },
+    {
+      "id": "WPFInstallhandbrake",
+      "section": "apps",
+      "title": "HandBrake",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "HandBrake.HandBrake",
+      "choco": "handbrake"
+    },
+    {
+      "id": "WPFInstallheroiclauncher",
+      "section": "apps",
+      "title": "Heroic Games Launcher",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
+      "choco": "heroic-games-launcher"
+    },
+    {
+      "id": "WPFInstallhwinfo",
+      "section": "apps",
+      "title": "HWiNFO",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "REALiX.HWiNFO",
+      "choco": "hwinfo"
+    },
+    {
+      "id": "WPFInstallhwmonitor",
+      "section": "apps",
+      "title": "HWMonitor",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "CPUID.HWMonitor",
+      "choco": "hwmonitor"
+    },
+    {
+      "id": "WPFInstallimhex",
+      "section": "apps",
+      "title": "ImHex",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "WerWolv.ImHex",
+      "choco": "imhex"
+    },
+    {
+      "id": "WPFInstallimageglass",
+      "section": "apps",
+      "title": "ImageGlass (Image Viewer)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "DuongDieuPhap.ImageGlass",
+      "choco": "imageglass"
+    },
+    {
+      "id": "WPFInstallinternetdownloadmanager",
+      "section": "apps",
+      "title": "Internet Download Manager",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Tonec.InternetDownloadManager",
+      "choco": "internet-download-manager"
+    },
+    {
+      "id": "WPFInstallirfanview",
+      "section": "apps",
+      "title": "IrfanView",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "IrfanSkiljan.IrfanView",
+      "choco": "irfanview"
+    },
+    {
+      "id": "WPFInstallitch",
+      "section": "apps",
+      "title": "Itch.io",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "ItchIo.Itch",
+      "choco": "itch"
+    },
+    {
+      "id": "WPFInstallitunes",
+      "section": "apps",
+      "title": "iTunes",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "Apple.iTunes",
+      "choco": "itunes"
+    },
+    {
+      "id": "WPFInstalljava8",
+      "section": "apps",
+      "title": "Amazon Corretto 8 (LTS)",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Amazon.Corretto.8.JDK",
+      "choco": "corretto8jdk"
+    },
+    {
+      "id": "WPFInstalljava21",
+      "section": "apps",
+      "title": "Amazon Corretto 21 (LTS)",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Amazon.Corretto.21.JDK",
+      "choco": "corretto21jdk"
+    },
+    {
+      "id": "WPFInstalljava25",
+      "section": "apps",
+      "title": "Amazon Corretto 25 (LTS)",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Amazon.Corretto.25.JDK",
+      "choco": "corretto25jdk"
+    },
+    {
+      "id": "WPFInstalljellyfinmediaplayer",
+      "section": "apps",
+      "title": "Jellyfin Media Player",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Jellyfin.JellyfinMediaPlayer",
+      "choco": "jellyfin-media-player"
+    },
+    {
+      "id": "WPFInstalljellyfinserver",
+      "section": "apps",
+      "title": "Jellyfin Server",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Jellyfin.Server",
+      "choco": "jellyfin"
+    },
+    {
+      "id": "WPFInstalljetbrains",
+      "section": "apps",
+      "title": "Jetbrains Toolbox",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "JetBrains.Toolbox",
+      "choco": "jetbrainstoolbox"
+    },
+    {
+      "id": "WPFInstalljpegview",
+      "section": "apps",
+      "title": "JPEG View",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "sylikc.JPEGView",
+      "choco": "jpegview"
+    },
+    {
+      "id": "WPFInstalljoplin",
+      "section": "apps",
+      "title": "Joplin",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Joplin.Joplin",
+      "choco": "joplin"
+    },
+    {
+      "id": "WPFInstallkeepassxc",
+      "section": "apps",
+      "title": "KeePassXC",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "KeePassXCTeam.KeePassXC",
+      "choco": "keepassxc"
+    },
+    {
+      "id": "WPFInstallklite",
+      "section": "apps",
+      "title": "K-Lite Codec Standard",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "CodecGuide.K-LiteCodecPack.Standard",
+      "choco": "k-litecodecpack-standard"
+    },
+    {
+      "id": "WPFInstallkodi",
+      "section": "apps",
+      "title": "Kodi Media Center",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "XBMCFoundation.Kodi",
+      "choco": "kodi"
+    },
+    {
+      "id": "WPFInstallkrita",
+      "section": "apps",
+      "title": "Krita (Image Editor)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "KDE.Krita",
+      "choco": "krita"
+    },
+    {
+      "id": "WPFInstalllazygit",
+      "section": "apps",
+      "title": "Lazygit",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "JesseDuffield.lazygit",
+      "choco": "lazygit"
+    },
+    {
+      "id": "WPFInstalllibreoffice",
+      "section": "apps",
+      "title": "LibreOffice",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "TheDocumentFoundation.LibreOffice",
+      "choco": "libreoffice-fresh"
+    },
+    {
+      "id": "WPFInstalllibrewolf",
+      "section": "apps",
+      "title": "LibreWolf",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "LibreWolf.LibreWolf",
+      "choco": "librewolf"
+    },
+    {
+      "id": "WPFInstalllocalsend",
+      "section": "apps",
+      "title": "LocalSend",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "LocalSend.LocalSend",
+      "choco": "localsend.install"
+    },
+    {
+      "id": "WPFInstallmpc-qt",
+      "section": "apps",
+      "title": "mpc-qt",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "mpc-qt.mpc-qt",
+      "choco": "mpc-qt"
+    },
+    {
+      "id": "WPFInstallmpv",
+      "section": "apps",
+      "title": "mpv",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "shinchiro.mpv"
+    },
+    {
+      "id": "WPFInstallmatrix",
+      "section": "apps",
+      "title": "Element",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Element.Element",
+      "choco": "element-desktop"
+    },
+    {
+      "id": "WPFInstallminitoolpartitionwizard",
+      "section": "apps",
+      "title": "MiniTool Partition Wizard",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "MiniTool.PartitionWizard.Free",
+      "choco": "partitionwizard"
+    },
+    {
+      "id": "WPFInstallmodrinth",
+      "section": "apps",
+      "title": "Modrinth App",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Modrinth.ModrinthApp",
+      "choco": "modrinth-app"
+    },
+    {
+      "id": "WPFInstallmoonlight",
+      "section": "apps",
+      "title": "Moonlight/GameStream Client",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "MoonlightGameStreamingProject.Moonlight",
+      "choco": "moonlight-qt"
+    },
+    {
+      "id": "WPFInstallmpchc",
+      "section": "apps",
+      "title": "Media Player Classic - Home Cinema",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "clsid2.mpc-hc",
+      "choco": "mpc-hc-clsid2"
+    },
+    {
+      "id": "WPFInstallmsedgeredirect",
+      "section": "apps",
+      "title": "MSEdgeRedirect",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "rcmaehl.MSEdgeRedirect",
+      "choco": "msedgeredirect"
+    },
+    {
+      "id": "WPFInstallmsiafterburner",
+      "section": "apps",
+      "title": "MSI Afterburner",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Guru3D.Afterburner",
+      "choco": "msiafterburner"
+    },
+    {
+      "id": "WPFInstallmullvadvpn",
+      "section": "apps",
+      "title": "Mullvad VPN",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "MullvadVPN.MullvadVPN",
+      "choco": "mullvad-app"
+    },
+    {
+      "id": "WPFInstallmullvadbrowser",
+      "section": "apps",
+      "title": "Mullvad Browser",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "MullvadVPN.MullvadBrowser"
+    },
+    {
+      "id": "WPFInstallnomacs",
+      "section": "apps",
+      "title": "nomacs",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "nomacs.nomacs",
+      "choco": "nomacs"
+    },
+    {
+      "id": "WPFInstallnanazip",
+      "section": "apps",
+      "title": "NanaZip",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "M2Team.NanaZip",
+      "choco": "nanazip"
+    },
+    {
+      "id": "WPFInstallnetbird",
+      "section": "apps",
+      "title": "NetBird",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Netbird.Netbird",
+      "choco": "netbird"
+    },
+    {
+      "id": "WPFInstalltailscale",
+      "section": "apps",
+      "title": "Tailscale",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Tailscale.Tailscale",
+      "choco": "tailscale"
+    },
+    {
+      "id": "WPFInstallnaps2",
+      "section": "apps",
+      "title": "NAPS2 (Scanner)",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Cyanfish.NAPS2",
+      "choco": "naps2"
+    },
+    {
+      "id": "WPFInstallneovim",
+      "section": "apps",
+      "title": "Neovim",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Neovim.Neovim",
+      "choco": "neovim"
+    },
+    {
+      "id": "WPFInstallnextclouddesktop",
+      "section": "apps",
+      "title": "Nextcloud Desktop",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Nextcloud.NextcloudDesktop",
+      "choco": "nextcloud-client"
+    },
+    {
+      "id": "WPFInstallnmap",
+      "section": "apps",
+      "title": "Nmap",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Insecure.Nmap",
+      "choco": "nmap"
+    },
+    {
+      "id": "WPFInstallnodejs",
+      "section": "apps",
+      "title": "NodeJS",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "OpenJS.NodeJS",
+      "choco": "nodejs"
+    },
+    {
+      "id": "WPFInstallnodejslts",
+      "section": "apps",
+      "title": "NodeJS LTS",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "OpenJS.NodeJS.LTS",
+      "choco": "nodejs-lts"
+    },
+    {
+      "id": "WPFInstallpnpm",
+      "section": "apps",
+      "title": "pnpm",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "pnpm.pnpm"
+    },
+    {
+      "id": "WPFInstallnotepadplus",
+      "section": "apps",
+      "title": "Notepad++",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Notepad++.Notepad++",
+      "choco": "notepadplusplus"
+    },
+    {
+      "id": "WPFInstallnuget",
+      "section": "apps",
+      "title": "NuGet",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.NuGet",
+      "choco": "nuget.commandline"
+    },
+    {
+      "id": "WPFInstallnvclean",
+      "section": "apps",
+      "title": "NVCleanstall",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "TechPowerUp.NVCleanstall"
+    },
+    {
+      "id": "WPFInstallobs",
+      "section": "apps",
+      "title": "OBS Studio",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "OBSProject.OBSStudio",
+      "choco": "obs-studio"
+    },
+    {
+      "id": "WPFInstallobsidian",
+      "section": "apps",
+      "title": "Obsidian",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Obsidian.Obsidian",
+      "choco": "obsidian"
+    },
+    {
+      "id": "WPFInstallokular",
+      "section": "apps",
+      "title": "Okular",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "KDE.Okular",
+      "choco": "okular"
+    },
+    {
+      "id": "WPFInstallonedrive",
+      "section": "apps",
+      "title": "OneDrive",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.OneDrive",
+      "choco": "onedrive"
+    },
+    {
+      "id": "WPFInstallonlyoffice",
+      "section": "apps",
+      "title": "ONLYOFFICE Desktop",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "ONLYOFFICE.DesktopEditors",
+      "choco": "onlyoffice"
+    },
+    {
+      "id": "WPFInstallOPAutoClicker",
+      "section": "apps",
+      "title": "OPAutoClicker",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "OPAutoClicker.OPAutoClicker",
+      "choco": "autoclicker"
+    },
+    {
+      "id": "WPFInstallopencode",
+      "section": "apps",
+      "title": "OpenCode",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Anomaly.OpenCode",
+      "choco": "opencode"
+    },
+    {
+      "id": "WPFInstallopenrgb",
+      "section": "apps",
+      "title": "OpenRGB",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "OpenRGB.OpenRGB",
+      "choco": "openrgb"
+    },
+    {
+      "id": "WPFInstallOpenVPN",
+      "section": "apps",
+      "title": "OpenVPN Connect",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "OpenVPNTechnologies.OpenVPNConnect",
+      "choco": "openvpn-connect"
+    },
+    {
+      "id": "WPFInstallOVirtualBox",
+      "section": "apps",
+      "title": "Oracle VirtualBox",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Oracle.VirtualBox",
+      "choco": "virtualbox"
+    },
+    {
+      "id": "WPFInstallpolicyplus",
+      "section": "apps",
+      "title": "Policy Plus",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Fleex255.PolicyPlus"
+    },
+    {
+      "id": "WPFInstallprocessexplorer",
+      "section": "apps",
+      "title": "Process Explorer",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.ProcessExplorer",
+      "choco": "procexp"
+    },
+    {
+      "id": "WPFInstallPaintdotnet",
+      "section": "apps",
+      "title": "Paint.NET",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "dotPDN.PaintDotNet",
+      "choco": "paint.net"
+    },
+    {
+      "id": "WPFInstallparsec",
+      "section": "apps",
+      "title": "Parsec",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Parsec.Parsec",
+      "choco": "parsec"
+    },
+    {
+      "id": "WPFInstallpeazip",
+      "section": "apps",
+      "title": "PeaZip",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Giorgiotani.Peazip",
+      "choco": "peazip"
+    },
+    {
+      "id": "WPFInstallpdf-xchange",
+      "section": "apps",
+      "title": "PDF-XChange Editor",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "TrackerSoftware.PDF-XChangeEditor",
+      "choco": "pdfxchangeeditor"
+    },
+    {
+      "id": "WPFInstallpdf24creator",
+      "section": "apps",
+      "title": "PDF24 Creator",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "geeksoftwareGmbH.PDF24Creator",
+      "choco": "pdf24"
+    },
+    {
+      "id": "WPFInstallpdfgear",
+      "section": "apps",
+      "title": "PDFgear",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "PDFgear.PDFgear",
+      "choco": "pdfgear"
+    },
+    {
+      "id": "WPFInstallpdfsam",
+      "section": "apps",
+      "title": "PDFsam Basic",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "PDFsam.PDFsam",
+      "choco": "pdfsam"
+    },
+    {
+      "id": "WPFInstallplaynite",
+      "section": "apps",
+      "title": "Playnite",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Playnite.Playnite",
+      "choco": "playnite"
+    },
+    {
+      "id": "WPFInstallplex",
+      "section": "apps",
+      "title": "Plex Media Server",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Plex.PlexMediaServer",
+      "choco": "plexmediaserver"
+    },
+    {
+      "id": "WPFInstallplexdesktop",
+      "section": "apps",
+      "title": "Plex Desktop",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Plex.Plex",
+      "choco": "plex"
+    },
+    {
+      "id": "WPFInstallposh",
+      "section": "apps",
+      "title": "Oh My Posh (Prompt)",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "JanDeDobbeleer.OhMyPosh",
+      "choco": "oh-my-posh"
+    },
+    {
+      "id": "WPFInstallpostman",
+      "section": "apps",
+      "title": "Postman",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Postman.Postman",
+      "choco": "postman"
+    },
+    {
+      "id": "WPFInstallpowershell",
+      "section": "apps",
+      "title": "PowerShell",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.PowerShell",
+      "choco": "powershell-core"
+    },
+    {
+      "id": "WPFInstallpowertoys",
+      "section": "apps",
+      "title": "PowerToys",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.PowerToys",
+      "choco": "powertoys"
+    },
+    {
+      "id": "WPFInstallprismlauncher",
+      "section": "apps",
+      "title": "Prism Launcher",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "PrismLauncher.PrismLauncher",
+      "choco": "prismlauncher"
+    },
+    {
+      "id": "WPFInstallprocesslasso",
+      "section": "apps",
+      "title": "Process Lasso",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "BitSum.ProcessLasso",
+      "choco": "plasso"
+    },
+    {
+      "id": "WPFInstallprotonauth",
+      "section": "apps",
+      "title": "Proton Authenticator",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Proton.ProtonAuthenticator",
+      "choco": "protonauth"
+    },
+    {
+      "id": "WPFInstallprotonmail",
+      "section": "apps",
+      "title": "Proton Mail",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Proton.ProtonMail",
+      "choco": "protonmail"
+    },
+    {
+      "id": "WPFInstallprotondrive",
+      "section": "apps",
+      "title": "Proton Drive",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Proton.ProtonDrive",
+      "choco": "protondrive"
+    },
+    {
+      "id": "WPFInstallprotonpass",
+      "section": "apps",
+      "title": "Proton Pass",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Proton.ProtonPass",
+      "choco": "protonpass"
+    },
+    {
+      "id": "WPFInstallprotonvpn",
+      "section": "apps",
+      "title": "Proton VPN",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Proton.ProtonVPN",
+      "choco": "protonvpn"
+    },
+    {
+      "id": "WPFInstallprocessmonitor",
+      "section": "apps",
+      "title": "Process Monitor",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.ProcessMonitor",
+      "choco": "procmon"
+    },
+    {
+      "id": "WPFInstallpstools",
+      "section": "apps",
+      "title": "PsTools",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.PsTools",
+      "choco": "pstools"
+    },
+    {
+      "id": "WPFInstallputty",
+      "section": "apps",
+      "title": "PuTTY",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "PuTTY.PuTTY",
+      "choco": "putty"
+    },
+    {
+      "id": "WPFInstallpython3",
+      "section": "apps",
+      "title": "Python3",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Python.Python.3.14",
+      "choco": "python"
+    },
+    {
+      "id": "WPFInstallqbittorrent",
+      "section": "apps",
+      "title": "qBittorrent",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "qBittorrent.qBittorrent",
+      "choco": "qbittorrent"
+    },
+    {
+      "id": "WPFInstallqownnotes",
+      "section": "apps",
+      "title": "QOwnNotes",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "pbek.QOwnNotes",
+      "choco": "qownnotes"
+    },
+    {
+      "id": "WPFInstallqtox",
+      "section": "apps",
+      "title": "QTox",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Tox.qTox",
+      "choco": "qtox"
+    },
+    {
+      "id": "WPFInstallrevo",
+      "section": "apps",
+      "title": "Revo Uninstaller",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "RevoUninstaller.RevoUninstaller",
+      "choco": "revo-uninstaller"
+    },
+    {
+      "id": "WPFInstallWiseProgramUninstaller",
+      "section": "apps",
+      "title": "Wise Program Uninstaller (WiseCleaner)",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "WiseCleaner.WiseProgramUninstaller"
+    },
+    {
+      "id": "WPFInstallrufus",
+      "section": "apps",
+      "title": "Rufus Imager",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Rufus.Rufus",
+      "choco": "rufus"
+    },
+    {
+      "id": "WPFInstallrustlang",
+      "section": "apps",
+      "title": "Rust",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Rustlang.Rust.MSVC",
+      "choco": "rust"
+    },
+    {
+      "id": "WPFInstallsdio",
+      "section": "apps",
+      "title": "Snappy Driver Installer Origin",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
+      "choco": "sdio"
+    },
+    {
+      "id": "WPFInstallsharex",
+      "section": "apps",
+      "title": "ShareX (Screenshots)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "ShareX.ShareX",
+      "choco": "sharex"
+    },
+    {
+      "id": "WPFInstallnilesoftShell",
+      "section": "apps",
+      "title": "Nilesoft Shell",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Nilesoft.Shell",
+      "choco": "nilesoft-shell"
+    },
+    {
+      "id": "WPFInstallsysteminformer",
+      "section": "apps",
+      "title": "System Informer",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "WinsiderSS.SystemInformer",
+      "choco": "systeminformer"
+    },
+    {
+      "id": "WPFInstallsignal",
+      "section": "apps",
+      "title": "Signal",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "OpenWhisperSystems.Signal",
+      "choco": "signal"
+    },
+    {
+      "id": "WPFInstallsignalrgb",
+      "section": "apps",
+      "title": "SignalRGB",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "WhirlwindFX.SignalRgb"
+    },
+    {
+      "id": "WPFInstallsimplenote",
+      "section": "apps",
+      "title": "Simplenote",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Automattic.Simplenote",
+      "choco": "simplenote"
+    },
+    {
+      "id": "WPFInstallsimplewall",
+      "section": "apps",
+      "title": "Simplewall",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Henry++.simplewall",
+      "choco": "simplewall"
+    },
+    {
+      "id": "WPFInstallslack",
+      "section": "apps",
+      "title": "Slack",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "SlackTechnologies.Slack",
+      "choco": "slack"
+    },
+    {
+      "id": "WPFInstallstartallback",
+      "section": "apps",
+      "title": "StartAllBack",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "StartIsBack.StartAllBack",
+      "choco": "StartAllBack"
+    },
+    {
+      "id": "WPFInstallstarship",
+      "section": "apps",
+      "title": "Starship (Shell Prompt)",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Starship.Starship",
+      "choco": "starship"
+    },
+    {
+      "id": "WPFInstallsteam",
+      "section": "apps",
+      "title": "Steam",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Valve.Steam",
+      "choco": "steam-client"
+    },
+    {
+      "id": "WPFInstallroblox",
+      "section": "apps",
+      "title": "Roblox",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Roblox.Roblox"
+    },
+    {
+      "id": "WPFInstallsublimetext",
+      "section": "apps",
+      "title": "Sublime Text",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "SublimeHQ.SublimeText.4",
+      "choco": "sublimetext4"
+    },
+    {
+      "id": "WPFInstallsumatra",
+      "section": "apps",
+      "title": "Sumatra PDF",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "SumatraPDF.SumatraPDF",
+      "choco": "sumatrapdf"
+    },
+    {
+      "id": "WPFInstallsunshine",
+      "section": "apps",
+      "title": "Sunshine/GameStream Server",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "LizardByte.Sunshine",
+      "choco": "sunshine"
+    },
+    {
+      "id": "WPFInstallsynctrayzor",
+      "section": "apps",
+      "title": "SyncTrayzor",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "GermanCoding.SyncTrayzor",
+      "choco": "synctrayzor"
+    },
+    {
+      "id": "WPFInstallsyncthing",
+      "section": "apps",
+      "title": "Syncthing (CLI / Web UI)",
+      "category": "Selfhosted Tools",
+      "kind": "Selection",
+      "winget": "Syncthing.Syncthing",
+      "choco": "syncthing"
+    },
+    {
+      "id": "WPFInstalltcpview",
+      "section": "apps",
+      "title": "TCPView",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.Sysinternals.TCPView",
+      "choco": "tcpview"
+    },
+    {
+      "id": "WPFInstallteams",
+      "section": "apps",
+      "title": "Teams",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Microsoft.Teams",
+      "choco": "microsoft-teams"
+    },
+    {
+      "id": "WPFInstallteamviewer",
+      "section": "apps",
+      "title": "TeamViewer",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "TeamViewer.TeamViewer",
+      "choco": "teamviewer"
+    },
+    {
+      "id": "WPFInstallteamspeak3",
+      "section": "apps",
+      "title": "TeamSpeak 3",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "TeamSpeakSystems.TeamSpeakClient",
+      "choco": "teamspeak"
+    },
+    {
+      "id": "WPFInstallteamspeak6",
+      "section": "apps",
+      "title": "TeamSpeak 6",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "TeamSpeakSystems.TeamSpeakClient.Beta.6"
+    },
+    {
+      "id": "WPFInstalltelegram",
+      "section": "apps",
+      "title": "Telegram",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Telegram.TelegramDesktop",
+      "choco": "telegram"
+    },
+    {
+      "id": "WPFInstallterminal",
+      "section": "apps",
+      "title": "Windows Terminal",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.WindowsTerminal",
+      "choco": "microsoft-windows-terminal"
+    },
+    {
+      "id": "WPFInstallthunderbird",
+      "section": "apps",
+      "title": "Thunderbird",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Mozilla.Thunderbird",
+      "choco": "thunderbird"
+    },
+    {
+      "id": "WPFInstallbetterbird",
+      "section": "apps",
+      "title": "Betterbird",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Betterbird.Betterbird",
+      "choco": "betterbird"
+    },
+    {
+      "id": "WPFInstalltor",
+      "section": "apps",
+      "title": "Tor Browser",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "TorProject.TorBrowser",
+      "choco": "tor-browser"
+    },
+    {
+      "id": "WPFInstalltotalcommander",
+      "section": "apps",
+      "title": "Total Commander",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Ghisler.TotalCommander",
+      "choco": "TotalCommander"
+    },
+    {
+      "id": "WPFInstalltreesize",
+      "section": "apps",
+      "title": "TreeSize Free",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "JAMSoftware.TreeSize.Free",
+      "choco": "treesizefree"
+    },
+    {
+      "id": "WPFInstallttaskbar",
+      "section": "apps",
+      "title": "TranslucentTB",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "CharlesMilette.TranslucentTB",
+      "choco": "translucenttb"
+    },
+    {
+      "id": "WPFInstallubisoft",
+      "section": "apps",
+      "title": "Ubisoft Connect",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Ubisoft.Connect",
+      "choco": "ubisoft-connect"
+    },
+    {
+      "id": "WPFInstallungoogled",
+      "section": "apps",
+      "title": "Ungoogled Chromium",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "eloston.ungoogled-chromium",
+      "choco": "ungoogled-chromium"
+    },
+    {
+      "id": "WPFInstallunity",
+      "section": "apps",
+      "title": "Unity Game Engine",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Unity.UnityHub",
+      "choco": "unity-hub"
+    },
+    {
+      "id": "WPFInstallvagrant",
+      "section": "apps",
+      "title": "Vagrant",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Hashicorp.Vagrant",
+      "choco": "vagrant"
+    },
+    {
+      "id": "WPFInstalleverything",
+      "section": "apps",
+      "title": "Everything",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "voidtools.Everything",
+      "choco": "everything"
+    },
+    {
+      "id": "WPFInstallvc2015_32",
+      "section": "apps",
+      "title": "Visual C++ 2015-2022 32-bit",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.VCRedist.2015+.x86",
+      "choco": "vcredist2015"
+    },
+    {
+      "id": "WPFInstallvc2015_64",
+      "section": "apps",
+      "title": "Visual C++ 2015-2022 64-bit",
+      "category": "Microsoft Tools",
+      "kind": "Selection",
+      "winget": "Microsoft.VCRedist.2015+.x64",
+      "choco": "vcredist2015"
+    },
+    {
+      "id": "WPFInstallventoy",
+      "section": "apps",
+      "title": "Ventoy",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "Ventoy.Ventoy",
+      "choco": "ventoy"
+    },
+    {
+      "id": "WPFInstallvesktop",
+      "section": "apps",
+      "title": "Vesktop",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Vencord.Vesktop"
+    },
+    {
+      "id": "WPFInstallviber",
+      "section": "apps",
+      "title": "Viber",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Rakuten.Viber",
+      "choco": "viber"
+    },
+    {
+      "id": "WPFInstallvisualstudio2022",
+      "section": "apps",
+      "title": "Visual Studio 2022",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Microsoft.VisualStudio.2022.Community",
+      "choco": "visualstudio2022community"
+    },
+    {
+      "id": "WPFInstallvisualstudio2026",
+      "section": "apps",
+      "title": "Visual Studio 2026",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Microsoft.VisualStudio.Community",
+      "choco": "visualstudio2026community"
+    },
+    {
+      "id": "WPFInstallvivaldi",
+      "section": "apps",
+      "title": "Vivaldi",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Vivaldi.Vivaldi",
+      "choco": "vivaldi"
+    },
+    {
+      "id": "WPFInstallvlc",
+      "section": "apps",
+      "title": "VLC (Video Player)",
+      "category": "Multimedia Tools",
+      "kind": "Selection",
+      "winget": "VideoLAN.VLC",
+      "choco": "vlc"
+    },
+    {
+      "id": "WPFInstallvrdesktopstreamer",
+      "section": "apps",
+      "title": "Virtual Desktop Streamer",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "VirtualDesktop.Streamer"
+    },
+    {
+      "id": "WPFInstallvscode",
+      "section": "apps",
+      "title": "VS Code",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Microsoft.VisualStudioCode",
+      "choco": "vscode"
+    },
+    {
+      "id": "WPFInstallvscodium",
+      "section": "apps",
+      "title": "VS Codium",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "VSCodium.VSCodium",
+      "choco": "vscodium"
+    },
+    {
+      "id": "WPFInstallwaterfox",
+      "section": "apps",
+      "title": "Waterfox",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Waterfox.Waterfox",
+      "choco": "waterfox"
+    },
+    {
+      "id": "WPFInstallwhatsapp",
+      "section": "apps",
+      "title": "WhatsApp Desktop",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "msstore:9NKSQGP7F2NH"
+    },
+    {
+      "id": "WPFInstallwindirstat",
+      "section": "apps",
+      "title": "WinDirStat",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "WinDirStat.WinDirStat",
+      "choco": "windirstat"
+    },
+    {
+      "id": "WPFInstallwingetui",
+      "section": "apps",
+      "title": "UniGetUI",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Devolutions.UniGetUI",
+      "choco": "wingetui"
+    },
+    {
+      "id": "WPFInstallwinrar",
+      "section": "apps",
+      "title": "WinRAR",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "RARLab.WinRAR",
+      "choco": "winrar"
+    },
+    {
+      "id": "WPFInstallwinscp",
+      "section": "apps",
+      "title": "WinSCP",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "WinSCP.WinSCP",
+      "choco": "winscp"
+    },
+    {
+      "id": "WPFInstallwireguard",
+      "section": "apps",
+      "title": "WireGuard",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "WireGuard.WireGuard",
+      "choco": "wireguard"
+    },
+    {
+      "id": "WPFInstallwireshark",
+      "section": "apps",
+      "title": "Wireshark",
+      "category": "Pro Tools",
+      "kind": "Selection",
+      "winget": "WiresharkFoundation.Wireshark",
+      "choco": "wireshark"
+    },
+    {
+      "id": "WPFInstallwiztree",
+      "section": "apps",
+      "title": "WizTree",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "AntibodySoftware.WizTree",
+      "choco": "wiztree"
+    },
+    {
+      "id": "WPFInstallxeheditor",
+      "section": "apps",
+      "title": "HxD Hex Editor",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "MHNexus.HxD",
+      "choco": "HxD"
+    },
+    {
+      "id": "WPFInstallxournal",
+      "section": "apps",
+      "title": "Xournal++",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "Xournal++.Xournal++",
+      "choco": "xournalplusplus"
+    },
+    {
+      "id": "WPFInstallyarn",
+      "section": "apps",
+      "title": "Yarn",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "Yarn.Yarn",
+      "choco": "yarn"
+    },
+    {
+      "id": "WPFInstallzoom",
+      "section": "apps",
+      "title": "Zoom",
+      "category": "Communications",
+      "kind": "Selection",
+      "winget": "Zoom.Zoom",
+      "choco": "zoom"
+    },
+    {
+      "id": "WPFInstalluv",
+      "section": "apps",
+      "title": "uv",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "astral-sh.uv",
+      "choco": "uv"
+    },
+    {
+      "id": "WPFInstalltightvnc",
+      "section": "apps",
+      "title": "TightVNC",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "GlavSoft.TightVNC",
+      "choco": "TightVNC"
+    },
+    {
+      "id": "WPFInstallglazewm",
+      "section": "apps",
+      "title": "GlazeWM",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "glzr-io.glazewm",
+      "choco": "glazewm"
+    },
+    {
+      "id": "WPFInstallOverwolf",
+      "section": "apps",
+      "title": "CurseForge",
+      "category": "Games",
+      "kind": "Selection",
+      "winget": "Overwolf.CurseForge"
+    },
+    {
+      "id": "WPFInstallOFGB",
+      "section": "apps",
+      "title": "OFGB (Oh Frick Go Back)",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "xM4ddy.OFGB",
+      "choco": "ofgb"
+    },
+    {
+      "id": "WPFInstallZenBrowser",
+      "section": "apps",
+      "title": "Zen Browser",
+      "category": "Browsers",
+      "kind": "Selection",
+      "winget": "Zen-Team.Zen-Browser"
+    },
+    {
+      "id": "WPFInstallZed",
+      "section": "apps",
+      "title": "Zed",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "ZedIndustries.Zed",
+      "choco": "zed"
+    },
+    {
+      "id": "WPFInstallzotero",
+      "section": "apps",
+      "title": "Zotero",
+      "category": "Document",
+      "kind": "Selection",
+      "winget": "DigitalScholar.Zotero",
+      "choco": "zotero"
+    },
+    {
+      "id": "WPFInstalldeskflow",
+      "section": "apps",
+      "title": "Deskflow",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Deskflow.Deskflow",
+      "choco": "deskflow"
+    },
+    {
+      "id": "WPFInstallRuby",
+      "section": "apps",
+      "title": "Ruby",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "RubyInstallerTeam.Ruby.4.0",
+      "choco": "ruby"
+    },
+    {
+      "id": "WPFInstallLua",
+      "section": "apps",
+      "title": "Lua",
+      "category": "Development",
+      "kind": "Selection",
+      "winget": "rjpcomputing.luaforwindows",
+      "choco": "lua"
+    },
+    {
+      "id": "WPFInstallCloudflareWARP",
+      "section": "apps",
+      "title": "Cloudflare WARP",
+      "category": "Utilities",
+      "kind": "Selection",
+      "winget": "Cloudflare.Warp",
+      "choco": "warp"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsFeedbackHub",
+      "section": "appx",
+      "title": "Feedback Hub",
+      "category": "Microsoft Apps",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsFeedbackHub",
+      "store": "9NBLGGH4R32N"
+    },
+    {
+      "id": "WPFAppxMicrosoft_GetHelp",
+      "section": "appx",
+      "title": "Get Help",
+      "category": "Microsoft Apps",
+      "kind": "Selection",
+      "package": "Microsoft.GetHelp",
+      "store": "9PKDZBMV1H3T"
+    },
+    {
+      "id": "WPFAppxMicrosoft_OutlookForWindows",
+      "section": "appx",
+      "title": "Outlook for Windows",
+      "category": "Microsoft Apps",
+      "kind": "Selection",
+      "package": "Microsoft.OutlookForWindows",
+      "store": "9NRX63209R7B"
+    },
+    {
+      "id": "WPFAppxMSTeams",
+      "section": "appx",
+      "title": "Microsoft Teams",
+      "category": "Microsoft Apps",
+      "kind": "Selection",
+      "package": "MSTeams",
+      "store": "XP8BT8DW290MPQ"
+    },
+    {
+      "id": "WPFAppxClipchamp_Clipchamp",
+      "section": "appx",
+      "title": "Clipchamp",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Clipchamp.Clipchamp",
+      "store": "9P1J8S7CCWWT"
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftOfficeHub",
+      "section": "appx",
+      "title": "Microsoft 365",
+      "category": "Microsoft Apps",
+      "kind": "Selection",
+      "package": "Microsoft.MicrosoftOfficeHub",
+      "store": "9WZDNCRD29V9"
+    },
+    {
+      "id": "WPFAppxMicrosoft_ZuneMusic",
+      "section": "appx",
+      "title": "Media Player",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.ZuneMusic",
+      "store": "9WZDNCRFJ3PT"
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingSearch",
+      "section": "appx",
+      "title": "Bing Search",
+      "category": "Bing & Web Services",
+      "kind": "Selection",
+      "package": "Microsoft.BingSearch",
+      "store": "9NZBF4GT040C"
+    },
+    {
+      "id": "WPFAppxMicrosoftCorporationII_QuickAssist",
+      "section": "appx",
+      "title": "Quick Assist",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "MicrosoftCorporationII.QuickAssist",
+      "store": "9P7BP5VNWKX5"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsDevHome",
+      "section": "appx",
+      "title": "Dev Home",
+      "category": "Developer Tools",
+      "kind": "Selection",
+      "package": "Microsoft.Windows.DevHome",
+      "store": "9N8MHTPHNGVV"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCrossDevice",
+      "section": "appx",
+      "title": "Mobile Devices",
+      "category": "Microsoft Ecosystem",
+      "kind": "Selection",
+      "package": "MicrosoftWindows.CrossDevice",
+      "store": "9NTXGKQ8P7N0"
+    },
+    {
+      "id": "WPFAppxMicrosoft_Todos",
+      "section": "appx",
+      "title": "To Do",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.Todos",
+      "store": "9NBLGGH5R558"
+    },
+    {
+      "id": "WPFAppxMicrosoft_PowerAutomateDesktop",
+      "section": "appx",
+      "title": "Power Automate",
+      "category": "Developer Tools",
+      "kind": "Selection",
+      "package": "Microsoft.PowerAutomateDesktop",
+      "store": "9NFTCH6J7FHV"
+    },
+    {
+      "id": "WPFAppxMicrosoft_YourPhone",
+      "section": "appx",
+      "title": "Phone Link",
+      "category": "Microsoft Ecosystem",
+      "kind": "Selection",
+      "package": "Microsoft.YourPhone",
+      "store": "9NMPJ99VJBWV"
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftStickyNotes",
+      "section": "appx",
+      "title": "Sticky Notes",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.MicrosoftStickyNotes",
+      "store": "9NBLGGH4QGHW"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsSoundRecorder",
+      "section": "appx",
+      "title": "Sound Recorder",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsSoundRecorder",
+      "store": "9WZDNCRFHWKN"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsAlarms",
+      "section": "appx",
+      "title": "Clock",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsAlarms",
+      "store": "9WZDNCRFJ3PR"
+    },
+    {
+      "id": "WPFAppxMicrosoft_Paint",
+      "section": "appx",
+      "title": "Paint",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.Paint",
+      "store": "9PCFS5B6T72H"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsNotepad",
+      "section": "appx",
+      "title": "Notepad",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsNotepad",
+      "store": "9MSMLRH6LZF3"
+    },
+    {
+      "id": "WPFAppxMicrosoft_ScreenSketch",
+      "section": "appx",
+      "title": "Snipping Tool",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.ScreenSketch",
+      "store": "9MZ95KL8MR0L"
+    },
+    {
+      "id": "WPFAppxMicrosoft_Copilot",
+      "section": "appx",
+      "title": "Copilot",
+      "category": "Bing & Web Services",
+      "kind": "Selection",
+      "package": "Microsoft.Copilot",
+      "store": "9NHT9RB2F4HD"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCalculator",
+      "section": "appx",
+      "title": "Calculator",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsCalculator",
+      "store": "9WZDNCRFHVN5"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsCamera",
+      "section": "appx",
+      "title": "Camera",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.WindowsCamera",
+      "store": "9WZDNCRFJBBG"
+    },
+    {
+      "id": "WPFAppxMicrosoft_WindowsPhotos",
+      "section": "appx",
+      "title": "Photos",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.Windows.Photos",
+      "store": "9WZDNCRFJBH4"
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingNews",
+      "section": "appx",
+      "title": "News",
+      "category": "Bing & Web Services",
+      "kind": "Selection",
+      "package": "Microsoft.BingNews",
+      "store": "9WZDNCRFHVFW"
+    },
+    {
+      "id": "WPFAppxMicrosoft_BingWeather",
+      "section": "appx",
+      "title": "Weather",
+      "category": "Bing & Web Services",
+      "kind": "Selection",
+      "package": "Microsoft.BingWeather",
+      "store": "9WZDNCRFJ3Q2"
+    },
+    {
+      "id": "WPFAppxMicrosoft_GamingApp",
+      "section": "appx",
+      "title": "Xbox App",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.GamingApp",
+      "store": "9MV0B5HZVK9Z"
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxGamingOverlay",
+      "section": "appx",
+      "title": "Xbox Game Bar",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.XboxGamingOverlay",
+      "store": "9NZKPSTSNW4P"
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxIdentityProvider",
+      "section": "appx",
+      "title": "Xbox Identity Provider",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.XboxIdentityProvider",
+      "store": "9WZDNCRD1HKW"
+    },
+    {
+      "id": "WPFAppxMicrosoft_XboxSpeechToTextOverlay",
+      "section": "appx",
+      "title": "Xbox Speech To Text Overlay",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.XboxSpeechToTextOverlay"
+    },
+    {
+      "id": "WPFAppxMicrosoft_Xbox_TCUI",
+      "section": "appx",
+      "title": "Xbox TCUI",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.Xbox.TCUI"
+    },
+    {
+      "id": "WPFAppxMicrosoft_StartExperiencesApp",
+      "section": "appx",
+      "title": "Start Experiences App",
+      "category": "Bing & Web Services",
+      "kind": "Selection",
+      "package": "Microsoft.StartExperiencesApp",
+      "store": "9PC1H9VN18CM"
+    },
+    {
+      "id": "WPFAppxMicrosoft_MicrosoftSolitaireCollection",
+      "section": "appx",
+      "title": "Solitaire Collection",
+      "category": "Xbox & Gaming",
+      "kind": "Selection",
+      "package": "Microsoft.MicrosoftSolitaireCollection"
+    },
+    {
+      "id": "WPFAppxMicrosoft_ZuneVideo",
+      "section": "appx",
+      "title": "Movies & TV",
+      "category": "Utilities & Productivity",
+      "kind": "Selection",
+      "package": "Microsoft.ZuneVideo",
+      "store": "9WZDNCRFJ3P2"
+    },
+    {
+      "id": "WPFTweaksActivity",
+      "section": "tweaks",
+      "title": "Activity History - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableActivityFeed",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "UploadUserActivities",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksHiber",
+      "section": "tweaks",
+      "title": "Hibernation - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "HibernateEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+          "name": "ShowHibernateOption",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ],
+      "operation": "hibernate"
+    },
+    {
+      "id": "WPFTweaksRevertStartMenu",
+      "section": "tweaks",
+      "title": "Prefer the previous Start layout",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\ControlSet001\\Control\\FeatureManagement\\Overrides\\8\\3036241548",
+          "name": "EnabledState",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksLocation",
+      "section": "tweaks",
+      "title": "Location Tracking - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+          "name": "Value",
+          "type": "String",
+          "value": "Deny",
+          "default": "Allow"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+          "name": "SensorPermissionState",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\Maps",
+          "name": "AutoUpdateEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ],
+      "services": [
+        {
+          "name": "lfsvc",
+          "value": "Disabled",
+          "default": "Manual"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksServices",
+      "section": "tweaks",
+      "title": "Services - Set to Manual",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "services": [
+        {
+          "name": "CscService",
+          "value": "Manual",
+          "default": "Manual"
+        },
+        {
+          "name": "DiagTrack",
+          "value": "Manual",
+          "default": "Automatic"
+        },
+        {
+          "name": "MapsBroker",
+          "value": "Manual",
+          "default": "Automatic"
+        },
+        {
+          "name": "StorSvc",
+          "value": "Manual",
+          "default": "Automatic"
+        },
+        {
+          "name": "SharedAccess",
+          "value": "Manual",
+          "default": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksBraveDebloat",
+      "section": "tweaks",
+      "title": "Brave Browser - Debloat",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveRewardsDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveWalletDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveVPNDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveAIChatEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveStatsPingEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveNewsDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveTalkDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "TorDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "BraveP3AEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "UrlKeyedAnonymizedDataCollectionEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "SafeBrowsingExtendedReportingEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "name": "MetricsReportingEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksEdgeDebloat",
+      "section": "tweaks",
+      "title": "Microsoft Edge - Debloat",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate",
+          "name": "CreateDesktopShortcutDefault",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "PersonalizationReportingEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallBlocklist",
+          "name": "1",
+          "type": "String",
+          "value": "ofefcgjbeghpigppfmkologfjadafddi",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ShowRecommendationsEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HideFirstRunExperience",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "UserFeedbackAllowed",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ConfigureDoNotTrack",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "AlternateErrorPagesEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeCollectionsEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeShoppingAssistantEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "MicrosoftEdgeInsiderPromotionEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ShowMicrosoftRewards",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "WebWidgetAllowed",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "DiagnosticData",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeAssetDeliveryServiceEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "WalletDonationEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "DefaultBrowserSettingsCampaignEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksConsumerFeatures",
+      "section": "tweaks",
+      "title": "ConsumerFeatures - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksTelemetry",
+      "section": "tweaks",
+      "title": "Limit telemetry and diagnostic reporting",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+          "name": "HasAccepted",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitInkCollection",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "name": "RestrictImplicitTextCollection",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+          "name": "HarvestContacts",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+          "name": "AcceptedPrivacyPolicy",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "name": "AllowTelemetry",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackProgs",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+          "name": "NumberOfSIUFInPeriod",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+          "name": "PeriodInNanoSeconds",
+          "type": "QWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "services": [
+        {
+          "name": "diagtrack",
+          "value": "Disabled",
+          "default": "Automatic"
+        },
+        {
+          "name": "WerSvc",
+          "value": "Disabled",
+          "default": "Manual"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksDeliveryOptimization",
+      "section": "tweaks",
+      "title": "Delivery Optimization - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksUTC",
+      "section": "tweaks",
+      "title": "Date & Time - Set Time to UTC",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+          "name": "RealTimeIsUniversal",
+          "type": "QWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksRemoveHomeAndGallery",
+      "section": "tweaks",
+      "title": "File Explorer Home and Gallery - Disable",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+          "name": "System.IsPinnedToNameSpaceTree",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksDisplay",
+      "section": "tweaks",
+      "title": "Reduce visual effects",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "DragFullWindows",
+          "type": "String",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "type": "String",
+          "value": "200",
+          "default": "400"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+          "name": "MinAnimate",
+          "type": "String",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Keyboard",
+          "name": "KeyboardDelay",
+          "type": "String",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewAlphaSelect",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewShadow",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+          "name": "VisualFXSetting",
+          "type": "DWord",
+          "value": "3",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
+          "name": "EnableAeroPeek",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarMn",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksEndTaskOnTaskbar",
+      "section": "tweaks",
+      "title": "End Task With Right Click - Enable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksStorage",
+      "section": "tweaks",
+      "title": "Storage Sense - Disable",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+          "name": "01",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksWPBT",
+      "section": "tweaks",
+      "title": "Windows Platform Binary Table (WPBT) - Disable",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "name": "DisableWpbtExecution",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksPreventDeviceMetadataFromNetwork",
+      "section": "tweaks",
+      "title": "Prevent Device Companion Apps",
+      "category": "Essential Tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksDisableNotifications",
+      "section": "tweaks",
+      "title": "System Tray Notifications & Calendar - Disable",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableNotificationCenter",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "ToastEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksDisableSearchIndexing",
+      "section": "tweaks",
+      "title": "Windows Search Indexing - Disable",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "services": [
+        {
+          "name": "WSearch",
+          "value": "Disabled",
+          "default": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksDisableBGapps",
+      "section": "tweaks",
+      "title": "Background Apps - Disable",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+          "name": "GlobalUserDisabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleDetailedBSoD",
+      "section": "tweaks",
+      "title": "BSoD Verbose Mode",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+          "name": "DisplayParameters",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+          "name": "DisableEmoticon",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleBatteryPercentage",
+      "section": "tweaks",
+      "title": "System Tray Battery Percentage",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "IsBatteryPercentageEnabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleDarkMode",
+      "section": "tweaks",
+      "title": "Dark Theme for Windows",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleShowExt",
+      "section": "tweaks",
+      "title": "File Explorer File Extensions",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleHiddenFiles",
+      "section": "tweaks",
+      "title": "File Explorer Hidden Files",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleVerboseLogon",
+      "section": "tweaks",
+      "title": "Logon Verbose Mode",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "VerboseStatus",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleNewOutlook",
+      "section": "tweaks",
+      "title": "Microsoft Outlook New Version",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+          "name": "UseNewOutlook",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+          "name": "HideNewOutlookToggle",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+          "name": "DoNewOutlookAutoMigration",
+          "type": "DWord",
+          "value": "0",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+          "name": "NewOutlookMigrationUserSetting",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleScrollbars",
+      "section": "tweaks",
+      "title": "Show scrollbars at all times",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Accessibility",
+          "name": "DynamicScrollbars",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleMouseAcceleration",
+      "section": "tweaks",
+      "title": "Mouse Acceleration",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseSpeed",
+          "type": "String",
+          "value": "1",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold1",
+          "type": "String",
+          "value": "6",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold2",
+          "type": "String",
+          "value": "10",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleNumLock",
+      "section": "tweaks",
+      "title": "Num Lock on Startup",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "Registry::HKEY_USERS\\.Default\\Control Panel\\Keyboard",
+          "name": "InitialKeyboardIndicators",
+          "type": "String",
+          "value": "2",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Control Panel\\Keyboard",
+          "name": "InitialKeyboardIndicators",
+          "type": "String",
+          "value": "2",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleWindowSnapping",
+      "section": "tweaks",
+      "title": "Window Snapping",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "WindowArrangementActive",
+          "type": "String",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleStandbyFix",
+      "section": "tweaks",
+      "title": "S0 Sleep Network Connectivity",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+          "name": "ACSettingIndex",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleHideSettingsHome",
+      "section": "tweaks",
+      "title": "Settings Home Page",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "SettingsPageVisibility",
+          "type": "String",
+          "value": "show:home",
+          "default": "hide:home"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleBingSearch",
+      "section": "tweaks",
+      "title": "Start Menu Bing Search",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "BingSearchEnabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleLoginBlur",
+      "section": "tweaks",
+      "title": "Logon Screen Acrylic Blur",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "DisableAcrylicBackgroundOnLogon",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleDisableLockscreen",
+      "section": "tweaks",
+      "title": "Lock Screen - Disable",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+          "name": "NoLockScreen",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleStartMenuRecommendations",
+      "section": "tweaks",
+      "title": "Start Menu Recommendations",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start",
+          "name": "HideRecommendedSection",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education",
+          "name": "IsEducationEnvironment",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "HideRecommendedSection",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleStickyKeys",
+      "section": "tweaks",
+      "title": "Disable Sticky Keys shortcut",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
+          "name": "Flags",
+          "type": "String",
+          "value": "506",
+          "default": "58"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleTaskbarAlignment",
+      "section": "tweaks",
+      "title": "Taskbar Centered Icons",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleTaskbarSearch",
+      "section": "tweaks",
+      "title": "Taskbar Search Icon",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ],
+      "choice": "taskbarSearch"
+    },
+    {
+      "id": "WPFToggleTaskView",
+      "section": "tweaks",
+      "title": "Taskbar Task View Icon",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleGameMode",
+      "section": "tweaks",
+      "title": "Game Mode",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "AllowAutoGameMode",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        },
+        {
+          "path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "name": "AutoGameModeEnabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFToggleLongPaths",
+      "section": "tweaks",
+      "title": "Enable Long Paths",
+      "category": "Customize Preferences",
+      "kind": "Toggle",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "LongPathsEnabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "WPFFeaturesdotnet",
+      "section": "features",
+      "title": ".NET Framework (Versions 2, 3, 4) - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "NetFx4-AdvSrvs",
+        "NetFx3"
+      ]
+    },
+    {
+      "id": "WPFFeatureshyperv",
+      "section": "features",
+      "title": "Hyper-V - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "Microsoft-Hyper-V-All"
+      ]
+    },
+    {
+      "id": "WPFFeatureslegacymedia",
+      "section": "features",
+      "title": "Legacy Media Components (WMP, DirectPlay) - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "WindowsMediaPlayer",
+        "MediaPlayback",
+        "DirectPlay",
+        "LegacyComponents"
+      ]
+    },
+    {
+      "id": "WPFFeaturewsl",
+      "section": "features",
+      "title": "Windows Subsystem for Linux (WSL) - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "VirtualMachinePlatform",
+        "Microsoft-Windows-Subsystem-Linux"
+      ]
+    },
+    {
+      "id": "WPFFeaturenfs",
+      "section": "features",
+      "title": "Network File System (NFS) - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "ServicesForNFS-ClientOnly",
+        "ClientForNFS-Infrastructure",
+        "NFS-Administration"
+      ]
+    },
+    {
+      "id": "WPFFeaturesSandbox",
+      "section": "features",
+      "title": "Windows Sandbox - Enable",
+      "category": "Features",
+      "kind": "Selection",
+      "features": [
+        "Containers-DisposableClientVM"
+      ]
+    },
+    {
+      "id": "WPFPanelComputer",
+      "title": "Computer Management",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "compmgmt.msc",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelControl",
+      "title": "Control Panel",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "control.exe",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelMouse",
+      "title": "Mouse Properties",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "main.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelNetwork",
+      "title": "Network Connections",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "ncpa.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelPower",
+      "title": "Power Panel",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "powercfg.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelPrograms",
+      "title": "Programs and Features",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "appwiz.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelRegion",
+      "title": "Region",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "intl.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelSecurity",
+      "title": "Security and Maintenance",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "wscui.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelSound",
+      "title": "Sound Settings",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "mmsys.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelSystem",
+      "title": "System Properties",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "sysdm.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelTimedate",
+      "title": "Time and Date",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "timedate.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelFirewall",
+      "title": "Windows Defender Firewall",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "firewall.cpl",
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelRestore",
+      "title": "Windows Restore",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "rstrui.exe",
+      "localOnly": true
+    },
+    {
+      "id": "nuseUserAccounts",
+      "title": "User accounts",
+      "category": "Legacy Windows Panels",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "Microsoft.UserAccounts",
+      "localOnly": true
+    },
+    {
+      "id": "nuseWindowsUpdate",
+      "title": "Open Windows Update",
+      "category": "Windows Update",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "ms-settings:windowsupdate",
+      "localOnly": true
+    },
+    {
+      "id": "nuseAppInstaller",
+      "title": "Open App Installer in Store",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1",
+      "localOnly": true
+    },
+    {
+      "id": "nuseShutUp",
+      "title": "Open O&O ShutUp10++ download page",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "panel": "https://www.oo-software.com/en/shutup10",
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksRestorePoint",
+      "title": "Create restore point",
+      "category": "Essential Tweaks",
+      "section": "tweaks",
+      "kind": "Selection",
+      "operation": "restorePoint",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksDiskCleanup",
+      "title": "Clean Windows component store",
+      "category": "Essential Tweaks",
+      "section": "tweaks",
+      "kind": "Selection",
+      "operation": "componentCleanup",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksDeleteTempFiles",
+      "title": "Remove older temporary files",
+      "category": "Essential Tweaks",
+      "section": "tweaks",
+      "kind": "Selection",
+      "operation": "tempCleanup",
+      "admin": false,
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksWidget",
+      "title": "Remove Windows Widgets",
+      "category": "Essential Tweaks",
+      "section": "tweaks",
+      "kind": "Selection",
+      "operation": "removeWidgets",
+      "admin": false,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFixesNetwork",
+      "title": "Reset TCP/IP and Winsock",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "networkReset",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFPanelDISM",
+      "title": "Repair Windows with DISM and SFC",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "repair",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFixesUpdate",
+      "title": "Reset Windows Update download cache",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "resetUpdate",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFixesNTPPool",
+      "title": "Use pool.ntp.org for time sync",
+      "category": "Fixes",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "ntp",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFWinUtilSSHServer",
+      "title": "Enable OpenSSH Server",
+      "category": "Remote Access",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "ssh",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFeatureRegBackup",
+      "title": "Schedule registry backup at 00:30",
+      "category": "Features",
+      "section": "features",
+      "kind": "Selection",
+      "operation": "regBackup",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFeatureEnableLegacyRecovery",
+      "title": "Enable legacy F8 recovery",
+      "category": "Features",
+      "section": "features",
+      "kind": "Selection",
+      "operation": "legacyBoot",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFFeatureDisableLegacyRecovery",
+      "title": "Restore standard boot menu",
+      "category": "Features",
+      "section": "features",
+      "kind": "Selection",
+      "operation": "standardBoot",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFAddUltPerf",
+      "title": "Use Ultimate Performance",
+      "category": "Power",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "ultimate",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFRemoveUltPerf",
+      "title": "Use Balanced",
+      "category": "Power",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "balanced",
+      "admin": true,
+      "localOnly": true
+    },
+    {
+      "id": "WPFTweaksIPv46",
+      "title": "Prefer IPv4",
+      "category": "Network",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "name": "DisabledComponents",
+          "type": "DWord",
+          "value": "32",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "ipv6"
+    },
+    {
+      "id": "WPFTweaksDisableIPv6",
+      "title": "Disable IPv6 on non-loopback interfaces",
+      "category": "Network",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "name": "DisabledComponents",
+          "type": "DWord",
+          "value": "255",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "ipv6"
+    },
+    {
+      "id": "WPFTweaksTeredo",
+      "title": "Disable Teredo",
+      "category": "Network",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "name": "DisabledComponents",
+          "type": "DWord",
+          "value": "8",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "ipv6"
+    },
+    {
+      "id": "WPFTweaksDisableExplorerAutoDiscovery",
+      "title": "Disable Explorer folder type detection",
+      "category": "Essential Tweaks",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+          "name": "FolderType",
+          "type": "String",
+          "value": "NotSpecified",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksWindowsAI",
+      "title": "Disable Recall snapshots and Windows Copilot policy",
+      "category": "AI privacy",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseNotepadAi",
+      "title": "Disable Notepad AI",
+      "category": "AI privacy",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad",
+          "name": "DisableAIFeatures",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseEdgeAi",
+      "title": "Disable Edge Copilot page context",
+      "category": "AI privacy",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "CopilotPageContext",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseExplorerThisPC",
+      "title": "Open File Explorer to This PC",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "explorer"
+    },
+    {
+      "id": "nuseExplorerHome",
+      "title": "Open File Explorer to Home",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": "2",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "explorer"
+    },
+    {
+      "id": "nuseExplorerDownloads",
+      "title": "Open File Explorer to Downloads",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": "3",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "explorer"
+    },
+    {
+      "id": "nuseExplorerOneDrive",
+      "title": "Open File Explorer to OneDrive",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "type": "DWord",
+          "value": "4",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "explorer"
+    },
+    {
+      "id": "nuseSearchHidden",
+      "title": "Hide taskbar search",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "taskbarSearch"
+    },
+    {
+      "id": "nuseSearchIcon",
+      "title": "Show taskbar search icon",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "taskbarSearch"
+    },
+    {
+      "id": "nuseSearchBox",
+      "title": "Show taskbar search box",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "type": "DWord",
+          "value": "2",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "taskbarSearch"
+    },
+    {
+      "id": "nuseSearchLabel",
+      "title": "Show taskbar search icon and label",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "type": "DWord",
+          "value": "3",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "taskbarSearch"
+    },
+    {
+      "id": "nuseMpoDefault",
+      "title": "Use default MPO settings",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "OverlayTestMode",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "DisableOverlays",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "mpo"
+    },
+    {
+      "id": "nuseMpoCompatibility",
+      "title": "Disable MPO for compatibility",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "OverlayTestMode",
+          "type": "DWord",
+          "value": "5",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "DisableOverlays",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "mpo"
+    },
+    {
+      "id": "nuseMpoOff",
+      "title": "Disable MPO and overlays",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "name": "OverlayTestMode",
+          "type": "DWord",
+          "value": "5",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "DisableOverlays",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ],
+      "choice": "mpo"
+    },
+    {
+      "id": "nuseTransparency",
+      "title": "Disable transparency",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseSuggestions",
+      "title": "Disable Windows tips",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseStartRecent",
+      "title": "Hide recent files in Start",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseTaskbarLastActive",
+      "title": "Switch to the last active window from the taskbar",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LastActiveClick",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseSnapAssist",
+      "title": "Disable Snap suggestions",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "SnapAssist",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseSnapLayouts",
+      "title": "Hide Snap Layouts on maximize",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "EnableSnapAssistFlyout",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseSnapBar",
+      "title": "Hide Snap Layouts at the top of the screen",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "EnableSnapBar",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseWebSearch",
+      "title": "Disable web search suggestions",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseSyncAds",
+      "title": "Hide cloud provider ads in File Explorer",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSyncProviderNotifications",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseDriverUpdates",
+      "title": "Exclude drivers from Windows Update",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseNoUpdateRestart",
+      "title": "Keep Windows Update from restarting while signed in",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoRebootWithLoggedOnUsers",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseFastStartup",
+      "title": "Disable Fast Startup",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "HiberbootEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseAds",
+      "title": "Disable advertising ID",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseTailored",
+      "title": "Disable tailored experiences",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseGameDvr",
+      "title": "Disable Game DVR recording",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseEdgeStartup",
+      "title": "Disable Edge startup boost",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseEdgeBackground",
+      "title": "Disable Edge background mode",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseStartupDelay",
+      "title": "Disable startup app delay",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+          "name": "StartupDelayInMSec",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseTrayIcons",
+      "title": "Show taskbar on multiple displays",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarEnabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseDisableToasts",
+      "title": "Disable app notifications",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "ToastEnabled",
+          "type": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "nuseMouseHover",
+      "title": "Use fast mouse hover (100 ms)",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseHoverTime",
+          "type": "String",
+          "value": "100",
+          "default": "400"
+        }
+      ]
+    },
+    {
+      "id": "nusePowerThrottle",
+      "title": "Disable power throttling",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+          "name": "PowerThrottlingOff",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseThisPCIcon",
+      "title": "Show desktop icon for This PC",
+      "category": "Desktop",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{20D04FE0-3AEA-1069-A2D8-08002B30309D}",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseRecycleIcon",
+      "title": "Show desktop icon for Recycle Bin",
+      "category": "Desktop",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{645FF040-5081-101B-9F08-00AA002F954E}",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseUserFilesIcon",
+      "title": "Show desktop icon for User files",
+      "category": "Desktop",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{59031a47-3f72-44a7-89c5-5595fe6b30ee}",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseDesktopControlIcon",
+      "title": "Show desktop icon for Control Panel",
+      "category": "Desktop",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseDesktopNetworkIcon",
+      "title": "Show desktop icon for Network",
+      "category": "Desktop",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseDnsGoogle",
+      "title": "Google",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsCloudflare",
+      "title": "Cloudflare",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "1.1.1.1",
+        "1.0.0.1",
+        "2606:4700:4700::1111",
+        "2606:4700:4700::1001"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsCloudflare_Malware",
+      "title": "Cloudflare · malware",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "1.1.1.2",
+        "1.0.0.2",
+        "2606:4700:4700::1112",
+        "2606:4700:4700::1002"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsCloudflare_Malware_Adult",
+      "title": "Cloudflare · malware and adult content",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "1.1.1.3",
+        "1.0.0.3",
+        "2606:4700:4700::1113",
+        "2606:4700:4700::1003"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsOpen_DNS",
+      "title": "OpenDNS",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "208.67.222.222",
+        "208.67.220.220",
+        "2620:119:35::35",
+        "2620:119:53::53"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsQuad9",
+      "title": "Quad9",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "9.9.9.9",
+        "149.112.112.112",
+        "2620:fe::fe",
+        "2620:fe::9"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsAdGuard_Ads_Trackers",
+      "title": "AdGuard · ads and trackers",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "94.140.14.14",
+        "94.140.15.15",
+        "2a10:50c0::ad1:ff",
+        "2a10:50c0::ad2:ff"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsAdGuard_Ads_Trackers_Malware_Adult",
+      "title": "AdGuard · ads, malware and adult content",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "dns": [
+        "94.140.14.15",
+        "94.140.15.16",
+        "2a10:50c0::bad1:ff",
+        "2a10:50c0::bad2:ff"
+      ],
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsDhcp",
+      "title": "Use automatic DNS (DHCP)",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dns",
+      "admin": true,
+      "choice": "dns"
+    },
+    {
+      "id": "nuseDnsFastest",
+      "title": "Use fastest DNS (Google or Cloudflare)",
+      "category": "DNS",
+      "section": "tools",
+      "kind": "Selection",
+      "operation": "dnsFastest",
+      "admin": true,
+      "choice": "dns"
+    },
+    {
+      "id": "nuseUpdateDefault",
+      "title": "Windows Update defaults",
+      "category": "Windows Update",
+      "section": "tools",
+      "kind": "Selection",
+      "choice": "update",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdates",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdatesPeriodInDays",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseUpdateSecurity",
+      "title": "Defer feature and quality updates",
+      "category": "Windows Update",
+      "section": "tools",
+      "kind": "Selection",
+      "choice": "update",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays",
+          "type": "DWord",
+          "value": "365",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdates",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdatesPeriodInDays",
+          "type": "DWord",
+          "value": "4",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "type": "DWord",
+          "value": "<RemoveEntry>",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "WPFTweaksRightClickMenu",
+      "title": "Use the classic context menu",
+      "category": "Customize Preferences",
+      "section": "tweaks",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "type": "String",
+          "value": "",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    }
+  ],
+  "presets": {
+    "Standard": [
+      "WPFTweaksRestorePoint",
+      "WPFTweaksActivity",
+      "WPFTweaksConsumerFeatures",
+      "WPFTweaksWPBT",
+      "WPFTweaksLocation",
+      "WPFTweaksServices",
+      "WPFTweaksTelemetry",
+      "WPFTweaksDeliveryOptimization",
+      "WPFTweaksEndTaskOnTaskbar"
+    ],
+    "Minimal": [
+      "WPFTweaksConsumerFeatures",
+      "WPFTweaksWPBT",
+      "WPFTweaksServices",
+      "WPFTweaksTelemetry"
+    ],
+    "Advanced": [
+      "WPFTweaksRestorePoint",
+      "WPFTweaksActivity",
+      "WPFTweaksConsumerFeatures",
+      "WPFTweaksWPBT",
+      "WPFTweaksLocation",
+      "WPFTweaksServices",
+      "WPFTweaksTelemetry",
+      "WPFTweaksDeliveryOptimization",
+      "WPFTweaksEndTaskOnTaskbar",
+      "WPFTweaksRevertStartMenu"
+    ],
+    "AppxDefault": [
+      "WPFAppxMicrosoft_WindowsFeedbackHub",
+      "WPFAppxMicrosoft_GetHelp",
+      "WPFAppxMicrosoft_MicrosoftOfficeHub",
+      "WPFAppxMicrosoft_WindowsCalculator",
+      "WPFAppxClipchamp_Clipchamp",
+      "WPFAppxMicrosoft_WindowsAlarms",
+      "WPFAppxMicrosoftCorporationII_QuickAssist",
+      "WPFAppxMicrosoft_WindowsSoundRecorder",
+      "WPFAppxMicrosoft_MicrosoftStickyNotes",
+      "WPFAppxMicrosoft_Todos",
+      "WPFAppxMicrosoft_MicrosoftSolitaireCollection",
+      "WPFAppxMicrosoft_PowerAutomateDesktop",
+      "WPFAppxMicrosoft_WindowsDevHome",
+      "WPFAppxMicrosoft_BingWeather",
+      "WPFAppxMicrosoft_StartExperiencesApp",
+      "WPFAppxMicrosoft_BingNews",
+      "WPFAppxMicrosoft_Copilot",
+      "WPFAppxMicrosoft_BingSearch"
+    ]
+  }
+}

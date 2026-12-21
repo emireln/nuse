@@ -3,7 +3,7 @@ import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
-import catalog from '../generated/catalog.json';
+import catalog from '../catalog/windows.json';
 import { icon } from './icons.js';
 import { installDropdowns } from './dropdowns.js';
 import { createNotificationStore, notificationTargets } from './notifications.js';
@@ -28,17 +28,23 @@ const desktop = '__TAURI_INTERNALS__' in window;
 const windowHandle = desktop ? getCurrentWindow() : null;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const narrowWindow = matchMedia('(max-width:800px)');
-const catalogSections = ['apps', 'tweaks', 'features', 'appx'];
-const compatibilityTabs = { apps:1, tweaks:2, features:3, appx:6, tools:3 };
+const catalogSections = ['apps', 'tweaks', 'features', 'appx', 'tools'];
 const itemsById = new Map(catalog.items.map(item => [item.id, item]));
-const supported = ({ kind }) => kind === 'Selection' || kind === 'Toggle';
-const knownIds = new Set(catalog.items.filter(supported).map(item => item.id));
+const knownIds = new Set(catalog.items.filter(item => !item.localOnly).map(item => item.id));
+const reversible = item => Boolean((item.registry?.length || item.features?.length || item.services?.length)
+  && (!item.operation || item.operation === 'hibernate') && !item.registry?.some(change => change.default == null));
+const selectedConfigIds = () => [...state.selections].filter(id => knownIds.has(id));
+const scanned = new Map();
+const scansInProgress = new Set();
+const queue = [];
+const jobHistory = [];
+let nextJobId = 1;
 const state = {
   section: 'apps', query: '', category: '', language: localStorage.getItem('nuse.lang') ||
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
   selections: new Set(), busy: false, session: null, authMode:'signIn', authEmail:'', remote: [], shares: [],
   sidebarOpen: localStorage.getItem('nuse.sidebar') === null ? !narrowWindow.matches : localStorage.getItem('nuse.sidebar') === 'open',
-  signingOut:false, maximized:false, packageProgress:null,
+  signingOut:false, maximized:false, packageProgress:null, packageManager:'winget',
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: desktop ? null : fallbackVersion, availableUpdate: null,
 };
@@ -195,7 +201,7 @@ function renderShell() {
     </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
     <nav class="rail" id="nuse-sidebar" aria-label="Nuse"><div class="rail-content">
-      ${[...catalogSections, 'monitor', 'tools', 'configs','assistant'].map(navButton).join('')}
+      ${[...catalogSections, 'monitor', 'configs','assistant'].map(navButton).join('')}
       <div class="rail-bottom">${bottomNav()}</div>
     </div></nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
@@ -211,7 +217,7 @@ function renderView() {
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
-    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
+    content.innerHTML = ({ queue: jobsView, media: mediaView, configs: configurationsView, account: accountView, friends: social.page,
       settings: settingsView, announcements: announcementsView, notifications: notificationsView, monitor:monitor.page, assistant:assistant.page })[state.section]();
   }
   updateMascot(content.querySelector('[data-ai-mascot]'));
@@ -224,32 +230,43 @@ function renderCatalog(content) {
   const filters = dropdown(state.category ? categoryName(state.category) : t('all'),
     ['', ...categoriesForView].map(category => button('category', category ? categoryName(category) : t('all'), '', '',
       `data-value="${esc(category)}" ${category === state.category ? 'aria-current="true"' : ''}`)));
-  const presets = state.section === 'tweaks' ? dropdown(t('presets'),
-    Object.keys(catalog.presets).map(name => button('preset', t(name), '', '', `data-value="${esc(name)}"`))) : '';
-  const headerAction = state.section === 'apps'
-    ? `<div class="actions">${button('upgrade', t('upgrade'), '', 'quiet', disabled(state.busy))}
-       ${button('compat', t('details'), 'external', 'quiet')}</div>`
-    : button('compat', t('details'), 'external', 'quiet');
+  const names = state.section === 'tweaks' ? ['Standard','Minimal','Advanced'] : state.section === 'appx' ? ['AppxDefault'] : [];
+  const presets = names.length ? dropdown(t('presets'),
+    names.map(name => button('preset', t(name), '', '', `data-value="${esc(name)}"`))) : '';
+  const actions = [button('job-queue', t('jobs'), '', 'quiet')];
+  if (state.section === 'tools') {
+    actions.push(button('open-media', t('setupMedia'), '', 'quiet'), button('logs', t('activity'), '', 'quiet'));
+  }
+  if (state.section === 'apps') actions.push(button('upgrade', t('upgrade'), '', 'quiet'));
+  if (['apps','tweaks','appx'].includes(state.section)) {
+    actions.push(button('scan-catalog', t(scansInProgress.has(state.section) ? 'scanRunning'
+      : state.section === 'tweaks' ? 'scanTweaks' : 'scanApps'), '', 'quiet', disabled(scansInProgress.has(state.section) || state.busy)));
+  }
+  const headerAction = `<div class="actions">${actions.join('')}</div>`;
+  const packageSource = state.section === 'apps' ? dropdown(t(state.packageManager === 'winget' ? 'wingetName' : 'chocoName'),
+    ['winget','choco'].map(value => button('package-manager', t(value + 'Name'), '', '', `data-value="${value}"`))) : '';
   content.innerHTML = `${heading(state.section, headerAction)}
     <div class="controls"><label class="search">${icon('search',16)}
       <input id="search" type="search" value="${esc(state.query)}" placeholder="${t('search')}" aria-label="${t('search')}">
-    </label>${filters}${presets}</div>
+    </label>${filters}${presets}${packageSource}</div>
     <div id="rows" class="group"></div>`;
   renderRows();
 }
 
 function renderRows() {
-  const items = applyFilters(catalog.items, state.section, state.category, state.query, label)
+  const visible = state.section === 'apps' && state.packageManager === 'choco'
+    ? catalog.items.filter(item => item.choco) : catalog.items;
+  const items = applyFilters(visible, state.section, state.category, state.query, label)
     .sort((a, b) => state.section === 'apps' ? label(a).localeCompare(label(b)) : 0);
   document.querySelector('#rows').innerHTML = items.length ? items.map(item => {
     const title = esc(label(item));
-    const trailing = supported(item)
-      ? `<input class="switch" type="checkbox" role="switch" data-select="${esc(item.id)}" aria-label="${title}"
-           ${state.selections.has(item.id) ? 'checked' : ''}>`
-      : button('compat', '', 'external', 'quiet', `aria-label="${t('open')}" title="${t('open')}"`);
-    const element = supported(item) ? 'label' : 'div';
-    return `<${element} class="row"><span class="item-icon">${icon(state.section, 15)}</span>
-      <span class="item-text">${title}</span>${trailing}</${element}>`;
+    const found = scanned.get(state.section)?.has(item.id);
+    return `<div class="row"><span class="item-icon">${icon(state.section, 15)}</span>
+      <label class="item-text" for="pick-${esc(item.id)}">${title}
+        ${found ? `<small> · ${t(state.section === 'tweaks' ? 'detectedTweak' : 'installed')}</small>` : ''}</label>
+      ${button('technical', t('technical'), '', 'quiet', `data-id="${esc(item.id)}"`)}
+      <input id="pick-${esc(item.id)}" class="switch" type="checkbox" data-select="${esc(item.id)}"
+        ${state.selections.has(item.id) ? 'checked' : ''}></div>`;
   }).join('') : `<p class="empty">${t('none')}</p>`;
 }
 
@@ -259,13 +276,23 @@ function refreshStatus() {
   if (status.hidden) return;
   const selection = [...state.selections].filter(id => itemsById.get(id)?.section === state.section);
   const active = state.selections.size;
+  const useChoco = state.section === 'apps' && state.packageManager === 'choco';
+  const selectedApps = useChoco ? selection.filter(id => itemsById.get(id).choco) : selection;
   const actions = [
-    button('clear', t('clear'), '', 'quiet', disabled(!active || state.busy)),
+    button('clear', t('clear'), '', 'quiet', disabled(!active)),
     ...(state.section === 'apps' ? [
-      button('uninstall', t('uninstall'), '', '', disabled(!selection.length || state.busy)),
+      button('upgrade-selected', t('upgrade-selected'), '', '', disabled(!selectedApps.length)),
+      button('uninstall', t('uninstall'), '', '', disabled(!selectedApps.length)),
     ] : []),
-    button('apply', t(state.busy ? 'slow' : active === selection.length && state.section === 'apps' ? 'install'
-      : active === selection.length && state.section === 'appx' ? 'removeStore' : 'apply'), 'arrow', 'primary', disabled(!active || state.busy)),
+    ...(['tweaks','features'].includes(state.section) ? [
+      button('undo', t('undo'), '', '', disabled(!selection.some(id => reversible(itemsById.get(id))))),
+    ] : []),
+    ...(state.section === 'appx' ? [
+      button('reinstall', t('reinstall'), '', '', disabled(!selection.some(id => itemsById.get(id).store))),
+      button('deprovision', t('deprovision'), '', '', disabled(!selection.length)),
+    ] : []),
+    button('apply', t(useChoco || active === selection.length && state.section === 'apps' ? 'install'
+      : active === selection.length && state.section === 'appx' ? 'removeStore' : 'apply'), 'arrow', 'primary', disabled(useChoco ? !selectedApps.length : !active)),
   ];
   const progress = state.busy && state.packageProgress;
   const statusText = progress
@@ -274,11 +301,70 @@ function refreshStatus() {
   status.innerHTML = `<output aria-live="polite">${esc(statusText)}</output><div class="actions">${actions.join('')}</div>`;
 }
 
-function toolsView() {
-  return heading('tools', button('logs', t('activity'), '', 'quiet')) + '<div class="group">' +
-    Object.entries({ toolIso:5, toolUpdate:4, toolRepair:3, toolDns:2, toolAdvanced:2 }).map(([key, tab]) =>
-      `<div class="row"><span class="item-icon">${icon('tools',15)}</span><span class="item-text">${t(key)}</span>
-      ${button('compat', t('open'), 'external', 'quiet', `data-value="${tab}"`)}</div>`).join('') + '</div>';
+function jobsView() {
+  const jobs = [...queue, ...jobHistory];
+  return heading('jobs', button('open-tools', t('tools'), 'back', 'quiet')) +
+    `<div class="group">${jobs.length ? jobs.map((job, index) => `<div class="row">
+      <span class="item-text">${esc(t(job.label))} · ${esc(t(job.status))}
+        ${job.ids.length ? `<small> · ${job.ids.map(id => esc(label(itemsById.get(id)))).join(', ')}</small>` : ''}
+      </span>${job.status === 'queued' ? `${button('move-job', t('moveUp'), '', 'quiet',
+        `data-id="${job.id}" ${disabled(index < 2)}`)}
+      ${button('cancel-job', t('cancel'), '', 'quiet', `data-id="${job.id}"`)}` : ''}
+      </div>`).join('') : `<p class="empty">${t('noJobs')}</p>`}</div>`;
+}
+
+function mediaView() {
+  const zone = (value, key) => `<option value="${esc(value)}">${esc(t(key))}</option>`;
+  const tweaks = setupTweakIds();
+  return heading('setupMedia', button('open-tools', t('tools'), 'back', 'quiet')) +
+    `<form id="setup-media" class="auth-fields">
+      <label>${t('setupMode')}<select name="mode">
+        ${zone('xml','setupXml')}${zone('iso','setupIso')}${zone('usb','setupUsb')}
+      </select></label>
+      <label data-media-source hidden>${t('sourceIso')}<input name="source" maxlength="240" spellcheck="false" autocomplete="off"></label>
+      <label><span data-media-destination>${t('outputXml')}</span><input name="destination" maxlength="240" spellcheck="false" autocomplete="off" required></label>
+      <label>${t('setupLocale')}<select name="setupLocale">
+        <option value="en-US">English (United States)</option><option value="pt-BR">Português (Brasil)</option>
+      </select></label>
+      <label>${t('computerName')}<input name="computerName" maxlength="15" pattern="[A-Za-z0-9\\-]{1,15}" spellcheck="false"></label>
+      <label>${t('imageIndex')}<input type="number" name="imageIndex" min="1" max="65535" step="1"></label>
+      <label>${t('setupTimeZone')}<select name="timeZone">
+        ${zone('','setupDefault')}${zone('UTC','zoneUtc')}${zone('E. South America Standard Time','zoneBrazil')}
+        ${zone('Eastern Standard Time','zoneEastern')}${zone('Pacific Standard Time','zonePacific')}
+      </select></label>
+      ${tweaks.length ? `<label class="setup-tweaks"><input type="checkbox" name="includeTweaks">
+        <span>${t('setupTweaks')} · ${tweaks.length}</span></label>` : ''}
+      <p class="muted" data-media-help>${t('setupXmlHelp')}</p>
+      <div class="actions"><button class="primary" ${disabled(state.busy)}> ${t(state.busy ? 'slow' : 'review')}</button></div>
+    </form>`;
+}
+
+function setupTweakIds() {
+  return [...state.selections].filter(id => {
+    const item = itemsById.get(id);
+    return item.section === 'tweaks' && !item.operation && !item.services?.length && item.registry?.length
+      && item.registry.every(change => change.path.startsWith('HKCU:'))
+      && item.registry.some(change => change.value !== '<RemoveEntry>');
+  });
+}
+
+function showTechnical(item) {
+  const registryValue = value => value === '<RemoveEntry>' ? t('removeRegistryValue') : value;
+  const changes = (item.registry ?? []).map(change => {
+    const initial = change.default == null ? '' : ` · ${t('defaultValue')} ${registryValue(change.default)}`;
+    return `${change.path} · ${change.name || t('defaultValue')} · ${change.type} → ${registryValue(change.value)}${initial}`;
+  });
+  const values = [...changes,
+    ...(item.services ?? []).map(service => `${service.name} → ${t(service.value)} · ${t('defaultValue')} ${t(service.default)}`),
+    ...(item.features ?? []), ...(item.dns ?? []),
+    ...[item.winget, item.choco, item.package, item.store, item.panel].filter(Boolean),
+  ];
+  dialog.innerHTML = `<form method="dialog"><h2>${esc(label(item))}</h2>
+    ${values.length ? `<ul class="technical-list">${values.map(value => `<li>${esc(value)}</li>`).join('')}</ul>` : ''}
+    <p>${t(item.admin || item.features?.length || item.services?.length ||
+      item.registry?.some(change => !change.path.startsWith('HKCU:')) ? 'admin' : 'currentUserJob')}</p>
+    <div class="actions"><button autofocus>${t('closeDetails')}</button></div></form>`;
+  dialog.showModal();
 }
 
 function configurationRows(configurations, remote = false) {
@@ -444,23 +530,87 @@ function confirmAction(title, description, items = []) {
 
 async function execute(action) {
   if (!desktop) return notify('nativeOnly');
-  if (state.busy) return notify('busy');
-  const ids = action === 'upgrade' ? [] : [...state.selections].filter(id =>
-    action !== 'uninstall' || (itemsById.get(id)?.section === 'apps' && itemsById.get(id).winget));
+  const section = state.section;
+  const useChoco = section === 'apps' && state.packageManager === 'choco';
+  const ids = action === 'upgrade' ? [] : [...state.selections].filter(id => {
+    const item = itemsById.get(id);
+    if (useChoco) return item.section === 'apps' && Boolean(item.choco);
+    if (action === 'apply') return true;
+    if (item.section !== section) return false;
+    if (action === 'undo') return reversible(item);
+    if (action === 'reinstall') return Boolean(item.store);
+    if (action === 'deprovision') return Boolean(item.package);
+    return item.section === 'apps' && Boolean(item.winget);
+  });
   if (!ids.length && action !== 'upgrade') return notify('selection');
-  if (!await confirmAction(t(action === 'apply' ? 'review' : action), t('admin'), ids.map(id => label(itemsById.get(id))))) return;
+  if (queue.length >= 10) return notify('queueFull');
+  const jobLabel = action === 'apply' && ids.every(id => itemsById.get(id).section === 'appx') ? 'removeStore'
+    : action === 'apply' && ids.every(id => itemsById.get(id).section === 'apps') ? 'install' : action;
+  const description = useChoco ? 'chocoReview' : action === 'undo' ? 'undoDefaults' : action === 'deprovision'
+    ? 'deprovisionReview' : ids.some(id => itemsById.get(id).operation === 'ssh')
+    ? 'sshReview' : ids.some(id => itemsById.get(id).operation?.startsWith('dns')) ? 'dnsReview' : 'admin';
+  if (!await confirmAction(t(jobLabel), t(description), ids.map(id => label(itemsById.get(id))))) return;
+  const command = useChoco ? { apply:'choco-install', uninstall:'choco-uninstall', 'upgrade-selected':'choco-upgrade', upgrade:'choco-all' }[action] : action;
+  queue.push({ id:nextJobId++, label:jobLabel, status:'queued', action:command, ids });
+  if (state.section === 'queue') renderView();
+  void runQueue();
+}
+
+async function runQueue() {
+  if (state.busy || !queue.length) return;
   state.busy = true;
-  refreshStatus();
+  const job = queue[0];
+  job.status = 'slow';
+  if (state.section === 'queue') renderView(); else refreshStatus();
   try {
-    await invoke('run_job', { action, ids });
-    notify('done');
+    const result = await invoke('run_job', { action:job.action, ids:job.ids });
+    job.status = result.restartRequired ? 'restartRequired' : 'done';
+    for (const section of new Set(job.ids.map(id => itemsById.get(id).section))) scanned.delete(section);
+    if (job.action === 'upgrade' || job.action === 'choco-all') scanned.delete('apps');
+    notify(job.status);
+  } catch (error) {
+    job.status = errorKey(error);
+    notify(job.status);
   } finally {
+    queue.shift();
+    jobHistory.unshift(job);
+    jobHistory.splice(20);
     state.busy = false;
     state.packageProgress = null;
-    refreshStatus();
+    if (state.section === 'queue' || catalogSections.includes(state.section)) renderView();
+    void runQueue();
   }
 }
 
+function selectItem(id) {
+  const choice = itemsById.get(id)?.choice;
+  if (choice) {
+    for (const selected of state.selections) {
+      if (itemsById.get(selected)?.choice === choice) state.selections.delete(selected);
+    }
+  }
+  state.selections.add(id);
+}
+
+async function scanCatalog() {
+  if (!desktop) return notify('nativeOnly');
+  if (state.busy) return notify('busy');
+  const section = state.section;
+  if (scansInProgress.has(section)) return;
+  scansInProgress.add(section);
+  renderView();
+  try {
+    const ids = await invoke('scan_catalog', { section });
+    scanned.set(section, new Set(ids));
+    if (section === 'tweaks' && state.section === section) {
+      for (const id of ids) selectItem(id);
+    }
+    notify(ids.length ? 'scanDone' : 'scanEmpty');
+  } finally {
+    scansInProgress.delete(section);
+    if (state.section === section) renderView();
+  }
+}
 function loadSelection(selections) {
   state.selections = new Set(readSelections(selections, knownIds));
   const item = itemsById.get(state.selections.values().next().value);
@@ -536,6 +686,13 @@ document.addEventListener('input', event => {
   }
 });
 document.addEventListener('keydown', event => {
+  if (event.ctrlKey && event.key.toLowerCase() === 'f' && catalogSections.includes(state.section) && !dialog.open) {
+    event.preventDefault();
+    const search = document.querySelector('#search');
+    search.focus();
+    search.select();
+    return;
+  }
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing ||
       !event.target.matches('[data-ai-form="message"] textarea')) return;
   event.preventDefault();
@@ -545,15 +702,25 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('change', async event => {
   const input = event.target;
-  if ('aiSync' in input.dataset) {
+  if (input.name === 'mode' && input.form?.id === 'setup-media') {
+    const fields = input.form;
+    const mode = input.value;
+    fields.querySelector('[data-media-source]').hidden = mode === 'xml';
+    fields.elements.source.required = mode !== 'xml';
+    fields.querySelector('[data-media-destination]').textContent = t({ xml:'outputXml', iso:'outputIso', usb:'outputUsb' }[mode]);
+    fields.querySelector('[data-media-help]').textContent = t({ xml:'setupXmlHelp', iso:'setupIsoHelp', usb:'setupUsbHelp' }[mode]);
+  } else if ('aiSync' in input.dataset) {
     try { await assistant.toggleSync(input.checked); }
     catch (error) { notify(errorKey(error)); }
   } else if (input.id === 'ai-attachment-input' && input.files.length) {
     await assistant.addFiles([...input.files]);
     input.value = '';
   } else if (input.dataset.select) {
-    if (input.checked) state.selections.add(input.dataset.select);
+    if (input.checked) selectItem(input.dataset.select);
     else state.selections.delete(input.dataset.select);
+    for (const control of document.querySelectorAll('[data-select]')) {
+      control.checked = state.selections.has(control.dataset.select);
+    }
     refreshStatus();
   } else if (input.id === 'avatar-file' && input.files[0]) {
     try { await social.editPhoto(input.files[0]); }
@@ -621,16 +788,29 @@ document.addEventListener('click', async event => {
       renderView();
       return;
     }
-    if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
-    if (['support','releases','logs','compat'].includes(action)) {
+    if (['apply','undo','uninstall','upgrade','upgrade-selected','reinstall','deprovision'].includes(action)) return await execute(action);
+    if (action === 'scan-catalog') return await scanCatalog();
+    if (action === 'technical') return showTechnical(itemsById.get(id));
+    if (action === 'job-queue') return navigate('queue');
+    if (action === 'open-tools') return navigate('tools');
+    if (action === 'open-media') return navigate('media');
+    if (action === 'package-manager') {
+      state.packageManager = value;
+      return renderView();
+    }
+    if (action === 'cancel-job' || action === 'move-job') {
+      const index = queue.findIndex(job => job.id === Number(id) && job.status === 'queued');
+      if (index > 0 && action === 'cancel-job') queue.splice(index, 1);
+      if (index > 1 && action === 'move-job') [queue[index - 1], queue[index]] = [queue[index], queue[index - 1]];
+      return renderView();
+    }
+    if (['support','releases','logs'].includes(action)) {
       if (!desktop) return action === 'support' ? window.open('https://buymeacoffee.com/emireln', '_blank', 'noopener') : notify('nativeOnly');
-      return await (action === 'compat'
-        ? invoke('open_compatibility', { tab:Number(value ?? compatibilityTabs[state.section] ?? 1) })
-        : invoke('open_link', { kind:action }));
+      return await invoke('open_link', { kind:action });
     }
     if (action === 'category') { state.category = value; renderView(); }
     if (action === 'preset') {
-      catalog.presets[value].filter(id => knownIds.has(id)).forEach(id => state.selections.add(id));
+      catalog.presets[value].forEach(selectItem);
       renderView();
     }
     if (action === 'clear') { state.selections.clear(); renderView(); }
@@ -648,8 +828,8 @@ document.addEventListener('click', async event => {
       renderView();
     }
     if (action === 'import') document.querySelector('#import').click();
-    if (action === 'export' && state.selections.size) {
-      const blob = new Blob([JSON.stringify([...state.selections], null, 2)], { type:'application/json' });
+    if (action === 'export' && selectedConfigIds().length) {
+      const blob = new Blob([JSON.stringify(selectedConfigIds(), null, 2)], { type:'application/json' });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
@@ -717,6 +897,37 @@ document.addEventListener('submit', async event => {
   const form = event.target;
   const data = new FormData(form);
   const submit = event.submitter ?? form.querySelector('button');
+  if (form.id === 'setup-media') {
+    if (!desktop) return notify('nativeOnly');
+    if (state.busy) return notify('busy');
+    const mode = data.get('mode');
+    const source = data.get('source').trim();
+    const destination = data.get('destination').trim();
+    const options = { locale:data.get('setupLocale'), computerName:data.get('computerName').trim(),
+      imageIndex:data.get('imageIndex') ? Number(data.get('imageIndex')) : null, timeZone:data.get('timeZone'),
+      tweaks:data.has('includeTweaks') ? setupTweakIds() : [] };
+    const items = mode === 'xml' ? [destination] : [source, destination];
+    items.push(...options.tweaks.map(id => label(itemsById.get(id))));
+    const mediaHelp = t({ xml:'setupXmlHelp', iso:'setupIsoHelp', usb:'setupUsbHelp' }[mode]);
+    const description = options.tweaks.length ? `${mediaHelp} ${t('setupTweaksReview')}` : mediaHelp;
+    if (!await confirmAction(t('setupMedia'), description, items)) return;
+    state.busy = true;
+    submit.disabled = true;
+    submit.textContent = t('slow');
+    try {
+      await (mode === 'xml' ? invoke('save_answer_file', { options, destination })
+        : invoke('build_setup_media', { options, source, destination, usb:mode === 'usb' }));
+      notify('mediaSaved');
+    } catch (error) { notify(errorKey(error)); }
+    finally {
+      state.busy = false;
+      submit.disabled = false;
+      submit.textContent = t('review');
+      if (state.section === 'queue') renderView(); else refreshStatus();
+      void runQueue();
+    }
+    return;
+  }
   if (submit?.disabled) return;
   if (submit) submit.disabled = true;
   try {
@@ -757,8 +968,9 @@ document.addEventListener('submit', async event => {
     }
     if (form.id.startsWith('save-')) {
       const name = data.get('name').trim();
-      if (!name || !state.selections.size) return notify('selection');
-      const row = { name, selections:[...state.selections] };
+      const selections = selectedConfigIds();
+      if (!name || !selections.length) return notify('selection');
+      const row = { name, selections };
       if (form.id === 'save-cloud') {
         checked(await cloud.from('configurations').insert(row));
         await refreshCloud();

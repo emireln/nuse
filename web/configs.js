@@ -18,5 +18,5 @@ export function applyFilters(items, section, category, query, title) {
   const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return items.filter(item => item.section === section &&
     (!category || item.category === category) &&
-    words.every(word => `${title(item)} ${item.title} ${item.winget ?? ''}`.toLocaleLowerCase().includes(word)));
+    words.every(word => `${title(item)} ${item.title} ${item.winget ?? ''} ${item.choco ?? ''}`.toLocaleLowerCase().includes(word)));
 }

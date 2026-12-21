@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.1.16",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Nuse now runs Windows settings, optional features, DNS changes and repairs through its own backend. Review changes, manage waiting jobs and see the settings each job changes.",
+        "pt": "O Nuse agora aplica ajustes, gerencia recursos opcionais, altera o DNS e executa reparos do Windows com um backend próprio. Revise as alterações, gerencie a fila e veja o que cada operação modifica."
+      },
+      {
+        "en": "Added installed app detection, selected updates, Chocolatey support and Microsoft Store app management for the current user or all users.",
+        "pt": "Adicionamos a detecção de programas instalados, a atualização da seleção, o suporte ao Chocolatey e o gerenciamento de apps da Microsoft Store na conta atual ou em todas as contas."
+      },
+      {
+        "en": "Create Windows Setup answer files and add them to an ISO or a prepared UEFI USB drive.",
+        "pt": "Crie arquivos de resposta para a instalação do Windows e inclua-os em uma ISO ou em uma unidade USB UEFI já preparada."
+      }
+    ]
+  },
+  {
     "version": "0.1.15",
     "date": "2026-12-21",
     "items": [

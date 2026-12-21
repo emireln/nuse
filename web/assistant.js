@@ -12,7 +12,7 @@ const providers = {
 
 const pages = {
   view_apps:'apps', view_tweaks:'tweaks', view_features:'features', view_store:'appx',
-  view_tools:'tools', view_configs:'configs', view_friends:'friends', view_account:'account', view_settings:'settings',
+  view_tools:'tools', repair_tools:'tools', view_configs:'configs', view_friends:'friends', view_account:'account', view_settings:'settings',
 };
 const actions = {
   startup:['aiStartup'], storage:['aiStorage'], task_manager:['aiTaskManager'],

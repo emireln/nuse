@@ -3,10 +3,11 @@
 mod assistant;
 mod monitor;
 mod packages;
+mod setup_media;
+mod windows_jobs;
 
 use serde::Deserialize;
 use std::{
-    io::Write,
     os::windows::process::CommandExt,
     path::PathBuf,
     process::{Command, Stdio},
@@ -17,7 +18,6 @@ use std::{
 };
 use tauri::{
     menu::{Menu, MenuItem},
-    path::BaseDirectory,
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager,
 };
@@ -37,61 +37,27 @@ struct Catalog {
 }
 
 #[derive(Deserialize)]
-struct CatalogEntry {
+pub(crate) struct CatalogEntry {
     id: String,
     section: String,
-    kind: String,
+    #[serde(flatten)]
+    settings: windows_jobs::Settings,
     winget: Option<String>,
+    choco: Option<String>,
 }
 
 fn catalog() -> &'static [CatalogEntry] {
     CATALOG.get_or_init(|| {
-        serde_json::from_str::<Catalog>(include_str!("../../generated/catalog.json"))
-            .expect("generated catalog must be valid")
+        serde_json::from_str::<Catalog>(include_str!("../../catalog/windows.json"))
+            .expect("embedded catalog must be valid")
             .items
     })
-}
-
-fn validate(ids: &[String], action: &str) -> Result<Vec<&'static CatalogEntry>, String> {
-    if ids.len() > catalog().len() || (ids.is_empty() && action != "upgrade") {
-        return Err("selection".into());
-    }
-    ids.iter()
-        .map(|id| {
-            let item = catalog()
-                .iter()
-                .find(|item| &item.id == id)
-                .ok_or_else(|| "selection".to_string())?;
-            match action {
-                "apply" if matches!(item.kind.as_str(), "Selection" | "Toggle") => Ok(item),
-                "uninstall" if item.section == "apps" && item.winget.is_some() => Ok(item),
-                _ => Err("selection".into()),
-            }
-        })
-        .collect()
 }
 
 fn windows_command(exe: &str) -> Command {
     let mut command = Command::new(exe);
     command.creation_flags(NO_WINDOW).stdin(Stdio::null());
     command
-}
-
-fn engine_path(app: &AppHandle) -> Result<PathBuf, String> {
-    let path = app
-        .path()
-        .resolve("engine.ps1", BaseDirectory::Resource)
-        .map_err(|_| "engine".to_owned())?;
-    if path.is_file() {
-        return Ok(path);
-    }
-    if cfg!(debug_assertions) {
-        let local = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../generated/winutil.ps1");
-        if local.is_file() {
-            return Ok(local);
-        }
-    }
-    Err("engine".into())
 }
 
 fn powershell() -> Result<Command, String> {
@@ -120,91 +86,27 @@ impl Drop for Job {
 }
 
 #[tauri::command]
-async fn run_job(app: AppHandle, action: String, ids: Vec<String>) -> Result<(), String> {
-    let entries = validate(&ids, &action)?;
+async fn run_job(
+    app: AppHandle,
+    action: String,
+    ids: Vec<String>,
+) -> Result<windows_jobs::JobResult, String> {
+    let entries = windows_jobs::validate(&ids, &action)?;
     let job = Job::start()?;
     tauri::async_runtime::spawn_blocking(move || {
         let _job = job;
-        match action.as_str() {
-            "apply" => {
-                let apps: Vec<_> = entries
-                    .iter()
-                    .copied()
-                    .filter(|item| item.section == "apps")
-                    .collect();
-                let engine_ids: Vec<_> = entries
-                    .iter()
-                    .filter(|item| item.section != "apps")
-                    .map(|item| item.id.as_str())
-                    .collect();
-                packages::run(&app, &apps, false)?;
-                if engine_ids.is_empty() {
-                    return Ok(());
-                }
-                let engine = engine_path(&app)?;
-                let mut config = tempfile::Builder::new()
-                    .suffix(".json")
-                    .tempfile()
-                    .map_err(|_| "file")?;
-                let json = serde_json::to_vec(&engine_ids).map_err(|_| "file")?;
-                config.write_all(&json).map_err(|_| "file")?;
-                let status = powershell()?
-                    .arg("-File")
-                    .arg(engine)
-                    .arg("-Config")
-                    .arg(config.path())
-                    .status()
-                    .map_err(|_| "engine")?;
-                if !status.success() {
-                    return Err("job".into());
-                }
-            }
-            "uninstall" => {
-                packages::run(&app, &entries, true)?;
-            }
-            "upgrade" => {
-                let status = windows_command("winget.exe")
-                    .args([
-                        "upgrade",
-                        "--all",
-                        "--accept-package-agreements",
-                        "--accept-source-agreements",
-                        "--disable-interactivity",
-                    ])
-                    .status()
-                    .map_err(|_| "winget")?;
-                if !status.success() {
-                    return Err("job".into());
-                }
-            }
-            _ => return Err("selection".into()),
-        }
-        Ok(())
+        windows_jobs::run(&app, &action, &entries)
     })
     .await
     .map_err(|_| "job".to_owned())?
 }
 
 #[tauri::command]
-async fn open_compatibility(app: AppHandle, tab: u8) -> Result<(), String> {
-    if !(1..=6).contains(&tab) {
-        return Err("selection".into());
-    }
-    if BUSY.load(Ordering::Acquire) {
-        return Err("busy".into());
-    }
-    let path = engine_path(&app)?;
-    // The upstream GUI manages its own UAC prompt and process lifecycle.
-    powershell()?
-        .arg("-File")
-        .arg(path)
-        .arg("-NuseTab")
-        .arg(tab.to_string())
-        .spawn()
-        .map_err(|_| "engine")?;
-    Ok(())
+async fn scan_catalog(section: String) -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || windows_jobs::status(&section))
+        .await
+        .map_err(|_| "scanFailed".to_owned())?
 }
-
 #[tauri::command]
 fn open_link(kind: &str) -> Result<(), String> {
     let target = match kind {
@@ -222,7 +124,7 @@ fn open_link(kind: &str) -> Result<(), String> {
 
 fn open_logs() -> Result<(), String> {
     let local = std::env::var_os("LOCALAPPDATA").ok_or("link")?;
-    let directory = PathBuf::from(local).join("winutil/logs");
+    let directory = PathBuf::from(local).join("Nuse/logs");
     if !directory.is_dir() {
         return Err("logs".into());
     }
@@ -314,6 +216,7 @@ fn tray_language(app: AppHandle, pt: bool) -> Result<(), String> {
 }
 
 fn main() {
+    windows_jobs::handle_worker();
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| show(app)))
         .plugin(tauri_plugin_process::init())
@@ -356,7 +259,9 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             app_version,
             run_job,
-            open_compatibility,
+            scan_catalog,
+            setup_media::save_answer_file,
+            setup_media::build_setup_media,
             open_link,
             tray_language,
             tray_appearance,

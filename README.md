@@ -1,24 +1,39 @@
 # Nuse
 
-Free Windows utility for setting up a PC. Nuse uses a Rust and Tauri desktop shell and the MIT-licensed WinUtil engine. The local catalog runs offline. Package downloads, cloud configurations and updates require a connection.
+Free Windows utility for setting up a PC. The Rust and Tauri desktop app validates selections and runs Windows jobs with its own backend. Local catalog browsing and configuration exports work offline. Package downloads, cloud configurations and app updates require a connection.
 
 ## Run locally
 
-Windows 10 or 11, the MSVC Rust toolchain, WebView2, Node.js 22 and PowerShell 7 are required.
+Windows 10 or 11, the MSVC Rust toolchain, WebView2 and Node.js 22 are required. Windows operations use the system copy of Windows PowerShell and built-in Windows tools.
 
 ```powershell
 npm ci --ignore-scripts
 npm run check
+npm run build
+cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri -- dev
 ```
 
-## WinUtil coverage
+## Windows jobs
 
-- Nuse loads the upstream catalogs for applications, tweaks, toggles, Windows features and Store apps. Applications use WinGet as the current user, with package logs under Activity logs. Other selections use WinUtil's headless workflow.
-- Nuse also supports WinGet uninstall, upgrade-all, presets, and local JSON import/export and saved configurations.
-- The Tools page opens the bundled WinUtil interface for specialized workflows, including Windows Update profiles, ISO and USB creation, DNS, cleanup and repair, advanced controls, undo, and diagnostics. These have the upstream interface and language.
-- The upstream MIT license is in `vendor/winutil/LICENSE`. Engine source travels with the app and is assembled locally at build time. Windows changes can request administrator permission.
-- Nuse omits upstream actions that disable disk encryption or authentication checks, and its ISO and unattended setup flows retain Windows hardware protection requirements.
+- **Apps** installs, updates and uninstalls software through WinGet. Select Chocolatey to operate on its mapped packages with an existing default Chocolatey installation. **Find installed** uses WinGet's inventory. It can only match applications that WinGet reports with a catalog ID.
+- **Store apps** detects and removes catalog apps for the current user. An administrator job can also remove a selection for existing and new accounts. Store-backed entries can be reinstalled from Microsoft Store with WinGet.
+- **Tweaks, Windows features and Tools** cover registry and service settings, optional features, restore points, Windows repair, DNS, power plans, Windows Update policies, OpenSSH and classic control panels. Settings depend on Windows edition and build. Some changes take effect after sign-out or restart.
+- Every submitted job has a review. Use **Jobs** to reorder or cancel waiting jobs and see results from this session. Running jobs finish through the corresponding Windows tool. Nuse requests elevation when machine-wide changes need it and applies current-user settings under the signed-in account.
+- The details view lists catalog values and defaults. **Restore defaults** applies the defaults shown there or disables the selected optional feature. Restore points provide system rollback when Windows System Protection is available. The Windows restore point creation frequency still applies.
+- **Configurations** saves only eligible catalog IDs. Share codes, local imports and legacy WinUtil selections reopen for review. Some legacy IDs have no Nuse operation. Activity logs are under `%LOCALAPPDATA%\Nuse\logs`.
+
+## Windows setup media
+
+Open **Tools → Windows setup media** to export `autounattend.xml` or add it to Microsoft x64 Windows installation media. Select a language available in the image, and optionally provide a computer name, time zone, image index and selected current-user tweaks. Windows applies the included tweaks during the first administrator sign-in.
+
+ISO output requires the Windows ADK Deployment Tools. USB output targets an empty, already prepared GPT USB drive with a FAT32 volume. Nuse checks the destination before copying and splits a large `install.wim` when possible. The source ISO provides the boot files and Secure Boot signatures. Use a fresh file path for XML or ISO output.
+
+## Feature compatibility
+
+`FEATURES.txt` describes the reference utilities and their feature sets. Nuse implements the workflows documented above. Coverage still excludes the full Winhance settings catalog, OEM cleanup, offline driver and update injection, DISM image customization, raw USB partitioning, alternate-user and Sysprep targeting, and silent deployment. The O&O entry opens the publisher's download page. Nuse keeps Windows hardware, disk encryption and authentication protections in place.
+
+Nuse's checked-in catalog retains compatible IDs and data derived from the MIT-licensed WinUtil catalog. The original vendored source and license remain reference material under `vendor/winutil`. The build and the app use `catalog/windows.json` and Nuse's own execution code. The installer includes the catalog's MIT attribution.
 
 ## Supabase
 

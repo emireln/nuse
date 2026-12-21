@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "identifier": "com.emireln.nuse",
   "build": {
-    "beforeDevCommand": "npm run prepare:engine && npm run dev",
-    "beforeBuildCommand": "npm run prepare:engine && npm run build",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
     "devUrl": "http://127.0.0.1:1420",
     "frontendDist": "../dist"
   },
@@ -35,7 +35,7 @@
       }
     },
     "resources": {
-      "../generated/winutil.ps1": "engine.ps1",
+      "../catalog/LICENSE.winutil.txt": "licenses/WinUtil-catalog-LICENSE.txt",
       "../web/public/brand/RPG-Awesome-LICENSE.txt": "licenses/RPG-Awesome-LICENSE.txt",
       "../web/public/brand/GPL-3.0.txt": "licenses/GPL-3.0.txt",
       "../web/public/brand/NOTICE.txt": "licenses/Nuse-brand-NOTICE.txt"

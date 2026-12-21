@@ -70,28 +70,154 @@ fn successful(code: Option<i32>) -> bool {
     )
 }
 
-fn log_file() -> Result<File, String> {
+pub(crate) fn log_file(kind: &str) -> Result<File, String> {
     let root = std::env::var_os("LOCALAPPDATA").ok_or("file")?;
-    let dir = PathBuf::from(root).join("winutil").join("logs");
+    let dir = PathBuf::from(root).join("Nuse").join("logs");
     fs::create_dir_all(&dir).map_err(|_| "file")?;
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|_| "file")?
         .as_millis();
-    File::create(dir.join(format!("nuse_packages_{stamp}.log"))).map_err(|_| "file".into())
+    File::create(dir.join(format!("nuse_{kind}_{stamp}.log"))).map_err(|_| "file".into())
+}
+
+pub(crate) fn upgrade_all() -> Result<(), String> {
+    let mut log = log_file("packages")?;
+    let output = crate::windows_command("winget.exe")
+        .args([
+            "upgrade",
+            "--all",
+            "--accept-package-agreements",
+            "--accept-source-agreements",
+            "--disable-interactivity",
+            "--silent",
+        ])
+        .output()
+        .map_err(|_| "winget")?;
+    log.write_all(&output.stdout).map_err(|_| "file")?;
+    log.write_all(&output.stderr).map_err(|_| "file")?;
+    successful(output.status.code())
+        .then_some(())
+        .ok_or_else(|| "packageFailed".into())
+}
+
+pub(crate) fn chocolatey(action: &str, entries: &[&CatalogEntry]) -> Result<bool, String> {
+    let command = match action {
+        "choco-install" => "install",
+        "choco-uninstall" => "uninstall",
+        "choco-upgrade" | "choco-all" => "upgrade",
+        _ => return Err("selection".into()),
+    };
+    let mut ids = std::collections::BTreeSet::new();
+    for entry in entries {
+        let id = entry.choco.as_deref().ok_or("selection")?;
+        if id.eq_ignore_ascii_case("all")
+            || !id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+            || !id
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || b"_.-".contains(&byte))
+        {
+            return Err("selection".into());
+        }
+        ids.insert(id);
+    }
+    if action == "choco-all" {
+        ids.insert("all");
+    }
+    let exe = crate::windows_jobs::program_data()?.join("chocolatey/bin/choco.exe");
+    if !exe.is_file() {
+        return Err("chocoMissing".into());
+    }
+    let packages = ids.into_iter().collect::<Vec<_>>().join(" ");
+    let installed_only = if action == "choco-upgrade" {
+        " --skip-if-not-installed"
+    } else {
+        ""
+    };
+    let args = format!("{command} {packages} --yes --no-progress{installed_only}");
+    let mut log = log_file("chocolatey")?;
+    let code = crate::windows_jobs::launch_elevated(&exe, &args)?;
+    let _ = writeln!(
+        log,
+        "{action} {packages}: {code} (Chocolatey also keeps its own logs)"
+    );
+    match code {
+        0 | 2 => Ok(false),
+        1641 | 3010 => Ok(true),
+        _ => Err("packageFailed".into()),
+    }
+}
+
+pub(crate) fn installed() -> Result<Vec<String>, String> {
+    let directory = tempfile::tempdir().map_err(|_| "file")?;
+    let path = directory.path().join("apps.json");
+    let status = crate::windows_command("winget.exe")
+        .args(["export", "--output"])
+        .arg(&path)
+        .args(["--accept-source-agreements", "--disable-interactivity"])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .map_err(|_| "winget")?;
+    if !status.success() {
+        return Err("scanFailed".into());
+    }
+    let source = fs::read_to_string(path).map_err(|_| "scanFailed")?;
+    let data: serde_json::Value =
+        serde_json::from_str(source.trim_start_matches('\u{feff}')).map_err(|_| "scanFailed")?;
+    let sources = data["Sources"].as_array().ok_or("scanFailed")?;
+    let mut installed = HashSet::new();
+    for source in sources {
+        if let Some(packages) = source["Packages"].as_array() {
+            installed.extend(packages.iter().filter_map(|package| {
+                package["PackageIdentifier"]
+                    .as_str()
+                    .map(str::to_ascii_lowercase)
+            }));
+        }
+    }
+    Ok(crate::catalog()
+        .iter()
+        .filter(|entry| entry.section == "apps")
+        .filter(|entry| {
+            entry
+                .winget
+                .as_deref()
+                .and_then(|ids| ids.rsplit(';').next())
+                .map(str::trim)
+                .map(|id| id.strip_prefix("msstore:").unwrap_or(id))
+                .is_some_and(|id| installed.contains(&id.to_ascii_lowercase()))
+        })
+        .map(|entry| entry.id.clone())
+        .collect())
 }
 
 // WinGet runs as the current user so it can manage user-scoped packages.
 pub(crate) fn run(
     app: &AppHandle,
     entries: &[&CatalogEntry],
-    uninstall: bool,
+    requested: &str,
 ) -> Result<(), String> {
-    let packages = package_plan(entries, uninstall)?;
+    let uninstall = requested == "uninstall";
+    let packages = if requested == "reinstall" {
+        entries
+            .iter()
+            .map(|entry| {
+                let id = entry.settings.store.as_ref().ok_or("selection")?;
+                Ok(Package {
+                    catalog_id: entry.id.clone(),
+                    source: "msstore",
+                    id: id.clone(),
+                })
+            })
+            .collect::<Result<Vec<_>, String>>()?
+    } else {
+        package_plan(entries, uninstall || requested == "upgrade-selected")?
+    };
     if packages.is_empty() {
         return Ok(());
     }
-    let mut log = log_file()?;
+    let mut log = log_file("packages")?;
     let mut failed = false;
     for (index, package) in packages.iter().enumerate() {
         let _ = app.emit(
@@ -102,7 +228,11 @@ pub(crate) fn run(
                 total: packages.len(),
             },
         );
-        let action = if uninstall { "uninstall" } else { "install" };
+        let action = match requested {
+            "uninstall" => "uninstall",
+            "upgrade-selected" => "upgrade",
+            _ => "install",
+        };
         let result = crate::windows_command("winget.exe")
             .args([
                 action,
@@ -159,8 +289,9 @@ mod tests {
         CatalogEntry {
             id: id.into(),
             section: "apps".into(),
-            kind: "Selection".into(),
+            settings: Default::default(),
             winget: Some(winget.into()),
+            choco: None,
         }
     }
 

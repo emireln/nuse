@@ -640,13 +640,14 @@ pub(crate) async fn assistant_chat(
 #[tauri::command]
 pub(crate) async fn assistant_run_action(app: AppHandle, id: String) -> Result<(), String> {
     if id == "restore_point" {
-        return super::run_job(app, "apply".into(), vec!["WPFTweaksRestorePoint".into()]).await;
+        return super::run_job(app, "apply".into(), vec!["WPFTweaksRestorePoint".into()])
+            .await
+            .map(|_| ());
     }
     if id == "upgrade_apps" {
-        return super::run_job(app, "upgrade".into(), Vec::new()).await;
-    }
-    if id == "repair_tools" {
-        return super::open_compatibility(app, 3).await;
+        return super::run_job(app, "upgrade".into(), Vec::new())
+            .await
+            .map(|_| ());
     }
 
     // Fixed commands only. Model arguments never reach Windows process creation.
