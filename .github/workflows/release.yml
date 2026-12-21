@@ -1,0 +1,63 @@
+name: Windows release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nuse-windows-release
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - name: Set build version
+        id: version
+        shell: pwsh
+        run: |
+          $version = "0.1.$(git rev-list --count HEAD)"
+          "number=$version" >> $env:GITHUB_OUTPUT
+          $config = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json -AsHashtable
+          $config.version = $version
+          $config | ConvertTo-Json -Depth 20 | Set-Content src-tauri/tauri.conf.json
+      - name: Configure signed updates
+        shell: pwsh
+        env:
+          NUSE_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_SIGNING_PUBLIC_KEY }}
+        run: |
+          if (!$env:NUSE_UPDATER_PUBLIC_KEY) { throw 'Missing TAURI_SIGNING_PUBLIC_KEY' }
+          @{
+            bundle = @{ createUpdaterArtifacts = $true }
+            plugins = @{ updater = @{
+              pubkey = $env:NUSE_UPDATER_PUBLIC_KEY.Trim()
+              endpoints = @("https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/latest.json")
+            }}
+          } | ConvertTo-Json -Depth 8 | Set-Content tauri.release.json
+      - name: Build the signed Windows installer
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          VITE_NUSE_SUPABASE_URL: ${{ vars.VITE_NUSE_SUPABASE_URL }}
+          VITE_NUSE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_NUSE_SUPABASE_PUBLISHABLE_KEY }}
+        run: npm exec tauri -- build --config tauri.release.json
+      - name: Publish installer and update manifests
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUSE_VERSION: ${{ steps.version.outputs.number }}
+        run: ./tools/publish.ps1
