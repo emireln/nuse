@@ -24,6 +24,11 @@ const NO_WINDOW: u32 = 0x08000000;
 static BUSY: AtomicBool = AtomicBool::new(false);
 static CATALOG: OnceLock<Vec<CatalogEntry>> = OnceLock::new();
 
+#[tauri::command]
+fn app_version() -> &'static str {
+    env!("NUSE_APP_VERSION")
+}
+
 #[derive(Deserialize)]
 struct Catalog {
     items: Vec<CatalogEntry>,
@@ -351,6 +356,7 @@ fn main() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            app_version,
             run_job,
             open_compatibility,
             open_link,

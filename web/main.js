@@ -1,5 +1,4 @@
 import { invoke } from '@tauri-apps/api/core';
-import { getVersion } from '@tauri-apps/api/app';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
@@ -37,7 +36,7 @@ const state = {
   sidebarOpen: localStorage.getItem('nuse.sidebar') === null ? !narrowWindow.matches : localStorage.getItem('nuse.sidebar') === 'open',
   signingOut:false, maximized:false,
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
-  version: fallbackVersion, availableUpdate: null,
+  version: desktop ? null : fallbackVersion, availableUpdate: null,
 };
 let noticeTimer;
 
@@ -318,7 +317,7 @@ function settingsView() {
     [button('language','English','','','data-value="en"'), button('language','Português (Brasil)','','','data-value="pt"')])}</div>
     <div class="row"><span class="item-text">${t('theme')}</span>${dropdown(t(themes[state.theme]),
     Object.entries(themes).map(([value, label]) => button('theme',t(label),'','',`data-value="${value}" ${state.theme === value ? 'aria-current="true"' : ''}`)))}</div>
-    <div class="row"><span class="item-text">Nuse <small>v${esc(state.version)}</small></span>
+    <div class="row"><span class="item-text">Nuse <small>${state.version ? `v${esc(state.version)}` : '—'}</small></span>
       ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
     <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
     </section>${assistant.settings()}<section class="section"><h2>${t('changelog')}</h2>
@@ -688,7 +687,10 @@ if (desktop) {
   const syncWindow = () => syncMaximized().catch(() => {});
   syncWindow();
   windowHandle.onResized(syncWindow).catch(() => {});
-  getVersion().then(version => { state.version = version; if (state.section === 'settings') renderView(); });
+  invoke('app_version').then(version => {
+    state.version = version;
+    if (state.section === 'settings') renderView();
+  }).catch(() => {});
   invoke('tray_language', { pt:state.language === 'pt' }).catch(() => {});
   setTimeout(checkUpdate, 2500);
   setInterval(checkUpdate, 6 * 60 * 60 * 1000);

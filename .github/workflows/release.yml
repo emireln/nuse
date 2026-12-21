@@ -57,11 +57,19 @@ jobs:
           } | ConvertTo-Json -Depth 8 | Set-Content tauri.release.json
       - name: Build the signed Windows installer
         env:
+          NUSE_RELEASE_VERSION: ${{ steps.version.outputs.number }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           VITE_NUSE_SUPABASE_URL: ${{ vars.VITE_NUSE_SUPABASE_URL }}
           VITE_NUSE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_NUSE_SUPABASE_PUBLISHABLE_KEY }}
         run: npm exec tauri -- build --config tauri.release.json
+      - name: Verify executable version
+        shell: pwsh
+        env:
+          EXPECTED_VERSION: ${{ steps.version.outputs.number }}
+        run: |
+          $actual = (Get-Item src-tauri/target/release/nuse.exe).VersionInfo.ProductVersion
+          if ($actual -ne $env:EXPECTED_VERSION) { throw "Expected $env:EXPECTED_VERSION, got $actual" }
       - name: Publish installer and update manifests
         shell: pwsh
         env:

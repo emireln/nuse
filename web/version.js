@@ -1,5 +1,6 @@
 export const fallbackVersion = '0.1.0';
 export const changelog = [
+  { en: 'Settings now shows the version embedded in the release build.', pt: 'As configurações agora mostram a versão incorporada à compilação publicada.' },
   { en: 'Fixed local sign-out and kept navigation available in the compact sidebar.', pt: 'Correção da saída da conta e navegação por ícones na barra lateral recolhida.' },
   { en: 'Larger Assistant with files and an animated mascot. Refined account access and focus styling.', pt: 'Assistente maior, com anexos e mascote animado. Melhorias no acesso à conta e no foco dos controles.' },
   { en: 'Branded Windows installer, password sign-in, a collapsible sidebar and menus that stay within the window.', pt: 'Instalador com a marca Nuse, acesso por senha, barra lateral recolhível e menus que cabem na janela.' },
