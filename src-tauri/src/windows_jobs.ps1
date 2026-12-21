@@ -18,19 +18,24 @@ function Get-RegistryValue($Change) {
 }
 
 function Set-RegistryValue($Change, $Value) {
+    if ($Change.path.StartsWith('HKCU:\')) {
+        $hive = [Microsoft.Win32.Registry]::CurrentUser
+        $path = $Change.path.Substring(6)
+    } elseif ($Change.path.StartsWith('HKLM:\')) {
+        $hive = [Microsoft.Win32.Registry]::LocalMachine
+        $path = $Change.path.Substring(6)
+    } else {
+        $hive = [Microsoft.Win32.Registry]::Users
+        $path = $Change.path.Substring('Registry::HKEY_USERS\'.Length)
+    }
     if ($Value -eq '<RemoveEntry>') {
-        if ($null -ne (Get-RegistryValue $Change)) {
-            (Get-Item -LiteralPath $Change.path).DeleteValue($Change.name, $false)
+        $key = $hive.OpenSubKey($path, $true)
+        if ($key) {
+            try { $key.DeleteValue($Change.name, $false) } finally { $key.Dispose() }
         }
         return
     }
-    if ($Change.path.StartsWith('HKCU:\')) {
-        $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($Change.path.Substring(6))
-    } elseif ($Change.path.StartsWith('HKLM:\')) {
-        $key = [Microsoft.Win32.Registry]::LocalMachine.CreateSubKey($Change.path.Substring(6))
-    } else {
-        $key = [Microsoft.Win32.Registry]::Users.CreateSubKey($Change.path.Substring('Registry::HKEY_USERS\'.Length))
-    }
+    $key = $hive.CreateSubKey($path)
     try {
         if ($Change.type -eq 'DWord') {
             $Value = [BitConverter]::ToInt32([BitConverter]::GetBytes([uint32]$Value), 0)

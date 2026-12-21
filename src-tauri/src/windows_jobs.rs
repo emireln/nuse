@@ -602,4 +602,55 @@ mod tests {
         assert!(status("tweaks").is_ok(), "failed to read registry settings");
         assert!(status("appx").is_ok(), "failed to read AppX inventory");
     }
+
+    #[test]
+    fn registry_defaults_restore_values_and_remove_catalog_overrides() {
+        let temporary = tempfile::tempdir().unwrap();
+        let name = temporary.path().file_name().unwrap().to_str().unwrap();
+        let path = format!("HKCU:\\Software\\Nuse-Test-{name}");
+        let cleanup =
+            format!("if (Test-Path -LiteralPath '{path}') {{ Remove-Item -LiteralPath '{path}' }}");
+        let outcome = std::panic::catch_unwind(|| {
+            let steps = [Step {
+                id: "verify".into(),
+                settings: Settings {
+                    registry: vec![
+                        RegistryChange {
+                            path: path.clone(),
+                            name: "Number".into(),
+                            kind: "DWord".into(),
+                            value: u32::MAX.to_string(),
+                            default: Some("<RemoveEntry>".into()),
+                        },
+                        RegistryChange {
+                            path: path.clone(),
+                            name: "Label".into(),
+                            kind: "String".into(),
+                            value: "changed".into(),
+                            default: Some("original".into()),
+                        },
+                    ],
+                    ..Settings::default()
+                },
+            }];
+            for action in ["apply", "undo", "undo"] {
+                let output = execute_powershell(action, &steps).unwrap();
+                assert!(
+                    output.status.success(),
+                    "{}",
+                    String::from_utf8_lossy(&output.stderr)
+                );
+            }
+            let output = powershell_script(&format!(r#"
+                $key = Get-Item -LiteralPath '{path}'
+                if ($null -ne $key.GetValue('Number') -or $key.GetValue('Label') -ne 'original') {{ exit 1 }}
+                exit 0
+            "#)).unwrap();
+            assert!(output.status.success());
+        });
+        assert!(powershell_script(&cleanup).unwrap().status.success());
+        if let Err(error) = outcome {
+            std::panic::resume_unwind(error);
+        }
+    }
 }
