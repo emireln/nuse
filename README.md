@@ -35,6 +35,14 @@ Set the project's public client settings locally or as GitHub Actions variables.
 
 In Supabase Auth, enable email sign-in and use `supabase/email-otp.html` for both the Confirm sign up and Magic link or OTP templates. Configure SMTP for delivery outside the project team. Use publishable keys in the app. Keep administrative credentials in your secret manager.
 
+## Windows assistant
+
+Open **Settings → Assistant settings** to choose OpenAI, DeepSeek, Gemini, Ollama, or OpenRouter. Save a provider key or start Ollama on `127.0.0.1:11434`. Nuse stores provider keys in Windows Credential Manager. The model field accepts an exact ID and **Refresh models** queries the provider catalog or installed Ollama tags. Providers may charge to use their APIs.
+
+**Analyze this PC** samples processor, memory, disk and startup activity. Nuse previews the figures before the user sends the snapshot to the chosen provider. The assistant can suggest actions and prepare app selections. A review displays the exact supported Windows action before it runs. Nuse executes fixed commands only. Model output is rendered as text and cannot run scripts.
+
+Chat history is local by default. Signed-in users can opt into cloud history in Settings after applying `202612210003_assistant.sql`. Sync includes transcripts and completed action results. API credentials, raw diagnostic snapshots and executable proposals stay out of the application-managed sync.
+
 ## Releases
 
 A successful push to `main` builds an x64 installer and uses the main branch's commit count as the patch version. The release includes the installer, Tauri signature, `latest.json` for in-app updates and `latest.yml` for download discovery.

@@ -1,0 +1,3 @@
+Provider trademarks identify supported integrations. The OpenAI, DeepSeek, Gemini, Ollama and OpenRouter marks come from the LobeHub Lobe Icons SVG catalog under its MIT license. Provider trademarks belong to their respective owners.
+
+https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons

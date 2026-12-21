@@ -10,6 +10,8 @@ import { readSelections, applyFilters } from './configs.js';
 import { categories, dictionary, englishCategory } from './locale.js';
 import { createSocial } from './social.js';
 import { socialLocale } from './social.locale.js';
+import { createAssistant } from './assistant.js';
+import { assistantLocale } from './assistant.locale.js';
 import { changelog, fallbackVersion } from './version.js';
 import translations from './catalog.pt-BR.json';
 
@@ -33,7 +35,7 @@ const state = {
 };
 let noticeTimer;
 
-const messages = { ...dictionary, ...socialLocale };
+const messages = { ...dictionary, ...socialLocale, ...assistantLocale };
 const t = key => messages[key]?.[state.language === 'pt' ? 1 : 0] ?? key;
 const label = item => state.language === 'pt' ? translations[item.id] ?? item.title : item.title;
 const categoryName = name => state.language === 'pt' ? categories[name] ?? englishCategory(name) : englishCategory(name);
@@ -66,6 +68,13 @@ const social = createSocial({
     if (['account','friends'].includes(state.section)) renderView();
   },
 });
+const assistant = createAssistant({
+  invoke, cloud, getSession: () => state.session, pt: () => state.language === 'pt',
+  desktop, t, esc, button, heading, notify, confirm:confirmAction, navigate, loadSelection, catalog,
+  render: () => {
+    if (['assistant','settings'].includes(state.section)) renderView();
+  },
+});
 
 function updateTheme() {
   const dark = state.theme === 'system' ? systemDark.matches : state.theme === 'dark';
@@ -91,7 +100,7 @@ function renderShell() {
     </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
     <nav class="rail" aria-label="Nuse">
-      ${[...catalogSections, 'tools', 'configs'].map(nav).join('')}
+      ${[...catalogSections, 'tools', 'configs','assistant'].map(nav).join('')}
       <div class="rail-bottom">${['friends','account','settings'].map(nav).join('')}</div>
     </nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
@@ -103,7 +112,8 @@ function renderView() {
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
-    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page, settings: settingsView })[state.section]();
+    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
+      settings: settingsView, assistant:assistant.page })[state.section]();
   }
   refreshStatus();
 }
@@ -224,7 +234,7 @@ function settingsView() {
     <div class="row"><span class="item-text">Nuse <small>v${esc(state.version)}</small></span>
       ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
     <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
-    </section><section class="section"><h2>${t('changelog')}</h2>
+    </section>${assistant.settings()}<section class="section"><h2>${t('changelog')}</h2>
       <ul class="revision">${changelog.map(entry => `<li>${esc(entry[state.language])}</li>`).join('')}</ul>
       <div class="actions">${button('releases', t('releases'), 'external', 'quiet')}</div></section>`;
 }
@@ -236,6 +246,8 @@ function navigate(section) {
   renderShell();
   if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
   if (['friends','account'].includes(section) && state.session) social.refresh().catch(error => notify(errorKey(error)));
+  if (section === 'assistant') assistant.enter().catch(error => notify(errorKey(error)));
+  if (section === 'settings') assistant.settingsEnter();
 }
 
 function confirmAction(title, description, items = []) {
@@ -331,14 +343,26 @@ async function installUpdate() {
 }
 
 document.addEventListener('input', event => {
+  if (event.target.matches('[data-ai-form="message"] textarea')) assistant.setDraft(event.target.value);
   if (event.target.id === 'search') {
     state.query = event.target.value;
     renderRows();
   }
 });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.shiftKey || event.isComposing ||
+      !event.target.matches('[data-ai-form="message"] textarea')) return;
+  event.preventDefault();
+  const form = event.target.form;
+  const send = form.querySelector('button[type="submit"], button.primary');
+  if (send && !send.disabled) form.requestSubmit(send);
+});
 document.addEventListener('change', async event => {
   const input = event.target;
-  if (input.dataset.select) {
+  if ('aiSync' in input.dataset) {
+    try { await assistant.toggleSync(input.checked); }
+    catch (error) { notify(errorKey(error)); }
+  } else if (input.dataset.select) {
     if (input.checked) state.selections.add(input.dataset.select);
     else state.selections.delete(input.dataset.select);
     refreshStatus();
@@ -365,6 +389,7 @@ document.addEventListener('click', async event => {
   const { action, section, value, id, remote } = control.dataset;
   try {
     if (section) return navigate(section);
+    if (action?.startsWith('ai-')) return await assistant.action(action.slice(3),control);
     if (action?.startsWith('social-')) return await social.handleAction(action.slice(7), control);
     if (control.dataset.window) {
       return await ({ minimize: () => windowHandle.minimize(), maximize: () => windowHandle.toggleMaximize(),
@@ -440,6 +465,7 @@ document.addEventListener('submit', async event => {
   if (submit) submit.disabled = true;
   try {
     if (form.dataset.socialForm) return await social.submit(form);
+    if (form.dataset.aiForm) return await assistant.submit(form);
     if (form.id === 'login') {
       const email = data.get('email').trim();
       checked(await cloud.auth.signInWithOtp({ email }));
@@ -489,6 +515,10 @@ if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
   if (changed && session && ['account','friends'].includes(state.section)) {
     setTimeout(() => social.refresh().catch(error => notify(errorKey(error))),0);
   }
+  if (changed && state.section === 'assistant') {
+    setTimeout(() => assistant.enter().catch(error => notify(errorKey(error))),0);
+  }
+  if (changed && state.section === 'settings') renderView();
 });
 if (desktop) {
   getVersion().then(version => { state.version = version; if (state.section === 'settings') renderView(); });

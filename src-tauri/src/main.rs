@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod assistant;
+
 use serde::Deserialize;
 use std::{
     io::Write,
@@ -354,7 +356,14 @@ fn main() {
             open_link,
             tray_language,
             tray_appearance,
-            read_pc_hardware
+            read_pc_hardware,
+            assistant::assistant_key_status,
+            assistant::assistant_store_key,
+            assistant::assistant_remove_key,
+            assistant::assistant_models,
+            assistant::assistant_snapshot,
+            assistant::assistant_chat,
+            assistant::assistant_run_action
         ])
         .run(tauri::generate_context!())
         .expect("could not start Nuse");
