@@ -1,5 +1,5 @@
 # Design
 
-Nuse is an understated dark Windows workspace. Rythm informs the quiet surfaces, small scrollbars and compact controls. Nuse has its own teal accent, geometric N, labeled rail and dense software catalog.
+Nuse is a Windows workspace with light and dark appearances. Surfaces and controls use neutral gray, black and white. Violet identifies primary actions and focus. Rythm informs the quiet surfaces, small scrollbars and compact controls.
 
-Use a continuous content surface with thin dividers. Reserve raised surfaces for menus, primary selection and confirmations. Use 160 ms transitions for state changes and honor reduced motion. Use concise labels, with additional copy limited to errors, permissions and confirmations. All original marks and icons are drawn as geometry.
+Use the supplied flame for the installer, window and tray. The Nuse wordmark uses rendered ET Providencia artwork. Use the system sans-serif for controls and content. A continuous content surface and thin dividers keep the catalog and friend lists easy to scan. Use 160 ms transitions and honor reduced motion. Keep labels concise.

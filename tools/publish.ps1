@@ -35,10 +35,21 @@ releaseDate: '$now'
 "@ | Set-Content -Encoding utf8NoBOM $yaml
 
 $PSNativeCommandUseErrorActionPreference = $false
-$existing = gh release view $tag --repo $repository --json isDraft 2>$null
+$existing = gh release view $tag --repo $repository --json isDraft,targetCommitish,assets 2>$null
 $found = $LASTEXITCODE -eq 0
 $PSNativeCommandUseErrorActionPreference = $true
-if ($found -and !(($existing | ConvertFrom-Json).isDraft)) { throw "$tag is already published" }
+if ($found) {
+    $existing = $existing | ConvertFrom-Json
+    if (!$existing.isDraft) {
+        $expected = @($installer.Name, "$($installer.Name).sig", 'latest.json', 'latest.yml')
+        $missing = @($expected | Where-Object { $_ -notin $existing.assets.name })
+        if ($existing.targetCommitish -ne $commit -or $missing.Count) {
+            throw "$tag is already published with a different commit or incomplete assets"
+        }
+        Write-Output "$tag is already published from this commit."
+        return
+    }
+}
 if (!$found) {
     gh release create $tag --repo $repository --draft --title "Nuse $version" --target $commit --generate-notes
 }

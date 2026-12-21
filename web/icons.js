@@ -6,6 +6,7 @@ const paths = {
   tools: '<path d="M4 7h16v13H4zM9 7V4h6v3M4 12h16m-10 0v2h4v-2"/>',
   configs: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   account: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
+  friends: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2"/>',
   settings: '<circle cx="12" cy="12" r="4"/><path d="m9 3-1 3-3 1-2 3 2 2-1 4 2 2 3-1 2 4 3-1 1-3 4-1 1-3-2-2 1-4-3-2-3 1-2-4z"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>',
   down: '<path d="m6 9 6 6 6-6"/>',

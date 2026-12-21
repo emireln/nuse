@@ -1,0 +1,12 @@
+Nuse brand assets
+
+The flame is derived from the SVG supplied by the Nuse project owner.
+The supplied file is preserved in source.svg with its original GPL notice.
+The underlying artwork is RPG Awesome's flame-symbol, copyright Daniela Howe.
+The upstream BSD notice and the GPL text accompany this asset.
+
+Upstream artwork:
+https://github.com/nagoshiashumari/rpg-awesome-raw/blob/master/Font/flame-symbol.svg
+
+Nuse wordmark artwork was rendered with ET Providencia by Etipos.
+The distributable contains rendered images of the wordmark. It contains no font binaries.

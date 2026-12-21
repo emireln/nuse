@@ -237,6 +237,53 @@ fn show(app: &AppHandle) {
 }
 
 #[tauri::command]
+fn tray_appearance(app: AppHandle, dark: bool) -> Result<(), String> {
+    let pixels = if dark {
+        include_bytes!("../icons/tray-dark.png").as_slice()
+    } else {
+        include_bytes!("../icons/tray-light.png").as_slice()
+    };
+    let icon = tauri::image::Image::from_bytes(pixels).map_err(|_| "tray")?;
+    app.tray_by_id("nuse")
+        .ok_or("tray")?
+        .set_icon(Some(icon))
+        .map_err(|_| "tray".into())
+}
+
+#[tauri::command]
+async fn read_pc_hardware() -> Result<serde_json::Value, String> {
+    // These display values are returned to the form. No identifiers or network data are read.
+    const QUERY: &str = r#"
+        [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+        $ErrorActionPreference = 'Stop'
+        $pc = Get-CimInstance Win32_ComputerSystem -Property TotalPhysicalMemory
+        $board = Get-CimInstance Win32_BaseBoard -Property Manufacturer,Product | Select-Object -First 1
+        $os = Get-CimInstance Win32_OperatingSystem -Property Caption
+        @{
+            cpu = ((Get-CimInstance Win32_Processor -Property Name).Name | Select-Object -Unique) -join ' / '
+            gpu = ((Get-CimInstance Win32_VideoController -Property Name).Name | Select-Object -Unique) -join ' / '
+            memory = ([math]::Round($pc.TotalPhysicalMemory / 1GB)).ToString() + ' GB'
+            motherboard = ("$($board.Manufacturer) $($board.Product)").Trim()
+            storage = ((Get-CimInstance Win32_DiskDrive -Property Size |
+                Where-Object Size | ForEach-Object { ([math]::Round($_.Size / 1GB)).ToString() + ' GB' }) -join ' / ')
+            os = $os.Caption
+        } | ConvertTo-Json -Compress
+    "#;
+    tauri::async_runtime::spawn_blocking(|| {
+        let result = powershell()?
+            .args(["-NonInteractive", "-Command", QUERY])
+            .output()
+            .map_err(|_| "detectFailed")?;
+        if !result.status.success() {
+            return Err("detectFailed".into());
+        }
+        serde_json::from_slice(&result.stdout).map_err(|_| "detectFailed".into())
+    })
+    .await
+    .map_err(|_| "detectFailed".to_owned())?
+}
+
+#[tauri::command]
 fn tray_language(app: AppHandle, pt: bool) -> Result<(), String> {
     let open = MenuItem::with_id(
         &app,
@@ -292,6 +339,7 @@ fn main() {
                 })
                 .build(app)?;
             tray_language(app.handle().clone(), false).map_err(std::io::Error::other)?;
+            tray_appearance(app.handle().clone(), true).map_err(std::io::Error::other)?;
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -304,7 +352,9 @@ fn main() {
             run_job,
             open_compatibility,
             open_link,
-            tray_language
+            tray_language,
+            tray_appearance,
+            read_pc_hardware
         ])
         .run(tauri::generate_context!())
         .expect("could not start Nuse");

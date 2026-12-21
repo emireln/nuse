@@ -8,6 +8,8 @@ import { icon } from './icons.js';
 import { cloud, checked } from './cloud.js';
 import { readSelections, applyFilters } from './configs.js';
 import { categories, dictionary, englishCategory } from './locale.js';
+import { createSocial } from './social.js';
+import { socialLocale } from './social.locale.js';
 import { changelog, fallbackVersion } from './version.js';
 import translations from './catalog.pt-BR.json';
 
@@ -16,6 +18,7 @@ const dialog = document.querySelector('#dialog');
 const notice = document.querySelector('#notice');
 const desktop = '__TAURI_INTERNALS__' in window;
 const windowHandle = desktop ? getCurrentWindow() : null;
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const catalogSections = ['apps', 'tweaks', 'features', 'appx'];
 const compatibilityTabs = { apps:1, tweaks:2, features:3, appx:6, tools:3 };
 const itemsById = new Map(catalog.items.map(item => [item.id, item]));
@@ -25,11 +28,13 @@ const state = {
   section: 'apps', query: '', category: '', language: localStorage.getItem('nuse.lang') ||
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
   selections: new Set(), busy: false, session: null, pendingEmail: '', remote: [], shares: [],
+  theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: fallbackVersion, availableUpdate: null,
 };
 let noticeTimer;
 
-const t = key => dictionary[key]?.[state.language === 'pt' ? 1 : 0] ?? key;
+const messages = { ...dictionary, ...socialLocale };
+const t = key => messages[key]?.[state.language === 'pt' ? 1 : 0] ?? key;
 const label = item => state.language === 'pt' ? translations[item.id] ?? item.title : item.title;
 const categoryName = name => state.language === 'pt' ? categories[name] ?? englishCategory(name) : englishCategory(name);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -47,13 +52,26 @@ const notify = key => {
 };
 const errorKey = error => {
   const key = typeof error === 'string' ? error : error?.message;
-  return Object.hasOwn(dictionary, key) ? key : 'cloudError';
+  return Object.hasOwn(messages, key) ? key : 'cloudError';
 };
 const localConfigurations = () => {
   try { return JSON.parse(localStorage.getItem('nuse.configs') ?? '[]'); }
   catch { return []; }
 };
 const writeLocal = configurations => localStorage.setItem('nuse.configs', JSON.stringify(configurations));
+const social = createSocial({
+  cloud, session: () => state.session, t, esc, button, heading, dialog, notify, confirm:confirmAction,
+  invoke, loadSelection, goAccount: () => navigate('account'),
+  render: () => {
+    if (['account','friends'].includes(state.section)) renderView();
+  },
+});
+
+function updateTheme() {
+  const dark = state.theme === 'system' ? systemDark.matches : state.theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (desktop) invoke('tray_appearance', { dark }).catch(() => {});
+}
 
 function dropdown(caption, options) {
   return `<details class="dropdown"><summary>${esc(caption)} ${icon('down', 14)}</summary><div>${options.join('')}</div></details>`;
@@ -65,11 +83,16 @@ function renderShell() {
     ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
   const windowButton = action => `<button data-window="${action}" title="${t(action)}" aria-label="${t(action)}">${icon(action, 15)}</button>`;
   app.innerHTML = `<header class="titlebar" data-tauri-drag-region>
-    <div class="brand"><img src="/mark.svg" width="22" height="22" alt="">Nuse</div>
+    <div class="brand" aria-label="Nuse">
+      <img class="brand-symbol brand-dark" src="/brand/mark-dark.svg" alt="">
+      <img class="brand-symbol brand-light" src="/brand/mark-light.svg" alt="">
+      <img class="brand-name brand-dark" src="/brand/wordmark-dark.png" alt="Nuse">
+      <img class="brand-name brand-light" src="/brand/wordmark-light.png" alt="Nuse">
+    </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
     <nav class="rail" aria-label="Nuse">
       ${[...catalogSections, 'tools', 'configs'].map(nav).join('')}
-      <div class="rail-bottom">${['account','settings'].map(nav).join('')}</div>
+      <div class="rail-bottom">${['friends','account','settings'].map(nav).join('')}</div>
     </nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
   renderView();
@@ -80,7 +103,7 @@ function renderView() {
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
-    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, settings: settingsView })[state.section]();
+    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page, settings: settingsView })[state.section]();
   }
   refreshStatus();
 }
@@ -153,6 +176,7 @@ function configurationRows(configurations, remote = false) {
       <span class="item-text">${esc(config.name)} <small>${config.selections.length}</small></span>
       <div class="actions">
         ${button('load', t('use'), '', '', attr)}
+        ${remote ? button('social-send-config', t('shareFriend'), 'friends', 'quiet', attr) : ''}
         ${remote ? button('share', t('share'), '', 'quiet', attr) : ''}
         ${share ? button('revoke', t('revoke'), '', 'quiet', attr) : ''}
         ${button('delete', t('delete'), '', 'quiet danger', attr)}
@@ -179,7 +203,7 @@ function configurationsView() {
 
 function accountView() {
   return heading('account') + (state.session
-    ? `<div class="row"><span class="item-icon">${icon('account',15)}</span>
+    ? social.account() + `<div class="row"><span class="item-icon">${icon('account',15)}</span>
       <span class="item-text">${esc(state.session.user.email)}</span>${button('signOut', t('signOut'))}</div>`
     : !cloud ? `<p class="empty">${t('cloudOff')}</p>`
     : state.pendingEmail ? `<section class="section"><h2>${esc(state.pendingEmail)}</h2>
@@ -191,9 +215,12 @@ function accountView() {
 }
 
 function settingsView() {
+  const themes = { system:'systemTheme', dark:'darkTheme', light:'lightTheme' };
   return heading('settings') + `<section class="section"><div class="row">
     <span class="item-text">${t('language')}</span>${dropdown(state.language === 'pt' ? 'Português (Brasil)' : 'English',
     [button('language','English','','','data-value="en"'), button('language','Português (Brasil)','','','data-value="pt"')])}</div>
+    <div class="row"><span class="item-text">${t('theme')}</span>${dropdown(t(themes[state.theme]),
+    Object.entries(themes).map(([value, label]) => button('theme',t(label),'','',`data-value="${value}" ${state.theme === value ? 'aria-current="true"' : ''}`)))}</div>
     <div class="row"><span class="item-text">Nuse <small>v${esc(state.version)}</small></span>
       ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
     <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
@@ -203,10 +230,12 @@ function settingsView() {
 }
 
 function navigate(section) {
+  social.resetVisit();
   state.section = section;
   state.category = state.query = '';
   renderShell();
   if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
+  if (['friends','account'].includes(section) && state.session) social.refresh().catch(error => notify(errorKey(error)));
 }
 
 function confirmAction(title, description, items = []) {
@@ -313,6 +342,10 @@ document.addEventListener('change', async event => {
     if (input.checked) state.selections.add(input.dataset.select);
     else state.selections.delete(input.dataset.select);
     refreshStatus();
+  } else if (input.id === 'avatar-file' && input.files[0]) {
+    try { await social.editPhoto(input.files[0]); }
+    catch (error) { notify(errorKey(error)); }
+    input.value = '';
   } else if (input.id === 'import' && input.files[0]) {
     try {
       if (input.files[0].size > 100000) throw new Error('importInvalid');
@@ -332,6 +365,7 @@ document.addEventListener('click', async event => {
   const { action, section, value, id, remote } = control.dataset;
   try {
     if (section) return navigate(section);
+    if (action?.startsWith('social-')) return await social.handleAction(action.slice(7), control);
     if (control.dataset.window) {
       return await ({ minimize: () => windowHandle.minimize(), maximize: () => windowHandle.toggleMaximize(),
         close: () => windowHandle.close() })[control.dataset.window]();
@@ -354,6 +388,12 @@ document.addEventListener('click', async event => {
       localStorage.setItem('nuse.lang', value);
       renderShell();
       if (desktop) await invoke('tray_language', { pt:value === 'pt' });
+    }
+    if (action === 'theme') {
+      state.theme = value;
+      localStorage.setItem('nuse.theme',value);
+      updateTheme();
+      renderView();
     }
     if (action === 'import') document.querySelector('#import').click();
     if (action === 'export' && state.selections.size) {
@@ -391,7 +431,7 @@ document.addEventListener('click', async event => {
   } catch (error) { notify(errorKey(error)); }
 });
 document.addEventListener('submit', async event => {
-  if (event.target.closest('dialog')) return;
+  if (event.target.closest('dialog') && !event.target.dataset.socialForm) return;
   event.preventDefault();
   const form = event.target;
   const data = new FormData(form);
@@ -399,6 +439,7 @@ document.addEventListener('submit', async event => {
   if (submit?.disabled) return;
   if (submit) submit.disabled = true;
   try {
+    if (form.dataset.socialForm) return await social.submit(form);
     if (form.id === 'login') {
       const email = data.get('email').trim();
       checked(await cloud.auth.signInWithOtp({ email }));
@@ -436,13 +477,18 @@ document.addEventListener('submit', async event => {
   finally { if (submit) submit.disabled = false; }
 });
 
+systemDark.addEventListener('change', updateTheme);
+updateTheme();
 renderShell();
 if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
   const changed = state.session?.user.id !== session?.user.id;
   state.session = session;
-  if (!session) { state.remote = []; state.shares = []; }
-  if (changed && ['account','configs'].includes(state.section)) renderView();
+  if (changed) { state.remote = []; state.shares = []; social.clear(); }
+  if (changed && ['account','configs','friends'].includes(state.section)) renderView();
   if (changed && session && state.section === 'configs') setTimeout(() => refreshCloud().catch(error => notify(errorKey(error))), 0);
+  if (changed && session && ['account','friends'].includes(state.section)) {
+    setTimeout(() => social.refresh().catch(error => notify(errorKey(error))),0);
+  }
 });
 if (desktop) {
   getVersion().then(version => { state.version = version; if (state.section === 'settings') renderView(); });

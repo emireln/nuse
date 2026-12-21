@@ -22,7 +22,11 @@ npm run tauri -- dev
 
 ## Supabase
 
-Deploy the SQL in `supabase/migrations` to the project's database. Both tables use RLS with owner policies. A signed-in recipient can read a configuration with its share code and the owner can revoke the code. Loading a share creates a local selection for review. It does not execute the selection.
+Deploy both SQL migrations in `supabase/migrations` in timestamp order. Configuration share codes remain available. Accepted friends can also send configurations directly and revoke them from the Friends screen. Opening a configuration loads selections for review before any action runs.
+
+Profiles use usernames. Accepted friends can view each other's profiles and PC builds marked for friends. PC builds start private. Detect this PC reads display specs locally and fills the form for review. Photo uploads are resized and converted to WebP. The private avatar bucket accepts one fixed object path per user with a 100 KiB upload limit. RLS applies to configuration, profile, friendship, PC and sharing tables and governs avatar access through Storage policies.
+
+The Windows flame has accompanying attribution in `web/public/brand`. The wordmark is rendered ET Providencia artwork. An app font license is required to ship the font file.
 
 Set the project's public client settings locally or as GitHub Actions variables.
 
