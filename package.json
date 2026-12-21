@@ -1,0 +1,23 @@
+{
+  "name": "nuse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:engine": "pwsh -NoProfile -ExecutionPolicy Bypass -File tools/prepare.ps1",
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "vite build",
+    "tauri": "tauri",
+    "check": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "@tauri-apps/api": "^2.9.0",
+    "@tauri-apps/plugin-updater": "^2.9.0",
+    "@tauri-apps/plugin-process": "^2.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,448 @@
+import { invoke } from '@tauri-apps/api/core';
+import { getVersion } from '@tauri-apps/api/app';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+import { check } from '@tauri-apps/plugin-updater';
+import { relaunch } from '@tauri-apps/plugin-process';
+import catalog from '../generated/catalog.json';
+import { icon } from './icons.js';
+import { cloud, checked } from './cloud.js';
+import { readSelections, applyFilters } from './configs.js';
+import { categories, dictionary, englishCategory } from './locale.js';
+import { changelog, fallbackVersion } from './version.js';
+import translations from './catalog.pt-BR.json';
+
+const app = document.querySelector('#app');
+const dialog = document.querySelector('#dialog');
+const notice = document.querySelector('#notice');
+const desktop = '__TAURI_INTERNALS__' in window;
+const windowHandle = desktop ? getCurrentWindow() : null;
+const catalogSections = ['apps', 'tweaks', 'features', 'appx'];
+const itemsById = new Map(catalog.items.map(item => [item.id, item]));
+const supported = ({ kind }) => kind === 'Selection' || kind === 'Toggle';
+const knownIds = new Set(catalog.items.filter(supported).map(item => item.id));
+const state = {
+  section: 'apps', query: '', category: '', language: localStorage.getItem('nuse.lang') ||
+    (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
+  selections: new Set(), busy: false, session: null, pendingEmail: '', remote: [], shares: [],
+  version: fallbackVersion, availableUpdate: null,
+};
+let noticeTimer;
+
+const t = key => dictionary[key]?.[state.language === 'pt' ? 1 : 0] ?? key;
+const label = item => state.language === 'pt' ? translations[item.id] ?? item.title : item.title;
+const categoryName = name => state.language === 'pt' ? categories[name] ?? englishCategory(name) : englishCategory(name);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+}[character]));
+const button = (action, text, glyph = '', classes = '', extra = '') =>
+  `<button type="button" data-action="${action}" class="${classes}" ${extra}>${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
+const heading = (key, trailing = '') => `<div class="heading"><h1>${t(key)}</h1>${trailing}</div>`;
+const disabled = value => value ? 'disabled' : '';
+const notify = key => {
+  window.clearTimeout(noticeTimer);
+  notice.textContent = t(key);
+  notice.hidden = false;
+  noticeTimer = window.setTimeout(() => { notice.hidden = true; }, 5500);
+};
+const errorKey = error => {
+  const key = typeof error === 'string' ? error : error?.message;
+  return Object.hasOwn(dictionary, key) ? key : 'cloudError';
+};
+const localConfigurations = () => {
+  try { return JSON.parse(localStorage.getItem('nuse.configs') ?? '[]'); }
+  catch { return []; }
+};
+const writeLocal = configurations => localStorage.setItem('nuse.configs', JSON.stringify(configurations));
+
+function dropdown(caption, options) {
+  return `<details class="dropdown"><summary>${esc(caption)} ${icon('down', 14)}</summary><div>${options.join('')}</div></details>`;
+}
+
+function renderShell() {
+  document.documentElement.lang = state.language === 'pt' ? 'pt-BR' : 'en';
+  const nav = section => `<button data-section="${section}" aria-label="${t(section)}" title="${t(section)}"
+    ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
+  const windowButton = action => `<button data-window="${action}" title="${t(action)}" aria-label="${t(action)}">${icon(action, 15)}</button>`;
+  app.innerHTML = `<header class="titlebar" data-tauri-drag-region>
+    <div class="brand"><img src="/mark.svg" width="22" height="22" alt="">Nuse</div>
+    <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
+    <nav class="rail" aria-label="Nuse">
+      ${[...catalogSections, 'tools', 'configs'].map(nav).join('')}
+      <div class="rail-bottom">${['account','settings'].map(nav).join('')}</div>
+    </nav>
+    <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
+  renderView();
+}
+
+function renderView() {
+  const content = document.querySelector('#view');
+  if (catalogSections.includes(state.section)) {
+    renderCatalog(content);
+  } else {
+    content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, settings: settingsView })[state.section]();
+  }
+  refreshStatus();
+}
+
+function renderCatalog(content) {
+  const categoriesForView = [...new Set(catalog.items.filter(item => item.section === state.section)
+    .map(item => item.category))].filter(Boolean).sort((a, b) => categoryName(a).localeCompare(categoryName(b)));
+  const filters = dropdown(state.category ? categoryName(state.category) : t('all'),
+    ['', ...categoriesForView].map(category => button('category', category ? categoryName(category) : t('all'), '', '',
+      `data-value="${esc(category)}" ${category === state.category ? 'aria-current="true"' : ''}`)));
+  const presets = state.section === 'tweaks' ? dropdown(t('presets'),
+    Object.keys(catalog.presets).map(name => button('preset', t(name), '', '', `data-value="${esc(name)}"`))) : '';
+  const headerAction = state.section === 'apps'
+    ? button('upgrade', t('upgrade'), '', 'quiet', disabled(state.busy))
+    : button('compat', t('details'), 'external', 'quiet');
+  content.innerHTML = `${heading(state.section, headerAction)}
+    <div class="controls"><label class="search">${icon('search',16)}
+      <input id="search" type="search" value="${esc(state.query)}" placeholder="${t('search')}" aria-label="${t('search')}">
+    </label>${filters}${presets}</div>
+    <div id="rows" class="group"></div>`;
+  renderRows();
+}
+
+function renderRows() {
+  const items = applyFilters(catalog.items, state.section, state.category, state.query, label)
+    .sort((a, b) => state.section === 'apps' ? label(a).localeCompare(label(b)) : 0);
+  document.querySelector('#rows').innerHTML = items.length ? items.map(item => {
+    const title = esc(label(item));
+    const trailing = supported(item)
+      ? `<input class="switch" type="checkbox" role="switch" data-select="${esc(item.id)}" aria-label="${title}"
+           ${state.selections.has(item.id) ? 'checked' : ''}>`
+      : button('compat', '', 'external', 'quiet', `aria-label="${t('open')}" title="${t('open')}"`);
+    const element = supported(item) ? 'label' : 'div';
+    return `<${element} class="row"><span class="item-icon">${icon(state.section, 15)}</span>
+      <span class="item-text">${title}</span>${trailing}</${element}>`;
+  }).join('') : `<p class="empty">${t('none')}</p>`;
+}
+
+function refreshStatus() {
+  const status = document.querySelector('#status');
+  status.hidden = !catalogSections.includes(state.section);
+  if (status.hidden) return;
+  const selection = [...state.selections].filter(id => itemsById.get(id)?.section === state.section);
+  const active = state.selections.size;
+  const actions = [
+    button('clear', t('clear'), '', 'quiet', disabled(!active || state.busy)),
+    ...(state.section === 'apps' ? [
+      button('uninstall', t('uninstall'), '', '', disabled(!selection.length || state.busy)),
+    ] : []),
+    button('apply', t(state.busy ? 'slow' : active === selection.length && state.section === 'apps' ? 'install'
+      : active === selection.length && state.section === 'appx' ? 'removeStore' : 'apply'), 'arrow', 'primary', disabled(!active || state.busy)),
+  ];
+  status.innerHTML = `<output>${active} ${t('selected')}</output><div class="actions">${actions.join('')}</div>`;
+}
+
+function toolsView() {
+  return heading('tools', button('logs', t('activity'), '', 'quiet')) + '<div class="group">' +
+    ['toolIso','toolUpdate','toolRepair','toolDns','toolAdvanced'].map(key =>
+      `<div class="row"><span class="item-icon">${icon('tools',15)}</span><span class="item-text">${t(key)}</span>
+      ${button('compat', t('open'), 'external', 'quiet')}</div>`).join('') + '</div>';
+}
+
+function configurationRows(configurations, remote = false) {
+  if (!configurations.length) return `<p class="empty">${t('empty')}</p>`;
+  return '<div class="group">' + configurations.map(config => {
+    const attr = `data-id="${esc(config.id)}" data-remote="${remote}"`;
+    const share = state.shares.find(record => record.configuration_id === config.id);
+    return `<div class="row"><span class="item-icon">${icon('configs',15)}</span>
+      <span class="item-text">${esc(config.name)} <small>${config.selections.length}</small></span>
+      <div class="actions">
+        ${button('load', t('use'), '', '', attr)}
+        ${remote ? button('share', t('share'), '', 'quiet', attr) : ''}
+        ${share ? button('revoke', t('revoke'), '', 'quiet', attr) : ''}
+        ${button('delete', t('delete'), '', 'quiet danger', attr)}
+      </div></div>`;
+  }).join('') + '</div>';
+}
+
+function configurationsView() {
+  return heading('configs', `<div class="actions">
+    <input id="import" type="file" accept=".json,application/json" hidden>
+    ${button('import', t('import'))}${button('export', t('export'), '', '', disabled(!state.selections.size))}</div>`)
+    + `<section class="section"><h2>${t('local')}</h2>
+      <form id="save-local" class="actions"><input name="name" required maxlength="80" placeholder="${t('name')}" aria-label="${t('name')}">
+      <button class="primary" ${disabled(!state.selections.size)}>${t('save')}</button></form>
+      ${configurationRows(localConfigurations())}</section>
+    <section class="section"><h2>${t('cloud')}</h2>
+      ${state.session ? `<form id="save-cloud" class="actions"><input name="name" required maxlength="80" placeholder="${t('name')}" aria-label="${t('name')}">
+        <button ${disabled(!state.selections.size)}>${t('save')}</button></form>
+        <form id="receive" class="actions"><input name="code" required maxlength="36" placeholder="${t('code')}" aria-label="${t('code')}">
+        <button>${t('receive')}</button></form>${configurationRows(state.remote, true)}` : cloud
+        ? button('account', t('signIn'), 'account') : `<p class="empty">${t('cloudOff')}</p>`}
+    </section>`;
+}
+
+function accountView() {
+  return heading('account') + (state.session
+    ? `<div class="row"><span class="item-icon">${icon('account',15)}</span>
+      <span class="item-text">${esc(state.session.user.email)}</span>${button('signOut', t('signOut'))}</div>`
+    : !cloud ? `<p class="empty">${t('cloudOff')}</p>`
+    : state.pendingEmail ? `<section class="section"><h2>${esc(state.pendingEmail)}</h2>
+      <form class="actions" id="otp"><input name="otp" required inputmode="numeric" autocomplete="one-time-code"
+        pattern="[0-9]{6,10}" maxlength="10" placeholder="${t('otp')}" aria-label="${t('otp')}">
+        <button class="primary">${t('verify')}</button>${button('switchEmail', t('switchEmail'), '', 'quiet')}</form></section>`
+    : `<form id="login" class="actions"><input name="email" type="email" required autocomplete="email" maxlength="254"
+      placeholder="${t('email')}" aria-label="${t('email')}"><button class="primary">${t('send')}</button></form>`);
+}
+
+function settingsView() {
+  return heading('settings') + `<section class="section"><div class="row">
+    <span class="item-text">${t('language')}</span>${dropdown(state.language === 'pt' ? 'Português (Brasil)' : 'English',
+    [button('language','English','','','data-value="en"'), button('language','Português (Brasil)','','','data-value="pt"')])}</div>
+    <div class="row"><span class="item-text">Nuse <small>v${esc(state.version)}</small></span>
+      ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
+    <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
+    </section><section class="section"><h2>${t('changelog')}</h2>
+      <ul class="revision">${changelog.map(entry => `<li>${esc(entry[state.language])}</li>`).join('')}</ul>
+      <div class="actions">${button('releases', t('releases'), 'external', 'quiet')}</div></section>`;
+}
+
+function navigate(section) {
+  state.section = section;
+  state.category = state.query = '';
+  renderShell();
+  if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
+}
+
+function confirmAction(title, description, items = []) {
+  dialog.innerHTML = `<form method="dialog"><h2>${esc(title)}</h2>${description ? `<p>${esc(description)}</p>` : ''}
+    ${items.length ? `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
+    <div class="actions"><button value="cancel" autofocus>${t('cancel')}</button><button class="primary" value="confirm">${t('confirm')}</button></div></form>`;
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+  return new Promise(resolve => dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once:true }));
+}
+
+async function execute(action) {
+  if (!desktop) return notify('nativeOnly');
+  if (state.busy) return notify('busy');
+  const ids = action === 'upgrade' ? [] : [...state.selections].filter(id =>
+    action !== 'uninstall' || (itemsById.get(id)?.section === 'apps' && itemsById.get(id).winget));
+  if (!ids.length && action !== 'upgrade') return notify('selection');
+  if (!await confirmAction(t(action === 'apply' ? 'review' : action), t('admin'), ids.map(id => label(itemsById.get(id))))) return;
+  state.busy = true;
+  refreshStatus();
+  try {
+    await invoke('run_job', { action, ids });
+    notify('done');
+  } finally {
+    state.busy = false;
+    refreshStatus();
+  }
+}
+
+function loadSelection(selections) {
+  state.selections = new Set(readSelections(selections, knownIds));
+  const item = itemsById.get(state.selections.values().next().value);
+  navigate(item.section);
+  notify('loaded');
+}
+
+async function refreshCloud() {
+  const user = state.session?.user.id;
+  if (!user) return;
+  const [configs, shares] = await Promise.all([
+    cloud.from('configurations').select('id,name,selections').order('created_at', { ascending:false }),
+    cloud.from('configuration_shares').select('code,configuration_id'),
+  ]);
+  if (state.session?.user.id !== user) return;
+  state.remote = checked(configs);
+  state.shares = checked(shares);
+  if (state.section === 'configs') renderView();
+}
+
+async function shareConfiguration(id) {
+  let share = state.shares.find(record => record.configuration_id === id);
+  if (!share) {
+    const result = await cloud.from('configuration_shares').insert({ configuration_id:id })
+      .select('code,configuration_id').single();
+    if (result.error?.code === '23505') {
+      share = checked(await cloud.from('configuration_shares').select('code,configuration_id')
+        .eq('configuration_id', id).single());
+    } else {
+      share = checked(result);
+    }
+  }
+  try { await navigator.clipboard.writeText(share.code); notify('copied'); }
+  catch {
+    dialog.innerHTML = `<form method="dialog"><h2>${t('code')}</h2><input readonly value="${esc(share.code)}" aria-label="${t('code')}">
+      <div class="actions"><button>${t('confirm')}</button></div></form>`;
+    dialog.showModal();
+    dialog.querySelector('input').select();
+  }
+  await refreshCloud();
+}
+
+async function checkUpdate(manual = false) {
+  if (!desktop) return manual && notify('nativeOnly');
+  try {
+    state.availableUpdate = await check({ timeout: 12000 });
+    if (state.availableUpdate) notify('updateAvailable');
+    else if (manual) notify('current');
+    if (state.section === 'settings') renderView();
+  } catch {
+    if (manual) notify('updateError');
+  }
+}
+
+async function installUpdate() {
+  if (state.busy) return notify('busy');
+  if (!state.availableUpdate || !await confirmAction(t('updateInstall'), '')) return;
+  state.busy = true;
+  try {
+    notify('installing');
+    await state.availableUpdate.downloadAndInstall();
+    await relaunch();
+  } finally { state.busy = false; }
+}
+
+document.addEventListener('input', event => {
+  if (event.target.id === 'search') {
+    state.query = event.target.value;
+    renderRows();
+  }
+});
+document.addEventListener('change', async event => {
+  const input = event.target;
+  if (input.dataset.select) {
+    if (input.checked) state.selections.add(input.dataset.select);
+    else state.selections.delete(input.dataset.select);
+    refreshStatus();
+  } else if (input.id === 'import' && input.files[0]) {
+    try {
+      if (input.files[0].size > 100000) throw new Error('importInvalid');
+      const bytes = new Uint8Array(await input.files[0].arrayBuffer());
+      const encoding = bytes[0] === 255 && bytes[1] === 254 ? 'utf-16le' : 'utf-8';
+      loadSelection(JSON.parse(new TextDecoder(encoding).decode(bytes)));
+    } catch { notify('importInvalid'); }
+    input.value = '';
+  }
+});
+document.addEventListener('click', async event => {
+  const control = event.target.closest('button');
+  for (const menu of document.querySelectorAll('.dropdown[open]')) {
+    if (!menu.contains(event.target)) menu.open = false;
+  }
+  if (!control) return;
+  const { action, section, value, id, remote } = control.dataset;
+  try {
+    if (section) return navigate(section);
+    if (control.dataset.window) {
+      return await ({ minimize: () => windowHandle.minimize(), maximize: () => windowHandle.toggleMaximize(),
+        close: () => windowHandle.close() })[control.dataset.window]();
+    }
+    if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
+    if (['support','releases','logs','compat'].includes(action)) {
+      if (!desktop) return action === 'support' ? window.open('https://buymeacoffee.com/emireln', '_blank', 'noopener') : notify('nativeOnly');
+      return await (action === 'compat' ? invoke('open_compatibility') : invoke('open_link', { kind:action }));
+    }
+    if (action === 'category') { state.category = value; renderView(); }
+    if (action === 'preset') {
+      catalog.presets[value].filter(id => knownIds.has(id)).forEach(id => state.selections.add(id));
+      renderView();
+    }
+    if (action === 'clear') { state.selections.clear(); renderView(); }
+    if (action === 'language') {
+      state.language = value;
+      localStorage.setItem('nuse.lang', value);
+      renderShell();
+      if (desktop) await invoke('tray_language', { pt:value === 'pt' });
+    }
+    if (action === 'import') document.querySelector('#import').click();
+    if (action === 'export' && state.selections.size) {
+      const blob = new Blob([JSON.stringify([...state.selections], null, 2)], { type:'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'nuse-configuration.json';
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    if (action === 'account') navigate('account');
+    if (action === 'switchEmail') { state.pendingEmail = ''; renderView(); }
+    if (action === 'signOut') { checked(await cloud.auth.signOut({ scope:'local' })); }
+    if (action === 'update') await checkUpdate(true);
+    if (action === 'updateInstall') await installUpdate();
+    if (action === 'load') loadSelection((remote === 'true' ? state.remote : localConfigurations()).find(row => row.id === id).selections);
+    if (action === 'share') await shareConfiguration(id);
+    if (action === 'revoke') {
+      if (!await confirmAction(t('revoke'), '')) return;
+      checked(await cloud.from('configuration_shares').delete().eq('configuration_id', id));
+      await refreshCloud();
+      notify('revoked');
+    }
+    if (action === 'delete') {
+      if (!await confirmAction(t('delete'), '')) return;
+      if (remote === 'true') {
+        checked(await cloud.from('configurations').delete().eq('id', id));
+        await refreshCloud();
+      } else {
+        writeLocal(localConfigurations().filter(row => row.id !== id));
+        renderView();
+      }
+    }
+  } catch (error) { notify(errorKey(error)); }
+});
+document.addEventListener('submit', async event => {
+  if (event.target.closest('dialog')) return;
+  event.preventDefault();
+  const form = event.target;
+  const data = new FormData(form);
+  const submit = event.submitter ?? form.querySelector('button');
+  if (submit?.disabled) return;
+  if (submit) submit.disabled = true;
+  try {
+    if (form.id === 'login') {
+      const email = data.get('email').trim();
+      checked(await cloud.auth.signInWithOtp({ email }));
+      state.pendingEmail = email;
+      renderView();
+      document.querySelector('#otp input')?.focus();
+      notify('sent');
+    }
+    if (form.id === 'otp') {
+      checked(await cloud.auth.verifyOtp({ email:state.pendingEmail, token:data.get('otp'), type:'email' }));
+      state.pendingEmail = '';
+      renderView();
+    }
+    if (form.id.startsWith('save-')) {
+      const name = data.get('name').trim();
+      if (!name || !state.selections.size) return notify('selection');
+      const row = { name, selections:[...state.selections] };
+      if (form.id === 'save-cloud') {
+        checked(await cloud.from('configurations').insert(row));
+        await refreshCloud();
+      } else {
+        writeLocal([{ ...row, id:crypto.randomUUID() }, ...localConfigurations()]);
+        renderView();
+      }
+      notify('saved');
+    }
+    if (form.id === 'receive') {
+      const code = data.get('code').trim();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code)) return notify('missing');
+      const [config] = checked(await cloud.rpc('open_configuration_share', { share_code:code }));
+      if (!config) return notify('missing');
+      loadSelection(config.selections);
+    }
+  } catch (error) { notify(errorKey(error)); }
+  finally { if (submit) submit.disabled = false; }
+});
+
+renderShell();
+if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
+  const changed = state.session?.user.id !== session?.user.id;
+  state.session = session;
+  if (!session) { state.remote = []; state.shares = []; }
+  if (changed && ['account','configs'].includes(state.section)) renderView();
+  if (changed && session && state.section === 'configs') setTimeout(() => refreshCloud().catch(error => notify(errorKey(error))), 0);
+});
+if (desktop) {
+  getVersion().then(version => { state.version = version; if (state.section === 'settings') renderView(); });
+  invoke('tray_language', { pt:state.language === 'pt' }).catch(() => {});
+  setTimeout(checkUpdate, 2500);
+  setInterval(checkUpdate, 6 * 60 * 60 * 1000);
+}
