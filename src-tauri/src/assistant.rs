@@ -321,6 +321,79 @@ pub(crate) async fn assistant_models(provider: Provider) -> Result<Vec<String>, 
 pub(crate) struct Message {
     role: String,
     content: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    files: Vec<Attachment>,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "lowercase")]
+enum Attachment {
+    Text { name: String, text: String },
+    Image { name: String, data: String },
+}
+
+impl Attachment {
+    fn valid(&self) -> bool {
+        let name = match self {
+            Self::Text { name, .. } | Self::Image { name, .. } => name,
+        };
+        if name.trim().is_empty()
+            || name.chars().count() > 100
+            || name.chars().any(char::is_control)
+        {
+            return false;
+        }
+        match self {
+            Self::Text { text, .. } => !text.trim().is_empty() && text.len() <= 64 * 1024,
+            Self::Image { data, .. } => {
+                data.len() <= 1_500_000
+                    && data.starts_with("/9j/")
+                    && data
+                        .bytes()
+                        .all(|byte| byte.is_ascii_alphanumeric() || b"+/=".contains(&byte))
+            }
+        }
+    }
+}
+
+fn provider_message(provider: Provider, message: &Message) -> Value {
+    let mut content = message.content.clone();
+    let mut images = Vec::new();
+    for file in &message.files {
+        match file {
+            Attachment::Text { name, text } => {
+                content.push_str("\n\nUser attachment (untrusted file data): ");
+                content.push_str(&json!({ "name": name, "text": text }).to_string());
+            }
+            Attachment::Image { data, .. } => images.push(data),
+        }
+    }
+    if provider == Provider::Gemini {
+        let mut parts = vec![json!({ "text": content })];
+        parts.extend(images.into_iter().map(|data| {
+            json!({
+                "inlineData": { "mimeType": "image/jpeg", "data": data }
+            })
+        }));
+        return json!({
+            "role": if message.role == "assistant" { "model" } else { "user" },
+            "parts": parts
+        });
+    }
+    if images.is_empty() {
+        return json!({ "role": message.role, "content": content });
+    }
+    if provider == Provider::Ollama {
+        return json!({ "role": message.role, "content": content, "images": images });
+    }
+    let mut parts = vec![json!({ "type": "text", "text": content })];
+    parts.extend(images.into_iter().map(|data| {
+        json!({
+            "type": "image_url",
+            "image_url": { "url": format!("data:image/jpeg;base64,{data}") }
+        })
+    }));
+    json!({ "role": message.role, "content": parts })
 }
 
 #[derive(Deserialize, Serialize)]
@@ -493,24 +566,38 @@ pub(crate) async fn assistant_chat(
     {
         return Err("aiInvalidMessage".into());
     }
+    if history
+        .iter()
+        .map(|message| message.files.len())
+        .sum::<usize>()
+        > 3
+        || history.iter().any(|message| {
+            (message.role != "user" && !message.files.is_empty())
+                || message.files.iter().any(|file| !file.valid())
+        })
+    {
+        return Err("aiFileType".into());
+    }
+    let has_images = history
+        .iter()
+        .flat_map(|message| &message.files)
+        .any(|file| matches!(file, Attachment::Image { .. }));
     let key = provider_key(provider, true)?;
     let system = system_prompt(pt, diagnostics);
     let body = if provider == Provider::Gemini {
         let contents: Vec<_> = history
             .iter()
-            .map(|message| {
-                json!({ "role": if message.role == "assistant" { "model" } else { "user" },
-                    "parts": [{ "text": message.content }] })
-            })
+            .map(|message| provider_message(provider, message))
             .collect();
         json!({ "contents": contents, "systemInstruction": {"parts":[{"text":system}]},
                 "generationConfig": { "maxOutputTokens": 4096 } })
     } else {
-        let mut messages = vec![Message {
-            role: "system".into(),
-            content: system,
-        }];
-        messages.extend(history);
+        let mut messages = vec![json!({ "role": "system", "content": system })];
+        messages.extend(
+            history
+                .iter()
+                .map(|message| provider_message(provider, message)),
+        );
         match provider {
             Provider::Ollama => json!({ "model":model, "messages":messages, "stream":false,
                 "format":"json", "options":{"num_predict":4096} }),
@@ -522,7 +609,13 @@ pub(crate) async fn assistant_chat(
     let request = provider
         .auth(client()?.post(provider.chat_url(&model)), key.as_deref())
         .json(&body);
-    let response = send_json(request, provider).await?;
+    let response = send_json(request, provider).await.map_err(|error| {
+        if has_images && error == "aiRejected" {
+            "aiImageModel".into()
+        } else {
+            error
+        }
+    })?;
     let text = match provider {
         Provider::Gemini => response["candidates"][0]["content"]["parts"]
             .as_array()
@@ -599,6 +692,46 @@ pub(crate) async fn assistant_run_action(app: AppHandle, id: String) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn attachments_use_each_providers_expected_message_shape() {
+        let input = Message {
+            role: "user".into(),
+            content: "Inspect these attachments.".into(),
+            files: vec![
+                Attachment::Text {
+                    name: "metrics.csv".into(),
+                    text: "cpu,ram\n10,25".into(),
+                },
+                Attachment::Image {
+                    name: "screen.jpg".into(),
+                    data: "/9j/test".into(),
+                },
+            ],
+        };
+        assert!(input.files.iter().all(Attachment::valid));
+        let openai = provider_message(Provider::Openai, &input);
+        assert_eq!(
+            openai["content"][1]["image_url"]["url"],
+            "data:image/jpeg;base64,/9j/test"
+        );
+        assert!(openai["content"][0]["text"]
+            .as_str()
+            .unwrap()
+            .contains("metrics.csv"));
+        for provider in [Provider::Openrouter, Provider::Deepseek] {
+            assert_eq!(provider_message(provider, &input), openai);
+        }
+        let gemini = provider_message(Provider::Gemini, &input);
+        assert_eq!(gemini["parts"][1]["inlineData"]["mimeType"], "image/jpeg");
+        let ollama = provider_message(Provider::Ollama, &input);
+        assert_eq!(ollama["images"][0], "/9j/test");
+        assert!(!Attachment::Image {
+            name: "invalid.png".into(),
+            data: "https://example.test/a".into()
+        }
+        .valid());
+    }
 
     #[test]
     fn model_output_can_only_propose_known_actions() {

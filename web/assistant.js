@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import { getHistory, putHistory, pushHistory, pullThreads, pullMessages, mergeMessages } from './assistant-history.js';
+import { fileLimit, fileTypes, readAssistantFile } from './assistant-files.js';
 
 const providers = {
   openai:{ name:'OpenAI', models:['gpt-6.3-astra','gpt-6.2-sol','gpt-5.6-luna'] },
@@ -43,9 +44,12 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
   let syncError = false;
   let busy = '';
   let draft = '';
+  let attachments = [];
+  let readingFiles = false;
   let retry = null;
   let actionBusy = false;
   const replies = new Map();
+  const sentFiles = new Map();
   const threadById = id => history.threads.find(thread => thread.id === id);
   const account = () => getSession()?.user.id;
   const scope = () => account() ?? 'local';
@@ -105,6 +109,8 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     profileScope = id;
     selected = null;
     draft = '';
+    attachments = [];
+    readingFiles = false;
     retry = null;
     busy = '';
     actionBusy = false;
@@ -112,6 +118,7 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     syncError = false;
     syncing = false;
     replies.clear();
+    sentFiles.clear();
     history = { threads:[], deleted:[] };
     let cached;
     try { cached = await getHistory(id); }
@@ -126,6 +133,7 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
   async function openThread(id) {
     selected = id;
     draft = '';
+    attachments = [];
     retry = null;
     render();
     const thread = threadById(id);
@@ -200,31 +208,46 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
   function page() {
     const thread = threadById(selected);
     const list = history.threads.slice().sort(recent).map(item =>
-      `<button type="button" data-action="ai-thread" data-id="${item.id}" ${item.id === selected ? 'aria-current="page"' : ''}>
-        ${icon('assistant',15)}<span>${esc(item.title)}</span></button>`).join('');
+      `<div class="ai-thread" ${item.id === selected ? 'data-current' : ''}>
+        <button class="ai-thread-open" type="button" data-action="ai-thread" data-id="${item.id}" ${item.id === selected ? 'aria-current="page"' : ''}>
+          ${icon('assistant',15)}<span>${esc(item.title)}</span></button>
+        <button class="ai-thread-delete" type="button" data-action="ai-delete" data-id="${item.id}"
+          aria-label="${t('aiDelete')}: ${esc(item.title)}" title="${t('aiDelete')}" ${busy || actionBusy ? 'disabled' : ''}>${icon('trash',15)}</button>
+      </div>`).join('');
     return `<div class="ai-page">${heading('assistant', `<div class="actions">${act('settings','aiSettings','settings','quiet')}</div>`)}
       <div class="ai-layout"><aside class="ai-list" aria-label="${t('aiThreads')}">
         <div class="ai-list-head">${act('new','aiNew','plus','primary',busy ? 'disabled' : '')}</div>
         <nav class="ai-threads">${list}</nav>
-        <div class="ai-sync-caption">${t(syncEnabled() ? 'aiSyncOn' : 'aiSyncOff')}
-          ${syncError ? act('sync','aiRetry','','quiet') : ''}</div>
+        ${syncError ? `<div class="ai-sync-caption">${act('sync','aiRetry','','quiet')}</div>` : ''}
       </aside><section class="ai-panel" aria-label="${t('assistant')}">
-        <div class="ai-model-line">${brand(provider)}<span>${providers[provider].name}</span><small>${esc(models[provider])}</small>
-          ${thread ? act('delete','aiDelete','close','quiet',busy || actionBusy ? 'disabled' : '') : ''}</div>
+        <div class="ai-model-line">${brand(provider)}<span>${providers[provider].name}</span><small>${esc(models[provider])}</small></div>
         <div id="ai-transcript" class="ai-transcript" aria-live="polite">
           ${thread?.messages.length ? thread.messages.map(message => `<article class="ai-message is-${message.role}">
             <p>${esc(message.content)}</p>${message.role === 'assistant' ? proposals(message) : ''}</article>`).join('')
-            : `<div class="ai-empty"><img src="/mark.svg" alt="" width="35" height="35"><h2>${t('aiEmpty')}</h2></div>`}
+            : `<div class="ai-empty"><div class="ai-mascot" data-ai-mascot aria-hidden="true">
+              <svg class="mascot-fallback" viewBox="0 0 140 140"><path fill="#f4f4f4"
+                d="M15 79C15 47 33 25 70 25s55 22 55 54c0 25-24 34-55 34S15 104 15 79Z"/>
+                <path fill="none" stroke="#111" stroke-width="6" d="M64 70c4-5 8-5 12 0m-57 0 7 1m88 0 7-1"/>
+                <rect x="26" y="58" width="38" height="29" rx="10" fill="none" stroke="#111" stroke-width="6"/>
+                <rect x="76" y="58" width="38" height="29" rx="10" fill="none" stroke="#111" stroke-width="6"/>
+                <circle cx="45" cy="72" r="4" fill="#111"/><circle cx="95" cy="72" r="4" fill="#111"/>
+              </svg></div><h2>${t('aiEmpty')}</h2></div>`}
           ${busy ? `<p class="caption" role="status">${t(busy)}</p>` : ''}
           ${retry && !busy ? act('retry','aiRetryReply','','quiet') : ''}
         </div>
         <form class="ai-compose" data-ai-form="message">
+          <input id="ai-attachment-input" type="file" multiple accept="${fileTypes}" hidden>
+          ${attachments.length ? `<div class="ai-attachments">${attachments.map((file,index) =>
+            `<span class="ai-attachment">${icon('clip',14)}<span>${esc(file.name)}</span>
+              <button type="button" data-action="ai-remove-file" data-id="${index}" title="${t('aiRemoveFile')}"
+                aria-label="${t('aiRemoveFile')}: ${esc(file.name)}">${icon('close',13)}</button></span>`).join('')}</div>` : ''}
           <label class="ai-input"><textarea name="prompt" aria-label="${t('aiPrompt')}" placeholder="${t('aiPrompt')}"
             maxlength="12000" rows="2" ${!historyLoaded ? 'disabled' : ''}>${esc(draft)}</textarea></label>
-          <div class="ai-compose-actions">${act('analyze','aiAnalyze','tweaks','quiet',busy || actionBusy ? 'disabled' : '')}
-            <button class="primary" ${busy || actionBusy || !historyLoaded ? 'disabled' : ''}>${icon('arrow',15)}${t('aiSend')}</button></div>
+          <div class="ai-compose-actions"><div class="actions">
+            ${act('attach','aiAttach','clip','quiet',busy || readingFiles || attachments.length >= fileLimit ? 'disabled' : '')}
+            ${act('analyze','aiAnalyze','tweaks','quiet',busy || actionBusy || readingFiles ? 'disabled' : '')}</div>
+            <button class="primary" ${busy || readingFiles || actionBusy || !historyLoaded ? 'disabled' : ''}>${icon('arrow',15)}${t('aiSend')}</button></div>
         </form>
-        ${provider !== 'ollama' ? `<p class="caption ai-notice">${t('aiSendNotice')}</p>` : ''}
       </section></div></div>`;
   }
 
@@ -245,9 +268,12 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     const recentMessages = thread.messages.filter(row => row.role !== 'note').slice(-24);
     let remaining = 40_000;
     const context = [];
-    for (const { role, content } of recentMessages.reverse()) {
+    let remainingFiles = fileLimit;
+    for (const { id, role, content } of recentMessages.reverse()) {
       if (content.length > remaining && context.length) break;
-      context.unshift({ role, content });
+      const files = (sentFiles.get(id) ?? []).slice(0,remainingFiles);
+      remainingFiles -= files.length;
+      context.unshift({ role, content, files });
       remaining -= content.length;
     }
     busy = 'aiThinking';
@@ -273,20 +299,28 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
   }
 
   async function send(text, diagnostics = null) {
-    if (busy || actionBusy || !historyLoaded) return;
+    if (busy || readingFiles || actionBusy || !historyLoaded) return;
     if (!desktop) return notify('nativeOnly');
     const owner = profileScope;
     const data = history;
     const selectedProvider = provider;
+    const existingThread = selected;
     if (!modelId(models[provider])) return notify('aiInvalidModel');
-    const clean = text.trim();
+    const files = diagnostics ? [] : attachments.slice();
+    const clean = text.trim() || (files.length ? t('aiAttachmentQuestion') : '');
     if (!clean) return;
     if (selectedProvider !== 'ollama' && !await invoke('assistant_key_status',{ provider:selectedProvider })) {
       return notify('aiMissingKey');
     }
-    if (busy || actionBusy || !current(owner,data) || selectedProvider !== provider) return;
+    if (busy || actionBusy || readingFiles || !current(owner,data) ||
+        selectedProvider !== provider || selected !== existingThread) return;
     retry = null;
-    const entry = message('user',clean);
+    const note = files.length ? `\n\n${t('aiAttachedFiles')}: ${files.map(file => file.name).join(', ')}` : '';
+    const entry = message('user',[...clean].slice(0,12000-[...note].length).join('') + note);
+    if (files.length) {
+      sentFiles.set(entry.id,files);
+      while (sentFiles.size > 4) sentFiles.delete(sentFiles.keys().next().value);
+    }
     let thread = threadById(selected);
     if (!thread) {
       thread = { id:crypto.randomUUID(), title:[...clean.replace(/\s+/g,' ')].slice(0,80).join(''),
@@ -297,6 +331,7 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     thread.messages.push(entry);
     thread.updatedAt = entry.createdAt;
     draft = '';
+    if (!diagnostics) attachments = [];
     busy = 'aiThinking';
     await persist(owner,data);
     if (!current(owner,data)) return;
@@ -304,9 +339,33 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     if (current(owner,data) && retry) await sync();
   }
 
+  async function addFiles(files) {
+    if (busy || readingFiles || !historyLoaded) return;
+    const owner = profileScope;
+    const data = history;
+    const room = fileLimit - attachments.length;
+    if (files.length > room) notify('aiFileLimit');
+    readingFiles = true;
+    render();
+    try {
+      for (const input of files.slice(0,room)) {
+        try {
+          const file = await readAssistantFile(input);
+          if (!current(owner,data)) return;
+          attachments.push(file);
+        } catch (err) {
+          const key = err?.message;
+          if (current(owner,data)) notify(['aiFileSize','aiFileType'].includes(key) ? key : 'aiFileType');
+        }
+      }
+    } finally {
+      if (current(owner,data)) { readingFiles = false; render(); }
+    }
+  }
+
   async function analyze() {
     if (!desktop) return notify('nativeOnly');
-    if (busy) return;
+    if (busy || readingFiles) return;
     if (provider !== 'ollama' && !await invoke('assistant_key_status',{ provider })) return notify('aiMissingKey');
     busy = 'aiAnalyzing';
     render();
@@ -409,24 +468,37 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
       render();
       return settingsEnter();
     }
-    if (name === 'new') { selected = null; draft = ''; retry = null; render(); return; }
-    if (name === 'thread' && !busy) return openThread(control.dataset.id);
+    if (name === 'new' && !readingFiles) { selected = null; draft = ''; attachments = []; retry = null; render(); return; }
+    if (name === 'thread' && !busy && !readingFiles) return openThread(control.dataset.id);
+    if (name === 'attach') return document.querySelector('#ai-attachment-input')?.click();
+    if (name === 'remove-file') {
+      attachments.splice(Number(control.dataset.id),1);
+      render();
+      return;
+    }
     if (name === 'analyze') return analyze();
     if (name === 'retry' && retry && !busy) {
       const thread = threadById(retry.id);
       if (thread) return answer(thread,retry.diagnostics);
     }
     if (name === 'approve' || name === 'dismiss') return approve(control,name === 'dismiss');
-    if (name === 'delete' && selected && !busy) {
-      const id = selected;
+    if (name === 'delete' && !busy && !readingFiles && !actionBusy) {
+      const id = control.dataset.id;
+      if (!threadById(id)) return;
       if (!await confirm(t('aiDelete'),'')) return;
       const thread = threadById(id);
-      for (const entry of thread?.messages ?? []) replies.delete(entry.id);
+      for (const entry of thread?.messages ?? []) {
+        replies.delete(entry.id);
+        sentFiles.delete(entry.id);
+      }
       history.threads = history.threads.filter(item => item.id !== id);
       if (account()) history.deleted.push(id);
-      selected = history.threads.slice().sort(recent)[0]?.id ?? null;
-      retry = null;
-      draft = '';
+      if (selected === id) {
+        selected = history.threads.slice().sort(recent)[0]?.id ?? null;
+        retry = null;
+        draft = '';
+        attachments = [];
+      }
       await persist();
       await sync();
       notify('aiDeleted');
@@ -465,6 +537,6 @@ export function createAssistant({ invoke, cloud, getSession, pt, desktop, t, esc
     render();
   }
 
-  return { page, settings, settingsEnter, enter, loadScope, action, submit, toggleSync,
+  return { page, settings, settingsEnter, enter, loadScope, action, submit, toggleSync, addFiles,
     setDraft: value => { draft = value; } };
 }

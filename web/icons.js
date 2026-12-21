@@ -21,6 +21,10 @@ const paths = {
   sidebarOpen: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m4-11 3 3-3 3"/>',
   sidebarClose: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+  eyeOff: '<path d="m3 3 18 18M10.3 6.2A12 12 0 0 1 22 12a13 13 0 0 1-3.2 3.5M6.2 7.7A13 13 0 0 0 2 12s3.5 6 10 6a11 11 0 0 0 4.2-.8"/><path d="M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6"/>',
+  trash: '<path d="M4 6h16m-13 0 1 14h8l1-14M9 6V3h6v3m-5 4v6m4-6v6"/>',
+  clip: '<path d="m8 13 6.8-6.8a2.3 2.3 0 0 1 3.2 3.2l-8 8a4.2 4.2 0 0 1-5.9-5.9l8-8a6.1 6.1 0 0 1 8.6 8.6l-7 7"/>',
   heart: '<path d="M20 8c0 4-8 9-8 9s-8-5-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1z"/>',
 };
 export const icon = (name, size = 18) => 

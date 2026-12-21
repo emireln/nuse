@@ -6,6 +6,8 @@ import { relaunch } from '@tauri-apps/plugin-process';
 import catalog from '../generated/catalog.json';
 import { icon } from './icons.js';
 import { installDropdowns } from './dropdowns.js';
+import { authenticate, validateCredentials } from './credentials.js';
+import { updateMascot } from './mascot-widget.js';
 import { cloud, checked } from './cloud.js';
 import { readSelections, applyFilters } from './configs.js';
 import { categories, dictionary, englishCategory } from './locale.js';
@@ -48,6 +50,9 @@ const button = (action, text, glyph = '', classes = '', extra = '') =>
   `<button type="button" data-action="${action}" class="${classes}" ${extra}>${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
 const heading = (key, trailing = '') => `<div class="heading"><h1>${t(key)}</h1>${trailing}</div>`;
 const disabled = value => value ? 'disabled' : '';
+const navButton = section => `<button data-section="${section}" aria-label="${t(section)}" title="${t(section)}"
+  ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
+const bottomNav = () => [...(state.session ? ['friends'] : []), 'account','settings'].map(navButton).join('');
 const notify = key => {
   window.clearTimeout(noticeTimer);
   notice.textContent = t(key);
@@ -118,8 +123,6 @@ async function syncMaximized() {
 
 function renderShell() {
   document.documentElement.lang = state.language === 'pt' ? 'pt-BR' : 'en';
-  const nav = section => `<button data-section="${section}" aria-label="${t(section)}" title="${t(section)}"
-    ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
   const windowButton = action => `<button data-window="${action}" title="${t(action)}" aria-label="${t(action)}">${icon(action, 15)}</button>`;
   app.innerHTML = `<header class="titlebar" data-tauri-drag-region>
     <div class="title-start" data-tauri-drag-region>
@@ -133,8 +136,8 @@ function renderShell() {
     </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
     <nav class="rail" id="nuse-sidebar" aria-label="Nuse"><div class="rail-content">
-      ${[...catalogSections, 'tools', 'configs','assistant'].map(nav).join('')}
-      <div class="rail-bottom">${['friends','account','settings'].map(nav).join('')}</div>
+      ${[...catalogSections, 'tools', 'configs','assistant'].map(navButton).join('')}
+      <div class="rail-bottom">${bottomNav()}</div>
     </div></nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
   applySidebar();
@@ -144,12 +147,14 @@ function renderShell() {
 
 function renderView() {
   const content = document.querySelector('#view');
+  content.classList.toggle('assistant-content', state.section === 'assistant');
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
     content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
       settings: settingsView, assistant:assistant.page })[state.section]();
   }
+  updateMascot(content.querySelector('[data-ai-mascot]'));
   refreshStatus();
 }
 
@@ -262,18 +267,28 @@ function accountView() {
     <form id="credentials" class="auth-fields" data-mode="${state.authMode}">
       <label>${t('email')}<input name="email" type="email" required autocomplete="email" maxlength="254"
         value="${esc(state.authEmail)}"></label>
-      <label>${t('password')}<input name="password" type="password" required
-        autocomplete="${signup ? 'new-password' : 'current-password'}"></label>
+      ${passwordField('password','password',signup ? 'new-password' : 'current-password')}
+      ${signup ? passwordField('confirmPassword','confirmPassword','new-password') : ''}
+      <p class="auth-error" role="alert" hidden></p>
       <button class="primary" type="submit">${title}</button>
     </form>
     ${button('auth-mode',t(signup ? 'signIn' : 'signUp'),'','quiet')}
   </section>`;
 }
 
+function passwordField(name, label, autocomplete) {
+  return `<div class="password-field"><label for="auth-${name}">${t(label)}</label>
+    <div class="password-control">
+      <input id="auth-${name}" name="${name}" type="password" required autocomplete="${autocomplete}">
+      <button type="button" data-action="show-password" data-id="auth-${name}" class="password-eye"
+        aria-label="${t('showPassword')}" title="${t('showPassword')}" aria-pressed="false">${icon('eye',17)}</button>
+    </div></div>`;
+}
+
 function showSetPassword() {
   dialog.innerHTML = `<form id="set-account-password" class="auth-fields">
     <h2>${t('setPassword')}</h2>
-    <label>${t('password')}<input type="password" name="password" required autocomplete="new-password"></label>
+    ${passwordField('password','password','new-password')}
     <div class="actions">${button('cancel-password',t('cancel'),'','quiet')}
     <button type="submit" class="primary">${t('savePassword')}</button></div></form>`;
   dialog.showModal();
@@ -285,7 +300,15 @@ function authError(code) {
     weak_password:'weakPassword', user_already_exists:'accountExists',
     over_request_rate_limit:'authRateLimit', over_email_send_rate_limit:'authRateLimit',
     reauthentication_needed:'reauthenticate', same_password:'samePassword',
-  })[code] ?? 'cloudError';
+    signup_disabled:'authSignupDisabled', email_provider_disabled:'authEmailDisabled',
+    email_address_invalid:'authInvalidEmail',
+  })[code] ?? (Object.hasOwn(messages,code) ? code : 'cloudError');
+}
+
+function displayAuthError(form, key) {
+  const status = form.querySelector('.auth-error');
+  status.textContent = t(authError(key));
+  status.hidden = false;
 }
 
 function settingsView() {
@@ -305,7 +328,7 @@ function settingsView() {
 
 function navigate(section) {
   social.resetVisit();
-  state.section = section;
+  state.section = section === 'friends' && !state.session ? 'account' : section;
   state.category = state.query = '';
   renderShell();
   if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
@@ -408,6 +431,8 @@ async function installUpdate() {
 
 document.addEventListener('input', event => {
   if (event.target.matches('[data-ai-form="message"] textarea')) assistant.setDraft(event.target.value);
+  const authStatus = event.target.closest('#credentials')?.querySelector('.auth-error');
+  if (authStatus) authStatus.hidden = true;
   if (event.target.id === 'search') {
     state.query = event.target.value;
     renderRows();
@@ -426,6 +451,9 @@ document.addEventListener('change', async event => {
   if ('aiSync' in input.dataset) {
     try { await assistant.toggleSync(input.checked); }
     catch (error) { notify(errorKey(error)); }
+  } else if (input.id === 'ai-attachment-input' && input.files.length) {
+    await assistant.addFiles([...input.files]);
+    input.value = '';
   } else if (input.dataset.select) {
     if (input.checked) state.selections.add(input.dataset.select);
     else state.selections.delete(input.dataset.select);
@@ -501,6 +529,18 @@ document.addEventListener('click', async event => {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     if (action === 'account') navigate('account');
+    if (action === 'show-password') {
+      const field = control.closest('form')?.querySelector(`#${id}`);
+      if (!field) return;
+      const show = field.type === 'password';
+      field.type = show ? 'text' : 'password';
+      const label = t(show ? 'hidePassword' : 'showPassword');
+      control.title = label;
+      control.setAttribute('aria-label',label);
+      control.setAttribute('aria-pressed',String(show));
+      control.innerHTML = icon(show ? 'eyeOff' : 'eye',17);
+      return;
+    }
     if (action === 'auth-mode') {
       state.authEmail = document.querySelector('#credentials input[name="email"]')?.value ?? '';
       state.authMode = state.authMode === 'signIn' ? 'signUp' : 'signIn';
@@ -545,17 +585,26 @@ document.addEventListener('submit', async event => {
     if (form.dataset.socialForm) return await social.submit(form);
     if (form.dataset.aiForm) return await assistant.submit(form);
     if (form.id === 'credentials') {
-      const credentials = { email:String(data.get('email')).trim(), password:String(data.get('password')) };
       const signup = form.dataset.mode === 'signUp';
-      const result = await (signup ? cloud.auth.signUp(credentials) : cloud.auth.signInWithPassword(credentials));
-      if (result.error) return notify(authError(result.error.code));
-      form.reset();
-      state.authEmail = '';
-      state.authMode = 'signIn';
-      if (signup && !result.data.session) {
-        state.authEmail = credentials.email;
-        if (state.section === 'account') renderView();
-        notify('confirmAccountEmail');
+      const { credentials, error } = validateCredentials(data, signup);
+      if (error) {
+        displayAuthError(form,error);
+        form.elements.namedItem('confirmPassword').focus();
+        return;
+      }
+      const switcher = document.querySelector('[data-action="auth-mode"]');
+      if (switcher) switcher.disabled = true;
+      try {
+        const result = await authenticate(cloud.auth, form.dataset.mode, credentials);
+        if (result.error) return displayAuthError(form,result.error);
+        form.reset();
+        state.authEmail = '';
+        state.authMode = 'signIn';
+        applyAuthSession(result.session);
+      } catch {
+        displayAuthError(form,'authConnection');
+      } finally {
+        if (switcher) switcher.disabled = false;
       }
       return;
     }
@@ -596,10 +645,17 @@ systemDark.addEventListener('change', updateTheme);
 installDropdowns();
 updateTheme();
 renderShell();
-if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
+function applyAuthSession(session) {
   const changed = state.session?.user.id !== session?.user.id;
   state.session = session;
-  if (changed) { state.remote = []; state.shares = []; social.clear(); }
+  if (!changed) return;
+  state.remote = []; state.shares = []; social.clear();
+  if (!session && state.section === 'friends') {
+    navigate('account');
+    return;
+  }
+  const nav = document.querySelector('.rail-bottom');
+  if (nav) nav.innerHTML = bottomNav();
   if (changed && ['account','configs','friends'].includes(state.section)) renderView();
   if (changed && session && state.section === 'configs') setTimeout(() => refreshCloud().catch(error => notify(errorKey(error))), 0);
   if (changed && session && ['account','friends'].includes(state.section)) {
@@ -609,7 +665,8 @@ if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
     setTimeout(() => assistant.enter().catch(error => notify(errorKey(error))),0);
   }
   if (changed && state.section === 'settings') renderView();
-});
+}
+if (cloud) cloud.auth.onAuthStateChange((_event, session) => applyAuthSession(session));
 if (desktop) {
   const syncWindow = () => syncMaximized().catch(() => {});
   syncWindow();

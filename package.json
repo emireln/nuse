@@ -14,7 +14,8 @@
     "@supabase/supabase-js": "^2.90.0",
     "@tauri-apps/api": "^2.9.0",
     "@tauri-apps/plugin-process": "^2.3.0",
-    "@tauri-apps/plugin-updater": "^2.9.0"
+    "@tauri-apps/plugin-updater": "^2.9.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

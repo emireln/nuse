@@ -1,5 +1,6 @@
 export const fallbackVersion = '0.1.0';
 export const changelog = [
+  { en: 'Larger Assistant with files and an animated mascot. Refined account access and focus styling.', pt: 'Assistente maior, com anexos e mascote animado. Melhorias no acesso à conta e no foco dos controles.' },
   { en: 'Branded Windows installer, password sign-in, a collapsible sidebar and menus that stay within the window.', pt: 'Instalador com a marca Nuse, acesso por senha, barra lateral recolhível e menus que cabem na janela.' },
   { en: 'Windows assistant with five model providers, diagnostics, action approvals and optional cloud chat history.', pt: 'Assistente do Windows com cinco provedores, diagnóstico, aprovação de ações e histórico opcional na nuvem.' },
   { en: 'Flame branding and monochrome light and dark appearances.', pt: 'Marca com a chama e temas monocromáticos claro e escuro.' },

@@ -43,6 +43,8 @@ Open **Settings → Assistant settings** to choose OpenAI, DeepSeek, Gemini, Oll
 
 Chat history is local by default. Signed-in users can opt into cloud history in Settings after applying `202612210003_assistant.sql`. Sync includes transcripts and completed action results. API credentials, raw diagnostic snapshots and executable proposals stay out of the application-managed sync.
 
+The composer accepts up to three text files or PNG, JPEG and WebP images. Images are resized locally and require a model that accepts images. The provider receives the selected attachment contents when you send a message. Synced transcripts record filenames without storing the attached file contents.
+
 ## Releases
 
 A successful push to `main` builds an x64 installer and uses the main branch's commit count as the patch version. The release includes the installer, Tauri signature, `latest.json` for in-app updates and `latest.yml` for download discovery.
