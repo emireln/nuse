@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod assistant;
+mod monitor;
 mod packages;
 
 use serde::Deserialize;
@@ -360,6 +361,9 @@ fn main() {
             tray_language,
             tray_appearance,
             read_pc_hardware,
+            monitor::monitor_inventory,
+            monitor::monitor_sample,
+            monitor::monitor_stop,
             assistant::assistant_key_status,
             assistant::assistant_store_key,
             assistant::assistant_remove_key,

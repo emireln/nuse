@@ -35,6 +35,10 @@ Set the project's public client settings locally or as GitHub Actions variables.
 
 Nuse uses email and password for sign-up and sign-in. In Supabase Auth, enable the Email provider and turn off **Confirm email** to allow immediate sign-up without an email step. Existing code-only accounts can set a password from a still-active Nuse session under Account. Use publishable keys in the app. Keep administrative credentials in your secret manager.
 
+## PC monitor
+
+The PC monitor shows live CPU, GPU, memory, local disk and network activity with rolling one-minute charts. It also lists hardware details when Windows provides them. Sampling runs while the page is visible and can be paused. Unavailable counters appear as a dash.
+
 ## Windows assistant
 
 Open **Settings → Assistant settings** to choose OpenAI, DeepSeek, Gemini, Ollama, or OpenRouter. Save a provider key or start Ollama on `127.0.0.1:11434`. Nuse stores provider keys in Windows Credential Manager. The model field accepts an exact ID and **Refresh models** queries the provider catalog or installed Ollama tags. Providers may charge to use their APIs.

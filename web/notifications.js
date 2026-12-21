@@ -1,5 +1,5 @@
 export const notificationTargets = new Set([
-  'apps','tweaks','features','appx','tools','configs','assistant','friends','account','settings',
+  'apps','tweaks','features','appx','monitor','tools','configs','assistant','friends','account','settings',
 ]);
 
 const storageKey = 'nuse.notifications.v1';

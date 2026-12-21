@@ -7,6 +7,7 @@ import catalog from '../generated/catalog.json';
 import { icon } from './icons.js';
 import { installDropdowns } from './dropdowns.js';
 import { createNotificationStore, notificationTargets } from './notifications.js';
+import { createMonitor } from './monitor.js';
 import { authenticate, validateCredentials, signOutLocally } from './credentials.js';
 import { updateMascot } from './mascot-widget.js';
 import { cloud, checked } from './cloud.js';
@@ -137,6 +138,11 @@ const assistant = createAssistant({
     if (['assistant','settings'].includes(state.section)) renderView();
   },
 });
+const monitor = createMonitor({
+  invoke, desktop, t, esc, button, heading,
+  locale: () => state.language === 'pt' ? 'pt-BR' : 'en',
+  render: () => { if (state.section === 'monitor') renderView(); },
+});
 
 function updateTheme() {
   const dark = state.theme === 'system' ? systemDark.matches : state.theme === 'dark';
@@ -189,7 +195,7 @@ function renderShell() {
     </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
     <nav class="rail" id="nuse-sidebar" aria-label="Nuse"><div class="rail-content">
-      ${[...catalogSections, 'tools', 'configs','assistant'].map(navButton).join('')}
+      ${[...catalogSections, 'monitor', 'tools', 'configs','assistant'].map(navButton).join('')}
       <div class="rail-bottom">${bottomNav()}</div>
     </div></nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
@@ -201,11 +207,12 @@ function renderShell() {
 function renderView() {
   const content = document.querySelector('#view');
   content.classList.toggle('assistant-content', state.section === 'assistant');
+  content.classList.toggle('monitor-content', state.section === 'monitor');
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
     content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
-      settings: settingsView, announcements: announcementsView, notifications: notificationsView, assistant:assistant.page })[state.section]();
+      settings: settingsView, announcements: announcementsView, notifications: notificationsView, monitor:monitor.page, assistant:assistant.page })[state.section]();
   }
   updateMascot(content.querySelector('[data-ai-mascot]'));
   refreshStatus();
@@ -419,6 +426,7 @@ function navigate(section) {
   state.section = section === 'friends' && !state.session ? 'account' : section;
   state.category = state.query = '';
   renderShell();
+  monitor.setActive(section === 'monitor');
   if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
   if (['friends','account'].includes(section) && state.session) social.refresh().catch(error => notify(errorKey(error)));
   if (section === 'assistant') assistant.enter().catch(error => notify(errorKey(error)));
@@ -585,6 +593,7 @@ document.addEventListener('click', async event => {
     if (action === 'announcements') return navigate('announcements');
     if (action === 'settings-home') return navigate('settings');
     if (action === 'notifications') return navigate('notifications');
+    if (action === 'monitor-toggle') return monitor.toggle();
     if (action === 'notification-dismiss') return dismissToast(id);
     if (action === 'notification-open') {
       const entry = notifications.get(id);
