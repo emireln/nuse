@@ -22,7 +22,7 @@ npm run tauri -- dev
 
 ## Supabase
 
-Deploy both SQL migrations in `supabase/migrations` in timestamp order. Configuration share codes remain available. Accepted friends can also send configurations directly and revoke them from the Friends screen. Opening a configuration loads selections for review before any action runs.
+Deploy the SQL migrations in `supabase/migrations` in timestamp order. Configuration share codes remain available. Accepted friends can also send configurations directly and revoke them from the Friends screen. Opening a configuration loads selections for review before any action runs.
 
 Profiles use usernames. Accepted friends can view each other's profiles and PC builds marked for friends. PC builds start private. Detect this PC reads display specs locally and fills the form for review. Photo uploads are resized and converted to WebP. The private avatar bucket accepts one fixed object path per user with a 100 KiB upload limit. RLS applies to configuration, profile, friendship, PC and sharing tables and governs avatar access through Storage policies.
 
@@ -33,7 +33,7 @@ Set the project's public client settings locally or as GitHub Actions variables.
 - `VITE_NUSE_SUPABASE_URL`
 - `VITE_NUSE_SUPABASE_PUBLISHABLE_KEY`
 
-In Supabase Auth, enable email sign-in and use `supabase/email-otp.html` for both the Confirm sign up and Magic link or OTP templates. Configure SMTP for delivery outside the project team. Use publishable keys in the app. Keep administrative credentials in your secret manager.
+Nuse uses email and password for sign-up and sign-in. In Supabase Auth, enable the Email provider and turn off **Confirm email** to allow immediate sign-up without an email step. Existing code-only accounts can set a password from a still-active Nuse session under Account. Use publishable keys in the app. Keep administrative credentials in your secret manager.
 
 ## Windows assistant
 

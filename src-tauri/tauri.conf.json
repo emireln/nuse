@@ -27,6 +27,13 @@
     "active": true,
     "targets": ["nsis"],
     "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp"
+      }
+    },
     "resources": {
       "../generated/winutil.ps1": "engine.ps1",
       "../web/public/brand/RPG-Awesome-LICENSE.txt": "licenses/RPG-Awesome-LICENSE.txt",

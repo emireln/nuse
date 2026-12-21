@@ -5,6 +5,7 @@ import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
 import catalog from '../generated/catalog.json';
 import { icon } from './icons.js';
+import { installDropdowns } from './dropdowns.js';
 import { cloud, checked } from './cloud.js';
 import { readSelections, applyFilters } from './configs.js';
 import { categories, dictionary, englishCategory } from './locale.js';
@@ -29,7 +30,8 @@ const knownIds = new Set(catalog.items.filter(supported).map(item => item.id));
 const state = {
   section: 'apps', query: '', category: '', language: localStorage.getItem('nuse.lang') ||
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
-  selections: new Set(), busy: false, session: null, pendingEmail: '', remote: [], shares: [],
+  selections: new Set(), busy: false, session: null, authMode:'signIn', authEmail:'', remote: [], shares: [],
+  sidebarOpen: localStorage.getItem('nuse.sidebar') !== 'hidden', maximized:false,
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: fallbackVersion, availableUpdate: null,
 };
@@ -83,7 +85,35 @@ function updateTheme() {
 }
 
 function dropdown(caption, options) {
-  return `<details class="dropdown"><summary>${esc(caption)} ${icon('down', 14)}</summary><div>${options.join('')}</div></details>`;
+  return `<details class="dropdown"><summary>${esc(caption)} ${icon('down', 14)}</summary>
+    <div class="dropdown-menu" popover="manual">${options.join('')}</div></details>`;
+}
+
+function applySidebar() {
+  app.dataset.sidebar = state.sidebarOpen ? 'open' : 'hidden';
+  const rail = document.querySelector('#nuse-sidebar');
+  rail.inert = !state.sidebarOpen;
+  const toggle = document.querySelector('[data-action="toggle-sidebar"]');
+  const label = t(state.sidebarOpen ? 'hideSidebar' : 'showSidebar');
+  toggle.setAttribute('aria-expanded', String(state.sidebarOpen));
+  toggle.setAttribute('aria-label',label);
+  toggle.title = label;
+  toggle.innerHTML = icon(state.sidebarOpen ? 'sidebarClose' : 'sidebarOpen', 16);
+}
+
+function updateMaximizeButton() {
+  const control = document.querySelector('[data-window="maximize"]');
+  if (!control) return;
+  const symbol = state.maximized ? 'restore' : 'maximize';
+  const label = t(symbol);
+  control.innerHTML = icon(symbol, 15);
+  control.title = label;
+  control.setAttribute('aria-label',label);
+}
+
+async function syncMaximized() {
+  state.maximized = await windowHandle.isMaximized();
+  updateMaximizeButton();
 }
 
 function renderShell() {
@@ -92,18 +122,23 @@ function renderShell() {
     ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
   const windowButton = action => `<button data-window="${action}" title="${t(action)}" aria-label="${t(action)}">${icon(action, 15)}</button>`;
   app.innerHTML = `<header class="titlebar" data-tauri-drag-region>
+    <div class="title-start" data-tauri-drag-region>
+    <button type="button" class="sidebar-toggle" data-action="toggle-sidebar" aria-controls="nuse-sidebar"></button>
     <div class="brand" aria-label="Nuse">
       <img class="brand-symbol brand-dark" src="/brand/mark-dark.svg" alt="">
       <img class="brand-symbol brand-light" src="/brand/mark-light.svg" alt="">
       <img class="brand-name brand-dark" src="/brand/wordmark-dark.png" alt="Nuse">
       <img class="brand-name brand-light" src="/brand/wordmark-light.png" alt="Nuse">
     </div>
+    </div>
     <div class="window-actions">${desktop ? ['minimize','maximize','close'].map(windowButton).join('') : ''}</div></header>
-    <nav class="rail" aria-label="Nuse">
+    <nav class="rail" id="nuse-sidebar" aria-label="Nuse"><div class="rail-content">
       ${[...catalogSections, 'tools', 'configs','assistant'].map(nav).join('')}
       <div class="rail-bottom">${['friends','account','settings'].map(nav).join('')}</div>
-    </nav>
+    </div></nav>
     <main class="workspace"><div class="scroll"><div class="content" id="view"></div></div><footer class="statusbar" id="status"></footer></main>`;
+  applySidebar();
+  updateMaximizeButton();
   renderView();
 }
 
@@ -212,16 +247,45 @@ function configurationsView() {
 }
 
 function accountView() {
-  return heading('account') + (state.session
-    ? social.account() + `<div class="row"><span class="item-icon">${icon('account',15)}</span>
-      <span class="item-text">${esc(state.session.user.email)}</span>${button('signOut', t('signOut'))}</div>`
-    : !cloud ? `<p class="empty">${t('cloudOff')}</p>`
-    : state.pendingEmail ? `<section class="section"><h2>${esc(state.pendingEmail)}</h2>
-      <form class="actions" id="otp"><input name="otp" required inputmode="numeric" autocomplete="one-time-code"
-        pattern="[0-9]{6,10}" maxlength="10" placeholder="${t('otp')}" aria-label="${t('otp')}">
-        <button class="primary">${t('verify')}</button>${button('switchEmail', t('switchEmail'), '', 'quiet')}</form></section>`
-    : `<form id="login" class="actions"><input name="email" type="email" required autocomplete="email" maxlength="254"
-      placeholder="${t('email')}" aria-label="${t('email')}"><button class="primary">${t('send')}</button></form>`);
+  if (state.session) {
+    return heading('account') + social.account() + `<div class="row"><span class="item-icon">${icon('account',15)}</span>
+      <span class="item-text">${esc(state.session.user.email)}</span>
+      ${button('set-password',t('setPassword'),'','quiet')}${button('signOut',t('signOut'))}</div>`;
+  }
+  if (!cloud) return heading('account') + `<p class="empty">${t('cloudOff')}</p>`;
+  const signup = state.authMode === 'signUp';
+  const title = t(signup ? 'signUp' : 'signIn');
+  return `<section class="auth-screen" aria-labelledby="auth-title">
+    <img class="auth-mark brand-dark" src="/brand/mark-dark.svg" alt="">
+    <img class="auth-mark brand-light" src="/brand/mark-light.svg" alt="">
+    <h1 id="auth-title">${title}</h1>
+    <form id="credentials" class="auth-fields" data-mode="${state.authMode}">
+      <label>${t('email')}<input name="email" type="email" required autocomplete="email" maxlength="254"
+        value="${esc(state.authEmail)}"></label>
+      <label>${t('password')}<input name="password" type="password" required
+        autocomplete="${signup ? 'new-password' : 'current-password'}"></label>
+      <button class="primary" type="submit">${title}</button>
+    </form>
+    ${button('auth-mode',t(signup ? 'signIn' : 'signUp'),'','quiet')}
+  </section>`;
+}
+
+function showSetPassword() {
+  dialog.innerHTML = `<form id="set-account-password" class="auth-fields">
+    <h2>${t('setPassword')}</h2>
+    <label>${t('password')}<input type="password" name="password" required autocomplete="new-password"></label>
+    <div class="actions">${button('cancel-password',t('cancel'),'','quiet')}
+    <button type="submit" class="primary">${t('savePassword')}</button></div></form>`;
+  dialog.showModal();
+}
+
+function authError(code) {
+  return ({
+    invalid_credentials:'badCredentials', email_not_confirmed:'confirmAccountEmail',
+    weak_password:'weakPassword', user_already_exists:'accountExists',
+    over_request_rate_limit:'authRateLimit', over_email_send_rate_limit:'authRateLimit',
+    reauthentication_needed:'reauthenticate', same_password:'samePassword',
+  })[code] ?? 'cloudError';
 }
 
 function settingsView() {
@@ -382,9 +446,6 @@ document.addEventListener('change', async event => {
 });
 document.addEventListener('click', async event => {
   const control = event.target.closest('button');
-  for (const menu of document.querySelectorAll('.dropdown[open]')) {
-    if (!menu.contains(event.target)) menu.open = false;
-  }
   if (!control) return;
   const { action, section, value, id, remote } = control.dataset;
   try {
@@ -392,8 +453,17 @@ document.addEventListener('click', async event => {
     if (action?.startsWith('ai-')) return await assistant.action(action.slice(3),control);
     if (action?.startsWith('social-')) return await social.handleAction(action.slice(7), control);
     if (control.dataset.window) {
-      return await ({ minimize: () => windowHandle.minimize(), maximize: () => windowHandle.toggleMaximize(),
+      return await ({ minimize: () => windowHandle.minimize(), maximize: async () => {
+          await windowHandle.toggleMaximize();
+          await syncMaximized();
+        },
         close: () => windowHandle.close() })[control.dataset.window]();
+    }
+    if (action === 'toggle-sidebar') {
+      state.sidebarOpen = !state.sidebarOpen;
+      localStorage.setItem('nuse.sidebar',state.sidebarOpen ? 'open' : 'hidden');
+      applySidebar();
+      return;
     }
     if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
     if (['support','releases','logs','compat'].includes(action)) {
@@ -431,7 +501,14 @@ document.addEventListener('click', async event => {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     if (action === 'account') navigate('account');
-    if (action === 'switchEmail') { state.pendingEmail = ''; renderView(); }
+    if (action === 'auth-mode') {
+      state.authEmail = document.querySelector('#credentials input[name="email"]')?.value ?? '';
+      state.authMode = state.authMode === 'signIn' ? 'signUp' : 'signIn';
+      renderView();
+      document.querySelector('#credentials input[name="email"]')?.focus();
+    }
+    if (action === 'set-password' && state.session) showSetPassword();
+    if (action === 'cancel-password') dialog.close();
     if (action === 'signOut') { checked(await cloud.auth.signOut({ scope:'local' })); }
     if (action === 'update') await checkUpdate(true);
     if (action === 'updateInstall') await installUpdate();
@@ -456,7 +533,8 @@ document.addEventListener('click', async event => {
   } catch (error) { notify(errorKey(error)); }
 });
 document.addEventListener('submit', async event => {
-  if (event.target.closest('dialog') && !event.target.dataset.socialForm) return;
+  if (event.target.closest('dialog') && !event.target.dataset.socialForm &&
+      event.target.id !== 'set-account-password') return;
   event.preventDefault();
   const form = event.target;
   const data = new FormData(form);
@@ -466,18 +544,29 @@ document.addEventListener('submit', async event => {
   try {
     if (form.dataset.socialForm) return await social.submit(form);
     if (form.dataset.aiForm) return await assistant.submit(form);
-    if (form.id === 'login') {
-      const email = data.get('email').trim();
-      checked(await cloud.auth.signInWithOtp({ email }));
-      state.pendingEmail = email;
-      renderView();
-      document.querySelector('#otp input')?.focus();
-      notify('sent');
+    if (form.id === 'credentials') {
+      const credentials = { email:String(data.get('email')).trim(), password:String(data.get('password')) };
+      const signup = form.dataset.mode === 'signUp';
+      const result = await (signup ? cloud.auth.signUp(credentials) : cloud.auth.signInWithPassword(credentials));
+      if (result.error) return notify(authError(result.error.code));
+      form.reset();
+      state.authEmail = '';
+      state.authMode = 'signIn';
+      if (signup && !result.data.session) {
+        state.authEmail = credentials.email;
+        if (state.section === 'account') renderView();
+        notify('confirmAccountEmail');
+      }
+      return;
     }
-    if (form.id === 'otp') {
-      checked(await cloud.auth.verifyOtp({ email:state.pendingEmail, token:data.get('otp'), type:'email' }));
-      state.pendingEmail = '';
-      renderView();
+    if (form.id === 'set-account-password') {
+      if (!state.session) return;
+      const result = await cloud.auth.updateUser({ password:String(data.get('password')) });
+      if (result.error) return notify(authError(result.error.code));
+      form.reset();
+      dialog.close();
+      notify('passwordSaved');
+      return;
     }
     if (form.id.startsWith('save-')) {
       const name = data.get('name').trim();
@@ -504,6 +593,7 @@ document.addEventListener('submit', async event => {
 });
 
 systemDark.addEventListener('change', updateTheme);
+installDropdowns();
 updateTheme();
 renderShell();
 if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
@@ -521,6 +611,9 @@ if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
   if (changed && state.section === 'settings') renderView();
 });
 if (desktop) {
+  const syncWindow = () => syncMaximized().catch(() => {});
+  syncWindow();
+  windowHandle.onResized(syncWindow).catch(() => {});
   getVersion().then(version => { state.version = version; if (state.section === 'settings') renderView(); });
   invoke('tray_language', { pt:state.language === 'pt' }).catch(() => {});
   setTimeout(checkUpdate, 2500);

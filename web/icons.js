@@ -8,7 +8,7 @@ const paths = {
   account: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
   friends: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2"/>',
   assistant: '<path d="M6 6h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><path d="M8 11.5h.01m4 0h.01m4 0h.01"/>',
-  settings: '<circle cx="12" cy="12" r="4"/><path d="m9 3-1 3-3 1-2 3 2 2-1 4 2 2 3-1 2 4 3-1 1-3 4-1 1-3-2-2 1-4-3-2-3 1-2-4z"/>',
+  settings: '<path d="M10 3h4l.55 2.48 1.39.8 2.44-.77 2 3.47-1.9 1.71v1.62l1.9 1.71-2 3.47-2.44-.77-1.39.8L14 20h-4l-.55-2.48-1.39-.8-2.44.77-2-3.47 1.9-1.71v-1.62l-1.9-1.71 2-3.47 2.44.77 1.39-.8L10 3Z" transform="translate(0 .5)"/><circle cx="12" cy="12" r="3.15"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -17,6 +17,9 @@ const paths = {
   check: '<path d="m5 12 4 4L19 6"/>',
   minimize: '<path d="M5 12h14"/>',
   maximize: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
+  restore: '<rect x="4" y="8" width="12" height="12" rx="1"/><path d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3"/>',
+  sidebarOpen: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m4-11 3 3-3 3"/>',
+  sidebarClose: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   heart: '<path d="M20 8c0 4-8 9-8 9s-8-5-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1z"/>',
 };
