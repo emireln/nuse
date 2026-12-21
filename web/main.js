@@ -6,6 +6,7 @@ import { relaunch } from '@tauri-apps/plugin-process';
 import catalog from '../generated/catalog.json';
 import { icon } from './icons.js';
 import { installDropdowns } from './dropdowns.js';
+import { createNotificationStore, notificationTargets } from './notifications.js';
 import { authenticate, validateCredentials, signOutLocally } from './credentials.js';
 import { updateMascot } from './mascot-widget.js';
 import { cloud, checked } from './cloud.js';
@@ -21,7 +22,7 @@ import translations from './catalog.pt-BR.json';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
-const notice = document.querySelector('#notice');
+const noticeStack = document.querySelector('#notice-stack');
 const desktop = '__TAURI_INTERNALS__' in window;
 const windowHandle = desktop ? getCurrentWindow() : null;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
@@ -40,9 +41,9 @@ const state = {
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: desktop ? null : fallbackVersion, availableUpdate: null,
 };
-let noticeTimer;
-
 const messages = { ...dictionary, ...socialLocale, ...assistantLocale };
+const notifications = createNotificationStore(localStorage, new Set(Object.keys(messages)));
+const toasts = new Map();
 const t = key => messages[key]?.[state.language === 'pt' ? 1 : 0] ?? key;
 const label = item => state.language === 'pt' ? translations[item.id] ?? item.title : item.title;
 const categoryName = name => state.language === 'pt' ? categories[name] ?? englishCategory(name) : englishCategory(name);
@@ -53,14 +54,65 @@ const button = (action, text, glyph = '', classes = '', extra = '') =>
   `<button type="button" data-action="${action}" class="${classes}" ${extra}>${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
 const heading = (key, trailing = '') => `<div class="heading"><h1>${t(key)}</h1>${trailing}</div>`;
 const disabled = value => value ? 'disabled' : '';
+const countBadge = () => `<i class="notification-count" data-notification-count ${notifications.unread() ? '' : 'hidden'}>${Math.min(99,notifications.unread())}${notifications.unread() > 99 ? '+' : ''}</i>`;
 const navButton = section => `<button data-section="${section}" aria-label="${t(section)}" title="${t(section)}"
-  ${state.section === section || (section === 'settings' && state.section === 'announcements') ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
+  ${state.section === section || (section === 'settings' && ['announcements','notifications'].includes(state.section)) ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span>${section === 'settings' ? countBadge() : ''}</button>`;
 const bottomNav = () => [...(state.session ? ['friends'] : []), 'account','settings'].map(navButton).join('');
+const successNotices = new Set(['done','loaded','copied','revoked','saved','passwordSaved','profileSaved',
+  'pcSaved','photoSaved','requestSent','friendSent','aiApplied','aiSaved','aiDeleted','aiModelsReady','current']);
+function noticeKind(key) {
+  if (successNotices.has(key)) return 'success';
+  return /error|fail(?:ed|ure)|invalid|missing|unavailable|off$|needed|busy|limit|cannot|notfound|nativeonly|selection/i.test(key) ? 'error' : 'info';
+}
+function noticeTarget(key) {
+  if (['updateAvailable','updateError','current','installing'].includes(key) || key.startsWith('aiModels')) return 'settings';
+  if (key.startsWith('ai')) return ['aiMissingKey','aiInvalidModel','aiSaved'].includes(key) ? 'settings' : 'assistant';
+  if (['saved','loaded','copied','revoked','importInvalid','missing'].includes(key)) return 'configs';
+  if (['profileSaved','photoSaved','pcSaved','passwordSaved'].includes(key)) return 'account';
+  if (['requestSent','friendSent','friendNotFound','noFriends','friendExists','shareUnavailable'].includes(key)) return 'friends';
+  return notificationTargets.has(state.section) ? state.section : 'settings';
+}
+function refreshNotificationCounts() {
+  const count = notifications.unread();
+  document.querySelectorAll('[data-notification-count]').forEach(badge => {
+    badge.hidden = !count;
+    badge.textContent = count > 99 ? '99+' : String(count);
+  });
+}
+function dismissToast(id) {
+  const toast = toasts.get(id);
+  if (!toast) return;
+  clearTimeout(toast.timer);
+  toast.element.remove();
+  toasts.delete(id);
+}
+function showToast(entry) {
+  dismissToast(entry.id);
+  while (toasts.size >= 3) dismissToast(toasts.keys().next().value);
+  const element = document.createElement('div');
+  element.className = 'notice-card';
+  element.innerHTML = `<button class="notice-open" data-action="notification-open" data-id="${esc(entry.id)}">
+    ${icon(entry.kind === 'success' ? 'check' : entry.kind === 'error' ? 'alert' : 'bell')}<span>${esc(t(entry.key))}</span></button>
+    <button class="notice-dismiss" data-action="notification-dismiss" data-id="${esc(entry.id)}"
+      aria-label="${t('dismiss')}" title="${t('dismiss')}">${icon('close',16)}</button>`;
+  noticeStack.append(element);
+  const toast = { element, timer:null };
+  const schedule = () => { clearTimeout(toast.timer); toast.timer = setTimeout(() => dismissToast(entry.id), 7000); };
+  const pause = () => clearTimeout(toast.timer);
+  element.addEventListener('pointerenter', pause);
+  element.addEventListener('pointerleave', () => { if (!element.contains(document.activeElement)) schedule(); });
+  element.addEventListener('focusin', pause);
+  element.addEventListener('focusout', event => { if (!element.contains(event.relatedTarget) && !element.matches(':hover')) schedule(); });
+  toasts.set(entry.id, toast);
+  schedule();
+}
 const notify = key => {
-  window.clearTimeout(noticeTimer);
-  notice.textContent = t(key);
-  notice.hidden = false;
-  noticeTimer = window.setTimeout(() => { notice.hidden = true; }, 5500);
+  if (!Object.hasOwn(messages,key)) key = 'cloudError';
+  const entry = notifications.add(key, noticeTarget(key), noticeKind(key));
+  if (!entry) return;
+  refreshNotificationCounts();
+  if (state.section === 'notifications') renderView();
+  else showToast(entry);
 };
 const errorKey = error => {
   const key = typeof error === 'string' ? error : error?.message;
@@ -153,7 +205,7 @@ function renderView() {
     renderCatalog(content);
   } else {
     content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
-      settings: settingsView, announcements: announcementsView, assistant:assistant.page })[state.section]();
+      settings: settingsView, announcements: announcementsView, notifications: notificationsView, assistant:assistant.page })[state.section]();
   }
   updateMascot(content.querySelector('[data-ai-mascot]'));
   refreshStatus();
@@ -326,9 +378,29 @@ function settingsView() {
     <div class="row"><span class="item-text">Nuse <small>${state.version ? `v${esc(state.version)}` : '—'}</small></span>
       ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
     <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
+    <button class="row settings-link" data-action="notifications"><span class="item-text">${t('notifications')}</span>
+      ${countBadge()}${icon('forward')}</button>
     <div class="row"><span class="item-text">${t('announcements')}</span>
       ${button('announcements','','forward','quiet',`aria-label="${t('announcements')}" title="${t('announcements')}"`)}</div>
     </section>${assistant.settings()}`;
+}
+
+function notificationsView() {
+  const locale = state.language === 'pt' ? 'pt-BR' : 'en';
+  const formatTime = new Intl.DateTimeFormat(locale, { dateStyle:'medium', timeStyle:'short' });
+  const entries = notifications.list();
+  return `<div class="announcements-back">${button('settings-home',t('settings'),'back','quiet')}</div>` +
+    heading('notifications',button('notifications-read-all',t('markAllRead'),'check','quiet',disabled(!notifications.unread()))) +
+    (entries.length ? `<div class="notification-list">${entries.map(entry => `
+      <article class="notification-item" ${entry.read ? '' : 'data-unread'}>
+        <button class="notification-open" data-action="notification-open" data-id="${esc(entry.id)}">
+          ${icon(entry.kind === 'success' ? 'check' : entry.kind === 'error' ? 'alert' : 'bell')}
+          <span class="notification-copy"><span>${esc(t(entry.key))}</span>
+            <time datetime="${new Date(entry.time).toISOString()}">${esc(formatTime.format(entry.time))}</time></span>
+        </button>
+        ${button('notification-toggle-read','',entry.read ? 'bell' : 'check','read-toggle',
+          `data-id="${esc(entry.id)}" aria-label="${t(entry.read ? 'markUnread' : 'markRead')}" title="${t(entry.read ? 'markUnread' : 'markRead')}"`)}
+      </article>`).join('')}</div>` : `<p class="empty">${t('noNotifications')}</p>`);
 }
 
 function announcementsView() {
@@ -512,6 +584,34 @@ document.addEventListener('click', async event => {
     }
     if (action === 'announcements') return navigate('announcements');
     if (action === 'settings-home') return navigate('settings');
+    if (action === 'notifications') return navigate('notifications');
+    if (action === 'notification-dismiss') return dismissToast(id);
+    if (action === 'notification-open') {
+      const entry = notifications.get(id);
+      if (!entry) return;
+      notifications.mark(id,true);
+      dismissToast(id);
+      refreshNotificationCounts();
+      return navigate(entry.target);
+    }
+    if (action === 'notification-toggle-read') {
+      const entry = notifications.get(id);
+      if (!entry) return;
+      notifications.mark(id,!entry.read);
+      if (!entry.read) dismissToast(id);
+      refreshNotificationCounts();
+      renderView();
+      [...document.querySelectorAll('[data-action="notification-toggle-read"]')]
+        .find(button => button.dataset.id === id)?.focus();
+      return;
+    }
+    if (action === 'notifications-read-all') {
+      notifications.markAll();
+      for (const id of toasts.keys()) dismissToast(id);
+      refreshNotificationCounts();
+      renderView();
+      return;
+    }
     if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
     if (['support','releases','logs','compat'].includes(action)) {
       if (!desktop) return action === 'support' ? window.open('https://buymeacoffee.com/emireln', '_blank', 'noopener') : notify('nativeOnly');
@@ -527,6 +627,7 @@ document.addEventListener('click', async event => {
     if (action === 'clear') { state.selections.clear(); renderView(); }
     if (action === 'language') {
       state.language = value;
+      for (const id of toasts.keys()) dismissToast(id);
       localStorage.setItem('nuse.lang', value);
       renderShell();
       if (desktop) await invoke('tray_language', { pt:value === 'pt' });

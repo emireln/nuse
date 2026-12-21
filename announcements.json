@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.1.14",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added a local notification history with read controls and clickable notices. Scrollbars no longer shift the layout.",
+        "pt": "Adicionamos um histórico local de notificações com opções de leitura e acesso por clique. As barras de rolagem não deslocam mais a interface."
+      }
+    ]
+  },
+  {
     "version": "0.1.13",
     "date": "2026-12-21",
     "items": [
