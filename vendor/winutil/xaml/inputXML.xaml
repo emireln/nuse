@@ -1355,7 +1355,7 @@
                             </MenuItem>
                             <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="Export" Name="ExportMenuItem" Foreground="{DynamicResource MainForegroundColor}">
                                 <MenuItem.ToolTip>
-                                    <ToolTip Content="Export Selected Elements and copy execution command to clipboard."/>
+                                    <ToolTip Content="Export selected elements to JSON."/>
                                 </MenuItem.ToolTip>
                             </MenuItem>
                             <Separator/>
@@ -2198,11 +2198,6 @@
                                                 <TextBlock Text="&#xE74D;" Style="{StaticResource Win11SummaryIcon}"/>
                                                 <TextBlock Style="{StaticResource Win11StepBody}" Margin="0"
                                                            Text="Removes the preinstalled apps and the OneDrive setup"/>
-                                            </StackPanel>
-                                            <StackPanel Style="{StaticResource Win11SummaryRow}">
-                                                <TextBlock Text="&#xE950;" Style="{StaticResource Win11SummaryIcon}"/>
-                                                <TextBlock Style="{StaticResource Win11StepBody}" Margin="0"
-                                                           Text="Bypasses the TPM, Secure Boot, CPU, RAM and storage checks"/>
                                             </StackPanel>
                                             <StackPanel Style="{StaticResource Win11SummaryRow}">
                                                 <TextBlock Text="&#xE77B;" Style="{StaticResource Win11SummaryIcon}"/>

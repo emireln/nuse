@@ -16,5 +16,4 @@ tempfile = "3"
 tauri-plugin-single-instance = "2"
 
 [profile.release]
-lto = "thin"
 strip = true

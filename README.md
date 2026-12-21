@@ -18,6 +18,7 @@ npm run tauri -- dev
 - Nuse also supports WinGet uninstall, upgrade-all, presets, and local JSON import/export and saved configurations.
 - The Tools page opens the bundled WinUtil interface for specialized workflows, including Windows Update profiles, ISO and USB creation, DNS, cleanup and repair, advanced controls, undo, and diagnostics. These have the upstream interface and language.
 - The upstream MIT license is in `vendor/winutil/LICENSE`. Engine source travels with the app and is assembled locally at build time. Windows changes can request administrator permission.
+- Nuse omits upstream actions that disable disk encryption or authentication checks, and its ISO and unattended setup flows retain Windows hardware protection requirements.
 
 ## Supabase
 
