@@ -1,6 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { authenticate, validateCredentials } from '../web/credentials.js';
+import { authenticate, validateCredentials, signOutLocally } from '../web/credentials.js';
+
+test('sign-out removes only the local auth entries even when revocation fails', async () => {
+  const entries = new Map([
+    ['nuse.auth','session'], ['nuse.auth-user','user'], ['nuse.auth-code-verifier','verifier'],
+    ['nuse.sidebar','hidden'], ['nuse.configs','config'],
+  ]);
+  const storage = {
+    get length() { return entries.size; },
+    key: index => [...entries.keys()][index],
+    removeItem: key => entries.delete(key),
+  };
+  let options;
+  await signOutLocally({ signOut: async value => { options = value; throw new Error('offline'); } },storage);
+  assert.deepEqual(options,{ scope:'local' });
+  assert.deepEqual([...entries.keys()],['nuse.sidebar','nuse.configs']);
+});
 
 test('signup rejects a mismatch and preserves password whitespace', () => {
   const form = new FormData();

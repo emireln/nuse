@@ -6,7 +6,7 @@ import { relaunch } from '@tauri-apps/plugin-process';
 import catalog from '../generated/catalog.json';
 import { icon } from './icons.js';
 import { installDropdowns } from './dropdowns.js';
-import { authenticate, validateCredentials } from './credentials.js';
+import { authenticate, validateCredentials, signOutLocally } from './credentials.js';
 import { updateMascot } from './mascot-widget.js';
 import { cloud, checked } from './cloud.js';
 import { readSelections, applyFilters } from './configs.js';
@@ -24,6 +24,7 @@ const notice = document.querySelector('#notice');
 const desktop = '__TAURI_INTERNALS__' in window;
 const windowHandle = desktop ? getCurrentWindow() : null;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const narrowWindow = matchMedia('(max-width:800px)');
 const catalogSections = ['apps', 'tweaks', 'features', 'appx'];
 const compatibilityTabs = { apps:1, tweaks:2, features:3, appx:6, tools:3 };
 const itemsById = new Map(catalog.items.map(item => [item.id, item]));
@@ -33,7 +34,8 @@ const state = {
   section: 'apps', query: '', category: '', language: localStorage.getItem('nuse.lang') ||
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
   selections: new Set(), busy: false, session: null, authMode:'signIn', authEmail:'', remote: [], shares: [],
-  sidebarOpen: localStorage.getItem('nuse.sidebar') !== 'hidden', maximized:false,
+  sidebarOpen: localStorage.getItem('nuse.sidebar') === null ? !narrowWindow.matches : localStorage.getItem('nuse.sidebar') === 'open',
+  signingOut:false, maximized:false,
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: fallbackVersion, availableUpdate: null,
 };
@@ -96,10 +98,8 @@ function dropdown(caption, options) {
 
 function applySidebar() {
   app.dataset.sidebar = state.sidebarOpen ? 'open' : 'hidden';
-  const rail = document.querySelector('#nuse-sidebar');
-  rail.inert = !state.sidebarOpen;
   const toggle = document.querySelector('[data-action="toggle-sidebar"]');
-  const label = t(state.sidebarOpen ? 'hideSidebar' : 'showSidebar');
+  const label = t(state.sidebarOpen ? 'collapseSidebar' : 'expandSidebar');
   toggle.setAttribute('aria-expanded', String(state.sidebarOpen));
   toggle.setAttribute('aria-label',label);
   toggle.title = label;
@@ -270,9 +270,9 @@ function accountView() {
       ${passwordField('password','password',signup ? 'new-password' : 'current-password')}
       ${signup ? passwordField('confirmPassword','confirmPassword','new-password') : ''}
       <p class="auth-error" role="alert" hidden></p>
-      <button class="primary" type="submit">${title}</button>
+      <button class="primary" type="submit" ${disabled(state.signingOut)}>${title}</button>
     </form>
-    ${button('auth-mode',t(signup ? 'signIn' : 'signUp'),'','quiet')}
+    ${button('auth-mode',t(signup ? 'signIn' : 'signUp'),'','quiet',disabled(state.signingOut))}
   </section>`;
 }
 
@@ -549,7 +549,16 @@ document.addEventListener('click', async event => {
     }
     if (action === 'set-password' && state.session) showSetPassword();
     if (action === 'cancel-password') dialog.close();
-    if (action === 'signOut') { checked(await cloud.auth.signOut({ scope:'local' })); }
+    if (action === 'signOut' && cloud && state.session && !state.signingOut) {
+      state.signingOut = true;
+      const pending = signOutLocally(cloud.auth, localStorage);
+      applyAuthSession(null);
+      try { await pending; }
+      finally {
+        state.signingOut = false;
+        if (state.section === 'account') renderView();
+      }
+    }
     if (action === 'update') await checkUpdate(true);
     if (action === 'updateInstall') await installUpdate();
     if (action === 'load') loadSelection((remote === 'true' ? state.remote : localConfigurations()).find(row => row.id === id).selections);
@@ -642,6 +651,11 @@ document.addEventListener('submit', async event => {
 });
 
 systemDark.addEventListener('change', updateTheme);
+narrowWindow.addEventListener('change', () => {
+  if (localStorage.getItem('nuse.sidebar') !== null) return;
+  state.sidebarOpen = !narrowWindow.matches;
+  applySidebar();
+});
 installDropdowns();
 updateTheme();
 renderShell();
@@ -666,7 +680,10 @@ function applyAuthSession(session) {
   }
   if (changed && state.section === 'settings') renderView();
 }
-if (cloud) cloud.auth.onAuthStateChange((_event, session) => applyAuthSession(session));
+if (cloud) cloud.auth.onAuthStateChange((_event, session) => {
+  if (state.signingOut && session) return;
+  applyAuthSession(session);
+});
 if (desktop) {
   const syncWindow = () => syncMaximized().catch(() => {});
   syncWindow();

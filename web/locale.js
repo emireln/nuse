@@ -40,7 +40,7 @@ export const dictionary = {
   authRateLimit: ['Too many attempts. Try again shortly.','Muitas tentativas. Tente novamente em instantes.'],
   reauthenticate: ['Sign in again before setting your password.','Entre novamente antes de definir sua senha.'],
   samePassword: ['Choose a different password.','Escolha uma senha diferente.'],
-  showSidebar: ['Show sidebar','Mostrar barra lateral'], hideSidebar: ['Hide sidebar','Ocultar barra lateral'],
+  expandSidebar: ['Expand sidebar','Expandir barra lateral'], collapseSidebar: ['Collapse sidebar','Recolher barra lateral'],
   restore: ['Restore window','Restaurar janela'],
   signOut: ['Sign out','Sair'], language: ['Language','Idioma'],
   changelog: ['Changelog','Histórico de versões'], support: ['Support Nuse','Apoiar o Nuse'], releases: ['GitHub Releases','Versões no GitHub'],
