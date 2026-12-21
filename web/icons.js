@@ -12,6 +12,8 @@ const paths = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  forward: '<path d="m9 6 6 6-6 6"/>',
+  back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
   external: '<path d="M13 4h7v7m0-7-9 9M10 5H4v15h15v-6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="m5 12 4 4L19 6"/>',

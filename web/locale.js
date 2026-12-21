@@ -43,7 +43,7 @@ export const dictionary = {
   expandSidebar: ['Expand sidebar','Expandir barra lateral'], collapseSidebar: ['Collapse sidebar','Recolher barra lateral'],
   restore: ['Restore window','Restaurar janela'],
   signOut: ['Sign out','Sair'], language: ['Language','Idioma'],
-  changelog: ['Changelog','Histórico de versões'], support: ['Support Nuse','Apoiar o Nuse'], releases: ['GitHub Releases','Versões no GitHub'],
+  announcements: ['Announcements','Novidades'], support: ['Support Nuse','Apoiar o Nuse'], releases: ['GitHub Releases','Versões no GitHub'],
   update: ['Check for updates','Buscar atualizações'], current: ['Nuse is up to date','O Nuse está atualizado'],
   updateError: ['Could not check for updates.','Não foi possível buscar atualizações.'],
   updateAvailable: ['Update available','Atualização disponível'], updateInstall: ['Install update','Instalar atualização'],

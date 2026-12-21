@@ -1,0 +1,104 @@
+[
+  {
+    "version": "0.1.12",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added a dedicated Announcements page in Settings with release history in English and Brazilian Portuguese.",
+        "pt": "Nova página de Novidades nas Preferências, com o histórico de versões em inglês e português do Brasil."
+      }
+    ]
+  },
+  {
+    "version": "0.1.11",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Settings now displays the version embedded in the release build.",
+        "pt": "As Preferências agora mostram a versão incorporada à compilação publicada."
+      }
+    ]
+  },
+  {
+    "version": "0.1.10",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Fixed local sign-out and kept navigation icons available when the sidebar is collapsed.",
+        "pt": "Corrigimos a saída da conta e mantivemos os ícones de navegação acessíveis com a barra lateral recolhida."
+      }
+    ]
+  },
+  {
+    "version": "0.1.9",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Updated the repository documentation.",
+        "pt": "Atualizamos a documentação do repositório."
+      }
+    ]
+  },
+  {
+    "version": "0.1.8",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Expanded the Assistant, added file attachments and an animated mascot, and refined account access and keyboard focus.",
+        "pt": "Ampliamos o Assistente, adicionamos anexos e um mascote animado e melhoramos o acesso à conta e o foco pelo teclado."
+      }
+    ]
+  },
+  {
+    "version": "0.1.7",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added Nuse branding to the Windows installer and switched to password sign-in.",
+        "pt": "Adicionamos a marca Nuse ao instalador do Windows e passamos a usar senhas para entrar."
+      },
+      {
+        "en": "Added a collapsible sidebar and kept dropdown menus inside the window.",
+        "pt": "Adicionamos uma barra lateral recolhível e ajustamos os menus para caberem na janela."
+      }
+    ]
+  },
+  {
+    "version": "0.1.6",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added a Windows Assistant with five model providers, PC diagnostics, action approvals and optional cloud chat history.",
+        "pt": "Adicionamos um Assistente do Windows com cinco provedores de modelos, diagnóstico do computador, aprovação de ações e histórico opcional na nuvem."
+      }
+    ]
+  },
+  {
+    "version": "0.1.5",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Introduced the Nuse flame, monochrome light and dark themes, and friend profiles.",
+        "pt": "Apresentamos a chama do Nuse, os temas monocromáticos claro e escuro e os perfis de amigos."
+      },
+      {
+        "en": "Added WebP profile photos and controls for sharing PC builds with friends.",
+        "pt": "Adicionamos fotos de perfil em WebP e opções para compartilhar a configuração do computador com amigos."
+      }
+    ]
+  },
+  {
+    "version": "0.1.4",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added the software catalog, Windows tweaks, optional features and local configurations with Supabase sharing.",
+        "pt": "Adicionamos o catálogo de programas, ajustes do Windows, recursos opcionais e configurações locais com compartilhamento pelo Supabase."
+      },
+      {
+        "en": "Added English and Brazilian Portuguese. Updated bundled Windows tools to preserve protection requirements.",
+        "pt": "Adicionamos inglês e português do Brasil. Atualizamos as ferramentas do Windows para preservar os requisitos de proteção."
+      }
+    ]
+  }
+]

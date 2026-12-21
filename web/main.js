@@ -14,7 +14,8 @@ import { createSocial } from './social.js';
 import { socialLocale } from './social.locale.js';
 import { createAssistant } from './assistant.js';
 import { assistantLocale } from './assistant.locale.js';
-import { changelog, fallbackVersion } from './version.js';
+import { fallbackVersion } from './version.js';
+import announcements from '../announcements.json';
 import translations from './catalog.pt-BR.json';
 
 const app = document.querySelector('#app');
@@ -52,7 +53,7 @@ const button = (action, text, glyph = '', classes = '', extra = '') =>
 const heading = (key, trailing = '') => `<div class="heading"><h1>${t(key)}</h1>${trailing}</div>`;
 const disabled = value => value ? 'disabled' : '';
 const navButton = section => `<button data-section="${section}" aria-label="${t(section)}" title="${t(section)}"
-  ${state.section === section ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
+  ${state.section === section || (section === 'settings' && state.section === 'announcements') ? 'aria-current="page"' : ''}>${icon(section)}<span>${t(section)}</span></button>`;
 const bottomNav = () => [...(state.session ? ['friends'] : []), 'account','settings'].map(navButton).join('');
 const notify = key => {
   window.clearTimeout(noticeTimer);
@@ -151,7 +152,7 @@ function renderView() {
     renderCatalog(content);
   } else {
     content.innerHTML = ({ tools: toolsView, configs: configurationsView, account: accountView, friends: social.page,
-      settings: settingsView, assistant:assistant.page })[state.section]();
+      settings: settingsView, announcements: announcementsView, assistant:assistant.page })[state.section]();
   }
   updateMascot(content.querySelector('[data-ai-mascot]'));
   refreshStatus();
@@ -320,9 +321,20 @@ function settingsView() {
     <div class="row"><span class="item-text">Nuse <small>${state.version ? `v${esc(state.version)}` : '—'}</small></span>
       ${button(state.availableUpdate ? 'updateInstall' : 'update', t(state.availableUpdate ? 'updateInstall' : 'update'))}</div>
     <div class="row"><span class="item-text">${t('support')}</span>${button('support', t('support'), 'heart', 'quiet')}</div>
-    </section>${assistant.settings()}<section class="section"><h2>${t('changelog')}</h2>
-      <ul class="revision">${changelog.map(entry => `<li>${esc(entry[state.language])}</li>`).join('')}</ul>
-      <div class="actions">${button('releases', t('releases'), 'external', 'quiet')}</div></section>`;
+    <div class="row"><span class="item-text">${t('announcements')}</span>
+      ${button('announcements','','forward','quiet',`aria-label="${t('announcements')}" title="${t('announcements')}"`)}</div>
+    </section>${assistant.settings()}`;
+}
+
+function announcementsView() {
+  const locale = state.language === 'pt' ? 'pt-BR' : 'en';
+  const formatDate = new Intl.DateTimeFormat(locale, { dateStyle:'medium', timeZone:'UTC' });
+  return `<div class="announcements-back">${button('settings-home',t('settings'),'back','quiet')}</div>` +
+    heading('announcements') + `<div class="announcements">${announcements.map(release => `
+      <article class="announcement-release">
+        <header><h2>v${esc(release.version)}</h2><time datetime="${esc(release.date)}">${esc(formatDate.format(new Date(`${release.date}T00:00:00Z`)))}</time></header>
+        <ul>${release.items.map(item => `<li>${esc(item[state.language])}</li>`).join('')}</ul>
+      </article>`).join('')}</div><div class="actions">${button('releases',t('releases'),'external','quiet')}</div>`;
 }
 
 function navigate(section) {
@@ -492,6 +504,8 @@ document.addEventListener('click', async event => {
       applySidebar();
       return;
     }
+    if (action === 'announcements') return navigate('announcements');
+    if (action === 'settings-home') return navigate('settings');
     if (['apply','uninstall','upgrade'].includes(action)) return await execute(action);
     if (['support','releases','logs','compat'].includes(action)) {
       if (!desktop) return action === 'support' ? window.open('https://buymeacoffee.com/emireln', '_blank', 'noopener') : notify('nativeOnly');

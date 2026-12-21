@@ -106,7 +106,13 @@
   .empty { padding:24px 0;color:var(--muted); }
   .tool-heading { display:flex;gap:8px;align-items:center; }
   .caption { color:var(--muted);font-variant-numeric:tabular-nums; }
-  .revision { margin:0;padding-left:20px;line-height:1.75; }
+  .announcements-back { margin:0 0 14px -12px; }
+  .announcements { display:grid;gap:22px;margin-bottom:16px; }
+  .announcement-release { background:var(--deep);border-radius:11px;padding:16px 18px; }
+  .announcement-release header { display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap; }
+  .announcement-release h2 { font-size:18px; }
+  .announcement-release time { color:var(--muted);font-size:12px; }
+  .announcement-release ul { margin:10px 0 0;padding-left:20px;line-height:1.65; }
   .profile-header { display:flex;align-items:center;gap:17px;margin:0 0 22px;flex-wrap:wrap; }
   .profile-header .identity { flex:1;min-width:200px; }
   .profile-header h2 { font-size:21px;letter-spacing:-.025em;margin:0 0 4px;overflow-wrap:anywhere; }
