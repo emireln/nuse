@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.1.18",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Added 81 Windows settings for privacy, notifications, AI, Explorer, multitasking, the taskbar, power and sound.",
+        "pt": "Adicionamos 81 ajustes do Windows para privacidade, notificações, IA, Explorador de Arquivos, multitarefa, barra de tarefas, energia e som."
+      },
+      {
+        "en": "Service an offline Windows image with DISM, including drivers, updates and compatible Nuse selections. Export a WIM or ESD and use it in Windows setup media.",
+        "pt": "Personalize uma imagem offline do Windows com o DISM, incluindo drivers, atualizações e seleções compatíveis do Nuse. Exporte um WIM ou ESD e use o arquivo na mídia de instalação."
+      },
+      {
+        "en": "Approve a deployment plan once and run it later without a prompt. Nuse also creates BIOS and UEFI bootable ISOs with Windows’ built-in tools.",
+        "pt": "Aprove um plano de implantação e execute-o depois sem confirmação. O Nuse também cria ISOs inicializáveis por BIOS e UEFI com os recursos do próprio Windows."
+      }
+    ]
+  },
+  {
     "version": "0.1.17",
     "date": "2026-12-21",
     "items": [

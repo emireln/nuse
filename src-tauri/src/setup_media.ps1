@@ -48,6 +48,20 @@ public static class NuseWim {
     [NuseWim]::Split($Source, $Destination, $Scratch)
 }
 
+function Prepare-Fat32Setup([string]$Stage, [string]$Scratch) {
+    $large = @(Get-ChildItem -LiteralPath $Stage -File -Recurse | Where-Object Length -ge 4GB)
+    if ($large.Count) {
+        if ($large.Count -ne 1 -or $large[0].FullName -ne (Join-Path $Stage 'sources\install.wim')) { exit 14 }
+        $swm = Join-Path $Stage 'sources\install.swm'
+        try { Split-SetupWim $large[0].FullName $swm $Scratch }
+        catch { [Console]::Error.WriteLine($_.Exception.Message); exit 14 }
+        $parts = @(Get-ChildItem -LiteralPath (Split-Path $swm) -Filter 'install*.swm' -File)
+        if (!$parts.Count -or @($parts | Where-Object Length -ge 4GB).Count -or !(Test-Path -LiteralPath $swm)) { exit 14 }
+        Remove-Item -LiteralPath $large[0].FullName
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $Stage 'efi\boot\bootx64.efi'))) { exit 12 }
+}
+
 try {
     if ($data.usb) {
         $usb = Get-UsbVolume $data.destination[0]
@@ -56,9 +70,6 @@ try {
         $existing = @(Get-ChildItem -LiteralPath $usbRoot -Force | Where-Object Name -notin 'System Volume Information','$RECYCLE.BIN')
         if ($existing.Count) { exit 11 }
     } else {
-        $kits = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Windows Kits\10\Assessment and Deployment Kit\Deployment Tools'
-        $oscdimg = Join-Path $kits 'amd64\Oscdimg\oscdimg.exe'
-        if (!(Test-Path -LiteralPath $oscdimg -PathType Leaf)) { exit 10 }
         if (Test-Path -LiteralPath $data.destination) { exit 13 }
     }
 
@@ -81,20 +92,19 @@ try {
     $null = New-Item -ItemType Directory -Path $stage
     & (Join-Path $system 'robocopy.exe') $iso $stage /E /XJ /R:0 /W:0 /NFL /NDL /NP
     if ($LASTEXITCODE -ge 8) { throw "Robocopy exited with code $LASTEXITCODE" }
+    if ($data.imageOverride) {
+        $extension = [IO.Path]::GetExtension($data.imageOverride).ToLowerInvariant()
+        $sources = Join-Path $stage 'sources'
+        foreach ($old in 'install.wim','install.esd') {
+            $oldPath = Join-Path $sources $old
+            if (Test-Path -LiteralPath $oldPath) { Remove-Item -LiteralPath $oldPath -Force }
+        }
+        Copy-Item -LiteralPath $data.imageOverride -Destination (Join-Path $sources ('install' + $extension))
+    }
     Copy-Item -LiteralPath (Join-Path $data.work 'autounattend.xml') -Destination $stage
 
     if ($data.usb) {
-        $large = @(Get-ChildItem -LiteralPath $stage -File -Recurse | Where-Object Length -ge 4GB)
-        if ($large.Count) {
-            if ($large.Count -ne 1 -or $large[0].FullName -ne (Join-Path $stage 'sources\install.wim')) { exit 14 }
-            $swm = Join-Path $stage 'sources\install.swm'
-            try { Split-SetupWim $large[0].FullName $swm $data.work }
-            catch { [Console]::Error.WriteLine($_.Exception.Message); exit 14 }
-            $parts = @(Get-ChildItem -LiteralPath (Split-Path $swm) -Filter 'install*.swm' -File)
-            if (!$parts.Count -or @($parts | Where-Object Length -ge 4GB).Count -or !(Test-Path -LiteralPath $swm)) { exit 14 }
-            Remove-Item -LiteralPath $large[0].FullName
-        }
-        if (!(Test-Path -LiteralPath (Join-Path $stage 'efi\boot\bootx64.efi'))) { exit 12 }
+        Prepare-Fat32Setup $stage $data.work
         $total = (Get-ChildItem -LiteralPath $stage -File -Recurse | Measure-Object -Property Length -Sum).Sum
         $current = Get-UsbVolume $data.destination[0]
         if (!$current -or !$current.UniqueId -or $current.UniqueId -ne $usb.UniqueId -or $current.SizeRemaining -lt $total) { exit 11 }
@@ -103,14 +113,8 @@ try {
         & (Join-Path $system 'robocopy.exe') $stage $usbRoot /E /XJ /R:0 /W:0 /NFL /NDL /NP
         if ($LASTEXITCODE -ge 8) { throw "USB copy exited with code $LASTEXITCODE" }
     } else {
-        Push-Location -LiteralPath $stage
-        try {
-            if (!(Test-Path -LiteralPath 'boot\etfsboot.com') -or !(Test-Path -LiteralPath 'efi\microsoft\boot\efisys.bin')) { exit 12 }
-            $output = Join-Path $data.work 'nuse.iso'
-            & $oscdimg '-bootdata:2#p0,e,bboot\etfsboot.com#pEF,e,befi\microsoft\boot\efisys.bin' -m -o -u2 -udfver102 '.' $output
-            if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $output)) { throw "Oscdimg exited with code $LASTEXITCODE" }
-            [IO.File]::Copy($output, $data.destination, $false)
-        } finally { Pop-Location }
+        if (!(Test-Path -LiteralPath (Join-Path $stage 'boot\etfsboot.com')) -or
+            !(Test-Path -LiteralPath (Join-Path $stage 'efi\microsoft\boot\efisys.bin'))) { exit 12 }
     }
 } catch {
     [Console]::Error.WriteLine($_.Exception.Message)

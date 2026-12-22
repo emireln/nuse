@@ -30,9 +30,9 @@
 }
 @layer components {
   .technical-list { overflow-wrap:anywhere; }
-  #setup-media { max-width:520px; }
-  #setup-media .setup-tweaks { grid-template-columns:auto 1fr;align-items:center; }
-  #setup-media .setup-tweaks input { width:auto;height:auto; }
+  #setup-media, #offline-image { max-width:520px; }
+  .auth-fields .setup-tweaks { grid-template-columns:auto 1fr;align-items:center; }
+  .auth-fields .setup-tweaks input { width:auto;height:auto; }
   #app { --rail-width:192px;height:100dvh;display:grid;grid-template:43px minmax(0,1fr) / var(--rail-width) minmax(0,1fr);
     transition:grid-template-columns 240ms var(--ease); }
   #app[data-sidebar="hidden"] { grid-template-columns:62px minmax(0,1fr); }

@@ -63,6 +63,19 @@ jobs:
           VITE_NUSE_SUPABASE_URL: ${{ vars.VITE_NUSE_SUPABASE_URL }}
           VITE_NUSE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_NUSE_SUPABASE_PUBLISHABLE_KEY }}
         run: npm exec tauri -- build --config tauri.release.json
+      - name: Test Windows backend
+        shell: pwsh
+        run: |
+          cargo test --locked --release --manifest-path src-tauri/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            cargo test --locked --release --manifest-path src-tauri/Cargo.toml services_a_disposable_wim_image -- --ignored
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            Write-Warning 'The runner is not elevated. Skipped the disposable-image DISM test.'
+          }
       - name: Verify executable version
         shell: pwsh
         env:

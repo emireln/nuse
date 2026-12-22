@@ -117,7 +117,7 @@ fn answer_file(options: &SetupOptions) -> Result<String, String> {
     ))
 }
 
-fn local_path(value: &str, extension: &str) -> Result<PathBuf, String> {
+pub(crate) fn local_path(value: &str, extension: &str) -> Result<PathBuf, String> {
     let path = Path::new(value.trim());
     if !path.is_absolute()
         || !matches!(path.components().next(), Some(Component::Prefix(prefix)) if matches!(prefix.kind(), Prefix::Disk(_)))
@@ -181,9 +181,20 @@ pub(crate) async fn build_setup_media(
     source: String,
     destination: String,
     usb: bool,
+    image_override: Option<String>,
 ) -> Result<(), String> {
     let xml = answer_file(&options)?;
     let source = local_path(&source, "iso")?;
+    let image_override = image_override
+        .as_deref()
+        .map(crate::offline_image::image_path)
+        .transpose()?;
+    if image_override
+        .as_ref()
+        .is_some_and(|image| !image.is_file())
+    {
+        return Err("offlineInput".into());
+    }
     let destination = if usb {
         let destination = destination.trim().as_bytes();
         if !(2..=3).contains(&destination.len())
@@ -217,6 +228,7 @@ pub(crate) async fn build_setup_media(
             "destination": destination,
             "usb": usb,
             "work": work.path(),
+            "imageOverride": image_override,
         });
         // Serialize paths as JSON data. PowerShell never interprets them as source.
         let script = format!(
@@ -228,8 +240,14 @@ pub(crate) async fn build_setup_media(
         let _ = log.write_all(&result.stdout);
         let _ = log.write_all(&result.stderr);
         match result.status.code() {
-            Some(0) => Ok(()),
-            Some(10) => Err("mediaAdk".into()),
+            Some(0) if usb => Ok(()),
+            Some(0) => {
+                crate::setup_iso::write_iso(&work.path().join("media"), Path::new(&destination))
+                    .map_err(|error| {
+                        let _ = writeln!(log, "{error}");
+                        "mediaFailed".into()
+                    })
+            }
             Some(11) => Err("mediaUsb".into()),
             Some(12) => Err("mediaSource".into()),
             Some(13) => Err("mediaExists".into()),
@@ -266,5 +284,27 @@ mod tests {
         assert!(answer_file(&options).is_err());
         assert!(local_path(r"\\host\share\input.iso", "iso").is_err());
         assert!(local_path(r"C:\images\setup.iso", "iso").is_ok());
+    }
+
+    #[test]
+    #[ignore = "requires a Microsoft Windows ISO and a fresh destination"]
+    fn builds_real_setup_iso() {
+        let source = std::env::var("NUSE_BOOT_INPUT").expect("set NUSE_BOOT_INPUT");
+        let destination = std::env::var("NUSE_BOOT_OUTPUT").expect("set NUSE_BOOT_OUTPUT");
+        let options = SetupOptions {
+            locale: "en-US".into(),
+            computer_name: "".into(),
+            image_index: None,
+            time_zone: "".into(),
+            tweaks: Vec::new(),
+        };
+        tauri::async_runtime::block_on(build_setup_media(
+            options,
+            source,
+            destination,
+            false,
+            None,
+        ))
+        .unwrap();
     }
 }

@@ -1,8 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod assistant;
+mod deployment;
 mod monitor;
+mod offline_image;
 mod packages;
+mod setup_iso;
 mod setup_media;
 mod windows_jobs;
 
@@ -20,6 +23,13 @@ use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager,
+};
+use windows_sys::{
+    core::w,
+    Win32::{
+        Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EXISTS},
+        System::Threading::CreateMutexW,
+    },
 };
 
 const NO_WINDOW: u32 = 0x08000000;
@@ -44,6 +54,8 @@ pub(crate) struct CatalogEntry {
     settings: windows_jobs::Settings,
     winget: Option<String>,
     choco: Option<String>,
+    #[serde(default, rename = "localOnly")]
+    local_only: bool,
 }
 
 fn catalog() -> &'static [CatalogEntry] {
@@ -71,16 +83,32 @@ fn powershell() -> Result<Command, String> {
     Ok(command)
 }
 
-struct Job;
+struct Job(isize);
 impl Job {
     fn start() -> Result<Self, String> {
         BUSY.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-            .map(|_| Self)
-            .map_err(|_| "busy".into())
+            .map_err(|_| "busy")?;
+        let handle =
+            unsafe { CreateMutexW(std::ptr::null(), 0, w!("Global\\Nuse.Windows.Job.v1")) };
+        // The named handle's lifetime locks the job across desktop and CLI
+        // processes. No thread takes ownership of the mutex itself.
+        if handle.is_null() || unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
+            if !handle.is_null() {
+                unsafe {
+                    CloseHandle(handle);
+                }
+            }
+            BUSY.store(false, Ordering::Release);
+            return Err("busy".into());
+        }
+        Ok(Self(handle as isize))
     }
 }
 impl Drop for Job {
     fn drop(&mut self) {
+        unsafe {
+            CloseHandle(self.0 as _);
+        }
         BUSY.store(false, Ordering::Release);
     }
 }
@@ -95,7 +123,7 @@ async fn run_job(
     let job = Job::start()?;
     tauri::async_runtime::spawn_blocking(move || {
         let _job = job;
-        windows_jobs::run(&app, &action, &entries)
+        windows_jobs::run(Some(&app), &action, &entries)
     })
     .await
     .map_err(|_| "job".to_owned())?
@@ -216,6 +244,8 @@ fn tray_language(app: AppHandle, pt: bool) -> Result<(), String> {
 }
 
 fn main() {
+    deployment::handle_command();
+    offline_image::handle_worker();
     windows_jobs::handle_worker();
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| show(app)))
@@ -260,8 +290,12 @@ fn main() {
             app_version,
             run_job,
             scan_catalog,
+            deployment::approve_deployment,
+            deployment::list_deployments,
+            deployment::revoke_deployment,
             setup_media::save_answer_file,
             setup_media::build_setup_media,
+            offline_image::service_image,
             open_link,
             tray_language,
             tray_appearance,

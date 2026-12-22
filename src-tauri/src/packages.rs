@@ -81,7 +81,7 @@ pub(crate) fn log_file(kind: &str) -> Result<File, String> {
     File::create(dir.join(format!("nuse_{kind}_{stamp}.log"))).map_err(|_| "file".into())
 }
 
-pub(crate) fn upgrade_all() -> Result<(), String> {
+pub(crate) fn upgrade_all() -> Result<bool, String> {
     let mut log = log_file("packages")?;
     let output = crate::windows_command("winget.exe")
         .args([
@@ -96,8 +96,9 @@ pub(crate) fn upgrade_all() -> Result<(), String> {
         .map_err(|_| "winget")?;
     log.write_all(&output.stdout).map_err(|_| "file")?;
     log.write_all(&output.stderr).map_err(|_| "file")?;
-    successful(output.status.code())
-        .then_some(())
+    let code = output.status.code();
+    successful(code)
+        .then_some(matches!(code, Some(1641 | 3010)))
         .ok_or_else(|| "packageFailed".into())
 }
 
@@ -194,10 +195,10 @@ pub(crate) fn installed() -> Result<Vec<String>, String> {
 
 // WinGet runs as the current user so it can manage user-scoped packages.
 pub(crate) fn run(
-    app: &AppHandle,
+    app: Option<&AppHandle>,
     entries: &[&CatalogEntry],
     requested: &str,
-) -> Result<(), String> {
+) -> Result<bool, String> {
     let uninstall = requested == "uninstall";
     let packages = if requested == "reinstall" {
         entries
@@ -215,19 +216,22 @@ pub(crate) fn run(
         package_plan(entries, uninstall || requested == "upgrade-selected")?
     };
     if packages.is_empty() {
-        return Ok(());
+        return Ok(false);
     }
     let mut log = log_file("packages")?;
     let mut failed = false;
+    let mut restart = false;
     for (index, package) in packages.iter().enumerate() {
-        let _ = app.emit(
-            "nuse-package-progress",
-            Progress {
-                id: package.catalog_id.clone(),
-                index: index + 1,
-                total: packages.len(),
-            },
-        );
+        if let Some(app) = app {
+            let _ = app.emit(
+                "nuse-package-progress",
+                Progress {
+                    id: package.catalog_id.clone(),
+                    index: index + 1,
+                    total: packages.len(),
+                },
+            );
+        }
         let action = match requested {
             "uninstall" => "uninstall",
             "upgrade-selected" => "upgrade",
@@ -267,6 +271,7 @@ pub(crate) fn run(
                     );
                 }
                 failed |= !successful(code);
+                restart |= matches!(code, Some(1641 | 3010));
             }
             Err(error) => {
                 let _ = writeln!(log, "{action} {}: {error}", package.id);
@@ -277,7 +282,7 @@ pub(crate) fn run(
     if failed {
         Err("packageFailed".into())
     } else {
-        Ok(())
+        Ok(restart)
     }
 }
 
@@ -292,6 +297,7 @@ mod tests {
             settings: Default::default(),
             winget: Some(winget.into()),
             choco: None,
+            local_only: false,
         }
     }
 

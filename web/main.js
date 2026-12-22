@@ -44,7 +44,7 @@ const state = {
     (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'),
   selections: new Set(), busy: false, session: null, authMode:'signIn', authEmail:'', remote: [], shares: [],
   sidebarOpen: localStorage.getItem('nuse.sidebar') === null ? !narrowWindow.matches : localStorage.getItem('nuse.sidebar') === 'open',
-  signingOut:false, maximized:false, packageProgress:null, packageManager:'winget',
+  signingOut:false, maximized:false, packageProgress:null, packageManager:'winget', deployments:[],
   theme: ['light','dark'].includes(localStorage.getItem('nuse.theme')) ? localStorage.getItem('nuse.theme') : 'system',
   version: desktop ? null : fallbackVersion, availableUpdate: null,
 };
@@ -217,7 +217,7 @@ function renderView() {
   if (catalogSections.includes(state.section)) {
     renderCatalog(content);
   } else {
-    content.innerHTML = ({ queue: jobsView, media: mediaView, configs: configurationsView, account: accountView, friends: social.page,
+    content.innerHTML = ({ queue: jobsView, media: mediaView, offline: offlineView, configs: configurationsView, account: accountView, friends: social.page,
       settings: settingsView, announcements: announcementsView, notifications: notificationsView, monitor:monitor.page, assistant:assistant.page })[state.section]();
   }
   updateMascot(content.querySelector('[data-ai-mascot]'));
@@ -235,7 +235,8 @@ function renderCatalog(content) {
     names.map(name => button('preset', t(name), '', '', `data-value="${esc(name)}"`))) : '';
   const actions = [button('job-queue', t('jobs'), '', 'quiet')];
   if (state.section === 'tools') {
-    actions.push(button('open-media', t('setupMedia'), '', 'quiet'), button('logs', t('activity'), '', 'quiet'));
+    actions.push(button('open-media', t('setupMedia'), '', 'quiet'), button('open-offline', t('offlineImage'), '', 'quiet'),
+      button('logs', t('activity'), '', 'quiet'));
   }
   if (state.section === 'apps') actions.push(button('upgrade', t('upgrade'), '', 'quiet'));
   if (['apps','tweaks','appx'].includes(state.section)) {
@@ -322,6 +323,7 @@ function mediaView() {
         ${zone('xml','setupXml')}${zone('iso','setupIso')}${zone('usb','setupUsb')}
       </select></label>
       <label data-media-source hidden>${t('sourceIso')}<input name="source" maxlength="240" spellcheck="false" autocomplete="off"></label>
+      <label data-media-image hidden>${t('offlineOverride')}<input name="imageOverride" maxlength="240" spellcheck="false" autocomplete="off"></label>
       <label><span data-media-destination>${t('outputXml')}</span><input name="destination" maxlength="240" spellcheck="false" autocomplete="off" required></label>
       <label>${t('setupLocale')}<select name="setupLocale">
         <option value="en-US">English (United States)</option><option value="pt-BR">Português (Brasil)</option>
@@ -346,6 +348,31 @@ function setupTweakIds() {
       && item.registry.every(change => change.path.startsWith('HKCU:'))
       && item.registry.some(change => change.value !== '<RemoveEntry>');
   });
+}
+
+function offlineSelection() {
+  return [...state.selections].filter(id => {
+    const item = itemsById.get(id);
+    return item.package || item.features?.length || (!item.localOnly && !item.operation && !item.services?.length &&
+      item.registry?.length && item.registry.every(change => /^(HKCU:\\|HKLM:\\SOFTWARE\\)/i.test(change.path)));
+  });
+}
+
+function offlineView() {
+  const ids = offlineSelection();
+  return heading('offlineImage', button('open-tools', t('tools'), 'back', 'quiet')) +
+    `<form id="offline-image" class="auth-fields">
+      <label>${t('offlineSource')}<input name="source" maxlength="240" spellcheck="false" required></label>
+      <label>${t('offlineDestination')}<input name="destination" maxlength="240" spellcheck="false" required></label>
+      <label>${t('offlineIndex')}<input name="imageIndex" type="number" min="1" max="65535" step="1" value="1" required></label>
+      <label>${t('offlineDrivers')}<input name="driverFolder" maxlength="240" spellcheck="false"></label>
+      <label class="setup-tweaks"><input type="checkbox" name="includeSystemDrivers"><span>${t('offlineSystemDrivers')}</span></label>
+      <label>${t('offlineUpdates')}<textarea name="updates" rows="3" maxlength="5000" spellcheck="false"></textarea></label>
+      ${ids.length ? `<label class="setup-tweaks"><input type="checkbox" name="includeSelection"><span>${t('offlineSelection')} · ${ids.length}</span></label>` : ''}
+      <label class="setup-tweaks"><input type="checkbox" name="cleanup"><span>${t('offlineCleanup')}</span></label>
+      <p>${t('offlineHelp')}</p>
+      <button class="primary" ${disabled(state.busy)}>${t(state.busy ? 'slow' : 'review')}</button>
+    </form>`;
 }
 
 function showTechnical(item) {
@@ -398,7 +425,13 @@ function configurationsView() {
         <form id="receive" class="actions"><input name="code" required maxlength="36" placeholder="${t('code')}" aria-label="${t('code')}">
         <button>${t('receive')}</button></form>${configurationRows(state.remote, true)}` : cloud
         ? button('account', t('signIn'), 'account') : `<p class="empty">${t('cloudOff')}</p>`}
-    </section>`;
+    </section>${desktop ? `<section class="section"><h2>${t('deployments')}</h2>
+      <form id="approve-deployment" class="actions">
+        <input name="name" required maxlength="48" pattern="[a-z0-9\\-]+" aria-label="${t('deployNameLabel')}" placeholder="${t('deployNameLabel')}">
+        <button ${disabled(!selectedConfigIds().length)}>${t('deployApprove')}</button>
+      </form>
+      ${state.deployments.map(name => `<div class="row"><code class="item-text">nuse.exe --deploy ${esc(name)}</code>
+        ${button('revoke-deployment',t('revoke'),'', 'quiet',`data-id="${esc(name)}"`)}</div>`).join('')}</section>` : ''}`;
 }
 
 function accountView() {
@@ -514,9 +547,32 @@ function navigate(section) {
   renderShell();
   monitor.setActive(section === 'monitor');
   if (section === 'configs' && state.session) refreshCloud().catch(error => notify(errorKey(error)));
+  if (section === 'configs' && desktop) refreshDeployments().catch(error => notify(errorKey(error)));
   if (['friends','account'].includes(section) && state.session) social.refresh().catch(error => notify(errorKey(error)));
   if (section === 'assistant') assistant.enter().catch(error => notify(errorKey(error)));
   if (section === 'settings') assistant.settingsEnter();
+}
+
+async function refreshDeployments() {
+  state.deployments = await invoke('list_deployments');
+  if (state.section === 'configs') renderView();
+}
+
+async function submitMediaJob(submit, invokeJob) {
+  state.busy = true;
+  submit.disabled = true;
+  submit.textContent = t('slow');
+  try {
+    await invokeJob();
+    notify('mediaSaved');
+  } catch (error) { notify(errorKey(error)); }
+  finally {
+    state.busy = false;
+    submit.disabled = false;
+    submit.textContent = t('review');
+    if (state.section === 'queue') renderView(); else refreshStatus();
+    void runQueue();
+  }
 }
 
 function confirmAction(title, description, items = []) {
@@ -706,6 +762,7 @@ document.addEventListener('change', async event => {
     const fields = input.form;
     const mode = input.value;
     fields.querySelector('[data-media-source]').hidden = mode === 'xml';
+    fields.querySelector('[data-media-image]').hidden = mode === 'xml';
     fields.elements.source.required = mode !== 'xml';
     fields.querySelector('[data-media-destination]').textContent = t({ xml:'outputXml', iso:'outputIso', usb:'outputUsb' }[mode]);
     fields.querySelector('[data-media-help]').textContent = t({ xml:'setupXmlHelp', iso:'setupIsoHelp', usb:'setupUsbHelp' }[mode]);
@@ -794,6 +851,13 @@ document.addEventListener('click', async event => {
     if (action === 'job-queue') return navigate('queue');
     if (action === 'open-tools') return navigate('tools');
     if (action === 'open-media') return navigate('media');
+    if (action === 'open-offline') return navigate('offline');
+    if (action === 'revoke-deployment') {
+      if (!await confirmAction(t('revoke'), t('deployments'), [id])) return;
+      await invoke('revoke_deployment', { name:id });
+      await refreshDeployments();
+      return notify('revoked');
+    }
     if (action === 'package-manager') {
       state.packageManager = value;
       return renderView();
@@ -897,35 +961,42 @@ document.addEventListener('submit', async event => {
   const form = event.target;
   const data = new FormData(form);
   const submit = event.submitter ?? form.querySelector('button');
+  if (form.id === 'offline-image') {
+    if (!desktop) return notify('nativeOnly');
+    if (state.busy) return notify('busy');
+    const source = data.get('source').trim();
+    const destination = data.get('destination').trim();
+    const updates = data.get('updates').split(/\r?\n/).map(path => path.trim()).filter(Boolean);
+    const options = { source, imageIndex:Number(data.get('imageIndex')), driverFolder:data.get('driverFolder').trim() || null,
+      includeSystemDrivers:data.has('includeSystemDrivers'),
+      updates, ids:data.has('includeSelection') ? offlineSelection() : [], cleanup:data.has('cleanup') };
+    const items = [source, destination, `${t('offlineIndex')} · ${options.imageIndex}`];
+    if (options.driverFolder) items.push(options.driverFolder);
+    if (options.includeSystemDrivers) items.push(t('offlineSystemDrivers'));
+    items.push(...updates, ...options.ids.map(id => label(itemsById.get(id))));
+    if (options.cleanup) items.push(t('offlineCleanup'));
+    if (!await confirmAction(t('offlineImage'), t('offlineHelp'), items)) return;
+    await submitMediaJob(submit, () => invoke('service_image', { options, destination }));
+    return;
+  }
   if (form.id === 'setup-media') {
     if (!desktop) return notify('nativeOnly');
     if (state.busy) return notify('busy');
     const mode = data.get('mode');
     const source = data.get('source').trim();
     const destination = data.get('destination').trim();
+    const imageOverride = data.get('imageOverride').trim() || null;
     const options = { locale:data.get('setupLocale'), computerName:data.get('computerName').trim(),
       imageIndex:data.get('imageIndex') ? Number(data.get('imageIndex')) : null, timeZone:data.get('timeZone'),
       tweaks:data.has('includeTweaks') ? setupTweakIds() : [] };
     const items = mode === 'xml' ? [destination] : [source, destination];
+    if (mode !== 'xml' && imageOverride) items.push(imageOverride);
     items.push(...options.tweaks.map(id => label(itemsById.get(id))));
     const mediaHelp = t({ xml:'setupXmlHelp', iso:'setupIsoHelp', usb:'setupUsbHelp' }[mode]);
     const description = options.tweaks.length ? `${mediaHelp} ${t('setupTweaksReview')}` : mediaHelp;
     if (!await confirmAction(t('setupMedia'), description, items)) return;
-    state.busy = true;
-    submit.disabled = true;
-    submit.textContent = t('slow');
-    try {
-      await (mode === 'xml' ? invoke('save_answer_file', { options, destination })
-        : invoke('build_setup_media', { options, source, destination, usb:mode === 'usb' }));
-      notify('mediaSaved');
-    } catch (error) { notify(errorKey(error)); }
-    finally {
-      state.busy = false;
-      submit.disabled = false;
-      submit.textContent = t('review');
-      if (state.section === 'queue') renderView(); else refreshStatus();
-      void runQueue();
-    }
+    await submitMediaJob(submit, () => mode === 'xml' ? invoke('save_answer_file', { options, destination })
+      : invoke('build_setup_media', { options, source, destination, usb:mode === 'usb', imageOverride }));
     return;
   }
   if (submit?.disabled) return;
@@ -933,6 +1004,15 @@ document.addEventListener('submit', async event => {
   try {
     if (form.dataset.socialForm) return await social.submit(form);
     if (form.dataset.aiForm) return await assistant.submit(form);
+    if (form.id === 'approve-deployment') {
+      const name = data.get('name').trim();
+      const ids = selectedConfigIds();
+      if (!ids.length) return notify('selection');
+      if (!await confirmAction(t('deployApprove'), t('deployReview'), [name, ...ids.map(id => label(itemsById.get(id)))])) return;
+      await invoke('approve_deployment', { name, ids });
+      await refreshDeployments();
+      return notify('deployApproved');
+    }
     if (form.id === 'credentials') {
       const signup = form.dataset.mode === 'signUp';
       const { credentials, error } = validateCredentials(data, signup);

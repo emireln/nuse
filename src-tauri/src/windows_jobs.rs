@@ -11,6 +11,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 use tauri::AppHandle;
+use windows_sys::core::GUID;
 use windows_sys::Win32::{
     Foundation::{CloseHandle, GetLastError, ERROR_CANCELLED},
     System::{
@@ -307,12 +308,10 @@ pub(crate) fn launch_elevated(exe: &Path, arguments: &str) -> Result<u32, String
     Ok(code)
 }
 
-pub(crate) fn program_data() -> Result<PathBuf, String> {
+pub(crate) fn known_folder(folder: &GUID) -> Result<PathBuf, String> {
     let mut raw = ptr::null_mut();
-    if unsafe { SHGetKnownFolderPath(&FOLDERID_ProgramData, 0, ptr::null_mut(), &mut raw) } < 0
-        || raw.is_null()
-    {
-        return Err("chocoMissing".into());
+    if unsafe { SHGetKnownFolderPath(folder, 0, ptr::null_mut(), &mut raw) } < 0 || raw.is_null() {
+        return Err("file".into());
     }
     let path = unsafe {
         let length = (0..)
@@ -323,6 +322,14 @@ pub(crate) fn program_data() -> Result<PathBuf, String> {
         PathBuf::from(path)
     };
     Ok(path)
+}
+
+pub(crate) fn program_data() -> Result<PathBuf, String> {
+    known_folder(&FOLDERID_ProgramData).map_err(|_| "chocoMissing".into())
+}
+
+pub(crate) fn admin() -> bool {
+    unsafe { IsUserAnAdmin() != 0 }
 }
 
 pub(crate) fn handle_worker() {
@@ -404,7 +411,7 @@ fn open_panel(target: &str) -> Result<(), String> {
 #[derive(Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct JobResult {
-    restart_required: bool,
+    pub(crate) restart_required: bool,
 }
 
 fn save_output(log: &mut File, output: &Output) {
@@ -414,13 +421,13 @@ fn save_output(log: &mut File, output: &Output) {
 }
 
 pub(crate) fn run(
-    app: &AppHandle,
+    app: Option<&AppHandle>,
     action: &str,
     entries: &[&crate::CatalogEntry],
 ) -> Result<JobResult, String> {
     let mut outcome = JobResult::default();
     match action {
-        "upgrade" => crate::packages::upgrade_all()?,
+        "upgrade" => outcome.restart_required = crate::packages::upgrade_all()?,
         "deprovision" => {
             let mut log = crate::packages::log_file("store")?;
             let (code, count) = elevate(action, &store_steps(entries))?;
@@ -437,7 +444,7 @@ pub(crate) fn run(
             outcome.restart_required = crate::packages::chocolatey(action, entries)?;
         }
         "uninstall" | "upgrade-selected" | "reinstall" => {
-            crate::packages::run(app, entries, action)?
+            outcome.restart_required = crate::packages::run(app, entries, action)?;
         }
         "apply" | "undo" => {
             let admin = phases(entries, true);
@@ -446,8 +453,21 @@ pub(crate) fn run(
                 let mut log = crate::packages::log_file("windows")?;
                 let mut failed = false;
                 if !admin.is_empty() {
-                    let (code, count) = elevate(action, &admin)?;
-                    let _ = writeln!(log, "{action}: {count} administrator steps, exit {code}");
+                    let code = if app.is_none() {
+                        if !self::admin() {
+                            return Err("deployAdmin".into());
+                        }
+                        let output = execute_powershell(action, &admin)?;
+                        save_output(&mut log, &output);
+                        output.status.code().unwrap_or(1) as u32
+                    } else {
+                        elevate(action, &admin)?.0
+                    };
+                    let _ = writeln!(
+                        log,
+                        "{action}: {} administrator steps, exit {code}",
+                        admin.len()
+                    );
                     for step in &admin {
                         let _ = writeln!(log, "{}", step.id);
                     }
@@ -479,7 +499,7 @@ pub(crate) fn run(
                 .copied()
                 .filter(|entry| entry.section == "apps")
                 .collect();
-            crate::packages::run(app, &apps, "install")?;
+            outcome.restart_required |= crate::packages::run(app, &apps, "install")?;
         }
         _ => return Err("selection".into()),
     }
@@ -561,6 +581,48 @@ pub(crate) fn setup_registry_commands(ids: &[String]) -> Result<Vec<String>, Str
                 .collect::<Vec<_>>()
         })
         .collect()
+}
+
+#[derive(Default, Serialize)]
+pub(crate) struct OfflineSettings {
+    packages: Vec<String>,
+    features: Vec<String>,
+    registry: Vec<RegistryChange>,
+}
+
+pub(crate) fn offline_settings(ids: &[String]) -> Result<OfflineSettings, String> {
+    if ids.is_empty() {
+        return Ok(OfflineSettings::default());
+    }
+    let mut result = OfflineSettings::default();
+    for entry in validate(ids, "apply")? {
+        let settings = &entry.settings;
+        if let Some(package) = &settings.package {
+            result.packages.push(package.clone());
+        } else if !settings.features.is_empty() {
+            for feature in &settings.features {
+                if !result.features.contains(feature) {
+                    result.features.push(feature.clone());
+                }
+            }
+        } else if !entry.local_only
+            && settings.operation.is_none()
+            && settings.services.is_empty()
+            && !settings.registry.is_empty()
+            && settings.registry.iter().all(|change| {
+                current_user(change)
+                    || change
+                        .path
+                        .to_ascii_uppercase()
+                        .starts_with("HKLM:\\SOFTWARE\\")
+            })
+        {
+            result.registry.extend_from_slice(&settings.registry);
+        } else {
+            return Err("selection".into());
+        }
+    }
+    Ok(result)
 }
 
 #[cfg(test)]

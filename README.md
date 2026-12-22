@@ -27,11 +27,27 @@ npm run tauri -- dev
 
 Open **Tools → Windows setup media** to export `autounattend.xml` or add it to Microsoft x64 Windows installation media. Select a language available in the image, and optionally provide a computer name, time zone, image index and selected current-user tweaks. Windows applies the included tweaks during the first administrator sign-in.
 
-ISO output requires the Windows ADK Deployment Tools. USB output targets an empty, already prepared GPT USB drive with a FAT32 volume. Nuse checks the destination before copying and splits a large `install.wim` when possible. The source ISO provides the boot files and Secure Boot signatures. Use a fresh file path for XML or ISO output.
+Nuse uses the Windows Image Mastering API to write BIOS and UEFI boot entries from the source ISO. USB output targets an empty, already prepared GPT USB drive with a FAT32 volume. Nuse checks the destination before copying and splits a large `install.wim` when possible. The source ISO provides the boot files and Secure Boot signatures. Use a fresh file path for XML or ISO output.
+
+## Offline Windows image servicing
+
+Open **Tools → Service Windows image** and enter the path to an `install.wim` or `install.esd` and its source index. Choose a new WIM or ESD output. Nuse exports the selected edition as index 1, mounts the copy with DISM, and discards changes if a servicing step fails. The source stays untouched.
+
+You can add signed INF drivers, export and include third-party drivers from the current PC, add CAB or MSU update packages in the order entered, and clean superseded components. Compatible catalog selections can remove provisioned Store apps from the image, enable optional features, and change registry values in the mounted SOFTWARE and default-user hives. Applicability depends on the source edition and Windows DISM version. Review the inputs and selection before approving the Windows administrator prompt.
+
+To build an ISO or USB with the serviced installation image, enter it as the optional image in **Windows setup media**. Leave the edition index blank or use index 1 for a single-edition export.
+
+## Unattended deployment
+
+Load or build a selection, then open **Configurations → Unattended deployment**. Enter a plan name using lowercase letters, numbers and dashes. Review the items and approve the plan locally in the Windows account that will run it. Plans store catalog IDs, are protected for that account and Nuse version, and can be revoked from the same screen.
+
+Run the installed `nuse.exe --check-deployment baseline` to validate an approved plan or `nuse.exe --deploy baseline` to apply it without an application prompt. Run machine-wide plans from a process that already has administrator rights. Current-user settings apply to the account that runs the command. In PowerShell, use `Start-Process -Wait -PassThru` to collect the GUI executable's exit code. Code 0 indicates success, 3010 requests a restart, and 1 indicates failure. Activity logs are in the Nuse logs folder.
+
+An imported configuration can populate the review screen. Deployment runs only a plan approved on that Windows account.
 
 ## Feature compatibility
 
-`FEATURES.txt` describes the reference utilities and their feature sets. Nuse implements the workflows documented above. Coverage still excludes the full Winhance settings catalog, OEM cleanup, offline driver and update injection, DISM image customization, raw USB partitioning, alternate-user and Sysprep targeting, and silent deployment. The O&O entry opens the publisher's download page. Nuse keeps Windows hardware, disk encryption and authentication protections in place.
+`FEATURES.txt` describes the reference utilities and their feature sets. Nuse implements the workflows documented above. Optimize and Customize coverage includes Windows privacy and notifications, Spotlight, Paint and Recall policies, Explorer, the Start menu, taskbar, virtual desktops, power, sound and accessibility. These settings use independently authored entries and Windows policy definitions. The full Winhance catalog, OEM cleanup, automatic USB partitioning, alternate-user and Sysprep targeting, and cross-account silent deployment still have gaps. The O&O entry opens the publisher's download page. Nuse keeps Windows hardware, disk encryption and authentication protections in place.
 
 Nuse's checked-in catalog retains compatible IDs and data derived from the MIT-licensed WinUtil catalog. The original vendored source and license remain reference material under `vendor/winutil`. The build and the app use `catalog/windows.json` and Nuse's own execution code. The installer includes the catalog's MIT attribution.
 

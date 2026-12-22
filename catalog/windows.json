@@ -5044,6 +5044,1326 @@
           "default": "<RemoveEntry>"
         }
       ]
+    },
+    {
+      "id": "nusePolicyDisableWindowsSpotlightFeatures",
+      "section": "tweaks",
+      "title": "Turn off Windows Spotlight",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsSpotlightFeatures",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableThirdPartySuggestions",
+      "section": "tweaks",
+      "title": "Turn off third-party suggestions in Spotlight",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableThirdPartySuggestions",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableSpotlightCollectionOnDesktop",
+      "section": "tweaks",
+      "title": "Turn off Spotlight desktop wallpaper",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableSpotlightCollectionOnDesktop",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableWindowsSpotlightOnActionCenter",
+      "section": "tweaks",
+      "title": "Hide Spotlight suggestions in Action Center",
+      "category": "Notifications",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsSpotlightOnActionCenter",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableWindowsSpotlightOnSettings",
+      "section": "tweaks",
+      "title": "Hide Spotlight suggestions in Settings",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsSpotlightOnSettings",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableWindowsSpotlightWindowsWelcomeExperience",
+      "section": "tweaks",
+      "title": "Hide Windows welcome tips",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsSpotlightWindowsWelcomeExperience",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableCloudOptimizedContent",
+      "section": "tweaks",
+      "title": "Turn off cloud-optimized suggestions",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableConsumerAccountStateContent",
+      "section": "tweaks",
+      "title": "Hide Microsoft account promotional content",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableConsumerAccountStateContent",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableGetStarted",
+      "section": "tweaks",
+      "title": "Hide the Get Started experience",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableGetStarted",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableCopilotPinScreen",
+      "section": "tweaks",
+      "title": "Hide the prompt to pin Copilot",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCopilotPinScreen",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableGraphRecentItems",
+      "section": "tweaks",
+      "title": "Hide Microsoft 365 recent files in Explorer",
+      "category": "File Explorer",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableGraphRecentItems",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableFileExplorerPrelaunch",
+      "section": "tweaks",
+      "title": "Turn off File Explorer preloading",
+      "category": "File Explorer",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableFileExplorerPrelaunch",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyTurnOffSPIAnimations",
+      "section": "tweaks",
+      "title": "Turn off Windows animations policy",
+      "category": "Accessibility",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "TurnOffSPIAnimations",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoStartMenuDownload",
+      "section": "tweaks",
+      "title": "Hide Downloads in the Start menu",
+      "category": "Start menu",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "NoStartMenuDownloads",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoUninstallFromStart",
+      "section": "tweaks",
+      "title": "Hide Uninstall in the Start menu",
+      "category": "Start menu",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "NoUninstallFromStart",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyShowRunInStartMenu",
+      "section": "tweaks",
+      "title": "Show Run in the Start menu",
+      "category": "Start menu",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "ForceRunOnStartMenu",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyHideCategoryView",
+      "section": "tweaks",
+      "title": "Hide the category view in Start",
+      "category": "Start menu",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "HideCategoryView",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyHideUserInformation",
+      "section": "tweaks",
+      "title": "Hide account information in Start",
+      "category": "Start menu",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "HideUserInformation",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyTaskbarNoThumbnail",
+      "section": "tweaks",
+      "title": "Turn off taskbar thumbnails",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "TaskbarNoThumbnail",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoSystraySystemPromotion",
+      "section": "tweaks",
+      "title": "Stop promoting icons to the notification area",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "NoSystraySystemPromotion",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoPinningStoreToTaskbar",
+      "section": "tweaks",
+      "title": "Turn off Store pinning to the taskbar",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "NoPinningStoreToTaskbar",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyTurnOffAbbreviatedDateTimeFormat",
+      "section": "tweaks",
+      "title": "Show full date and time on taskbar",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "TurnOffAbbreviatedDateTimeFormat",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyConfigureTaskbarCalendar",
+      "section": "tweaks",
+      "title": "Turn off the taskbar calendar",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Settings",
+          "name": "AllowConfigureTaskbarCalendar",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoLockScreenToastNotification",
+      "section": "tweaks",
+      "title": "Hide notifications on the lock screen",
+      "category": "Notifications",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "NoToastApplicationNotificationOnLockScreen",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyNoNotificationMirroring",
+      "section": "tweaks",
+      "title": "Turn off notification mirroring",
+      "category": "Notifications",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "DisallowNotificationMirroring",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyExpandedToastNotifications",
+      "section": "tweaks",
+      "title": "Show expanded notification banners",
+      "category": "Notifications",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "name": "EnableExpandedToastNotifications",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowSearchHighlights",
+      "section": "tweaks",
+      "title": "Hide search highlights",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "EnableDynamicContentInWSB",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableSearchHistory",
+      "section": "tweaks",
+      "title": "Turn off search history",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchHistory",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowSearchToUseLocation",
+      "section": "tweaks",
+      "title": "Block location access in Windows Search",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowSearchToUseLocation",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyPreventIndexOnBattery",
+      "section": "tweaks",
+      "title": "Pause search indexing on battery",
+      "category": "Power",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "PreventIndexOnBattery",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableRemovableDriveIndexing",
+      "section": "tweaks",
+      "title": "Turn off indexing of removable drives",
+      "category": "File Explorer",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableRemovableDriveIndexing",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyPreventIndexingOutlook",
+      "section": "tweaks",
+      "title": "Turn off Outlook search indexing",
+      "category": "File Explorer",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "PreventIndexingOutlook",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableClickToDo",
+      "section": "tweaks",
+      "title": "Turn off Click to Do",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableClickToDo",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowRecallEnablement",
+      "section": "tweaks",
+      "title": "Prevent Recall from being enabled",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "AllowRecallEnablement",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableImageCreator",
+      "section": "tweaks",
+      "title": "Turn off Image Creator in Paint",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableImageCreator",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableCocreator",
+      "section": "tweaks",
+      "title": "Turn off Cocreator in Paint",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableCocreator",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableGenerativeFill",
+      "section": "tweaks",
+      "title": "Turn off Generative Fill in Paint",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+          "name": "DisableGenerativeFill",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDisableSettingsAgent",
+      "section": "tweaks",
+      "title": "Turn off the AI agent in Settings",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableSettingsAgent",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowRecallExport",
+      "section": "tweaks",
+      "title": "Block Recall snapshot export",
+      "category": "AI privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "AllowRecallExport",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDoNotShowFeedbackNotifications",
+      "section": "tweaks",
+      "title": "Turn off Windows feedback requests",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "DoNotShowFeedbackNotifications",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyWerDisable_1",
+      "section": "tweaks",
+      "title": "Turn off Windows Error Reporting for this account",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "Disabled",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyWerNoSecondLevelData_1",
+      "section": "tweaks",
+      "title": "Limit additional error report data",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "DontSendAdditionalData",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowLinguisticDataCollection",
+      "section": "tweaks",
+      "title": "Block collection of typing data",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\TextInput",
+          "name": "AllowLinguisticDataCollection",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDeviceInstall_GenericDriverSendToWER",
+      "section": "tweaks",
+      "title": "Turn off driver discovery feedback",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\DeviceInstall\\Settings",
+          "name": "DisableSendGenericDriverNotFoundToWER",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDeviceMetadata_PreventDeviceMetadataFromNetwork",
+      "section": "tweaks",
+      "title": "Turn off automatic device metadata downloads",
+      "category": "Privacy",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "type": "DWord",
+          "value": "1",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAllowAutoWindowsUpdateDownloadOverMeteredNetwork",
+      "section": "tweaks",
+      "title": "Turn off update downloads on metered networks",
+      "category": "Windows Update",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "AllowAutoWindowsUpdateDownloadOverMeteredNetwork",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyFeaturedSoftwareNotification_Title",
+      "section": "tweaks",
+      "title": "Turn off featured software promotions",
+      "category": "Windows Update",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "EnableFeaturedSoftware",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyAutoRestartNotificationDisable",
+      "section": "tweaks",
+      "title": "Keep restart notifications enabled",
+      "category": "Windows Update",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "SetAutoRestartNotificationDisable",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyEnableDesktopSlideShowDC",
+      "section": "tweaks",
+      "title": "Pause desktop slideshows on battery",
+      "category": "Power",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\309dce9b-bef4-4119-9921-a851fb12f0f4",
+          "name": "DCSettingIndex",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyACConnectivityInStandby_2",
+      "section": "tweaks",
+      "title": "Turn off standby networking on AC power",
+      "category": "Power",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+          "name": "ACSettingIndex",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nusePolicyDCConnectivityInStandby_2",
+      "section": "tweaks",
+      "title": "Turn off standby networking on battery",
+      "category": "Power",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\Software\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+          "name": "DCSettingIndex",
+          "type": "DWord",
+          "value": "0",
+          "default": "<RemoveEntry>"
+        }
+      ]
+    },
+    {
+      "id": "nuseLightWindows",
+      "section": "tweaks",
+      "title": "Use light mode in Windows",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "value": "1",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "shellTheme"
+    },
+    {
+      "id": "nuseLightApps",
+      "section": "tweaks",
+      "title": "Use light mode in apps",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "value": "1",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "appTheme"
+    },
+    {
+      "id": "nuseDarkWindows",
+      "section": "tweaks",
+      "title": "Use dark mode in Windows",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "shellTheme"
+    },
+    {
+      "id": "nuseDarkApps",
+      "section": "tweaks",
+      "title": "Use dark mode in apps",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "appTheme"
+    },
+    {
+      "id": "nuseDockCurrentDesktop",
+      "section": "tweaks",
+      "title": "Show only windows from this desktop on the taskbar",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "VirtualDesktopTaskbarFilter",
+          "value": "1",
+          "default": "0",
+          "type": "DWord"
+        }
+      ],
+      "choice": "vdTaskbar"
+    },
+    {
+      "id": "nuseDockAllDesktops",
+      "section": "tweaks",
+      "title": "Show windows from every desktop on the taskbar",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "VirtualDesktopTaskbarFilter",
+          "value": "0",
+          "default": "0",
+          "type": "DWord"
+        }
+      ],
+      "choice": "vdTaskbar"
+    },
+    {
+      "id": "nuseAltTabCurrentDesktop",
+      "section": "tweaks",
+      "title": "Limit Alt+Tab to the current desktop",
+      "category": "Multitasking",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "VirtualDesktopAltTabFilter",
+          "value": "1",
+          "default": "0",
+          "type": "DWord"
+        }
+      ],
+      "choice": "vdAlttab"
+    },
+    {
+      "id": "nuseAltTabAllDesktops",
+      "section": "tweaks",
+      "title": "Show all desktops in Alt+Tab",
+      "category": "Multitasking",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "VirtualDesktopAltTabFilter",
+          "value": "0",
+          "default": "0",
+          "type": "DWord"
+        }
+      ],
+      "choice": "vdAlttab"
+    },
+    {
+      "id": "nuseFileExtensionsHidden",
+      "section": "tweaks",
+      "title": "Hide known file extensions",
+      "category": "File Explorer",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "value": "1",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "fileExtensions"
+    },
+    {
+      "id": "nuseTaskbarAnimationsOff",
+      "section": "tweaks",
+      "title": "Turn off taskbar animations",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ]
+    },
+    {
+      "id": "nuseWindowOutline",
+      "section": "tweaks",
+      "title": "Show window contents while dragging",
+      "category": "Accessibility",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "DragFullWindows",
+          "value": "1",
+          "default": "1",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "id": "nuseFastMenus",
+      "section": "tweaks",
+      "title": "Use a 100 ms menu delay",
+      "category": "Accessibility",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "value": "100",
+          "default": "400",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "id": "nuseDisableNarratorDucking",
+      "section": "tweaks",
+      "title": "Keep other sounds at full volume with Narrator",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Narrator\\NoRoam",
+          "name": "DuckAudio",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ]
+    },
+    {
+      "id": "nuseDuckingOff",
+      "section": "tweaks",
+      "title": "Keep volume during communications",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "value": "3",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "ducking"
+    },
+    {
+      "id": "nuseDuckingMute",
+      "section": "tweaks",
+      "title": "Mute other sounds during communications",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "ducking"
+    },
+    {
+      "id": "nuseDuckingHalf",
+      "section": "tweaks",
+      "title": "Reduce other sounds by 50% during calls",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "value": "2",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "ducking"
+    },
+    {
+      "id": "nuseDuckingEighty",
+      "section": "tweaks",
+      "title": "Reduce other sounds by 80% during calls",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Multimedia\\Audio",
+          "name": "UserDuckingPreference",
+          "value": "1",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "ducking"
+    },
+    {
+      "id": "nuseHideStartupSound",
+      "section": "tweaks",
+      "title": "Turn off the Windows startup sound",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+          "name": "DisableStartupSound",
+          "value": "1",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "startupSound"
+    },
+    {
+      "id": "nusePlayStartupSound",
+      "section": "tweaks",
+      "title": "Turn on the Windows startup sound",
+      "category": "Sound",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+          "name": "DisableStartupSound",
+          "value": "0",
+          "default": "1",
+          "type": "DWord"
+        }
+      ],
+      "choice": "startupSound"
+    },
+    {
+      "id": "nuseDefaultPrinterManual",
+      "section": "tweaks",
+      "title": "Choose the default printer manually",
+      "category": "Desktop",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+          "name": "LegacyDefaultPrinterMode",
+          "value": "1",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ]
+    },
+    {
+      "id": "nuseShowSeconds",
+      "section": "tweaks",
+      "title": "Show seconds in the taskbar clock",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSecondsInSystemClock",
+          "value": "1",
+          "default": "0",
+          "type": "DWord"
+        }
+      ]
+    },
+    {
+      "id": "nuseTaskbarCombine_main_always",
+      "section": "tweaks",
+      "title": "Main taskbar · Always combine",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarGlomLevel",
+          "value": "0",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_main"
+    },
+    {
+      "id": "nuseTaskbarCombine_main_full",
+      "section": "tweaks",
+      "title": "Main taskbar · Combine when full",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarGlomLevel",
+          "value": "1",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_main"
+    },
+    {
+      "id": "nuseTaskbarCombine_main_never",
+      "section": "tweaks",
+      "title": "Main taskbar · Never combine",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarGlomLevel",
+          "value": "2",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_main"
+    },
+    {
+      "id": "nuseTaskbarCombine_secondary_always",
+      "section": "tweaks",
+      "title": "Secondary taskbars · Always combine",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarGlomLevel",
+          "value": "0",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_secondary"
+    },
+    {
+      "id": "nuseTaskbarCombine_secondary_full",
+      "section": "tweaks",
+      "title": "Secondary taskbars · Combine when full",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarGlomLevel",
+          "value": "1",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_secondary"
+    },
+    {
+      "id": "nuseTaskbarCombine_secondary_never",
+      "section": "tweaks",
+      "title": "Secondary taskbars · Never combine",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarGlomLevel",
+          "value": "2",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarCombine_secondary"
+    },
+    {
+      "id": "nuseTaskbarDisplay_all",
+      "section": "tweaks",
+      "title": "Show taskbar buttons on all displays",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarMode",
+          "value": "0",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarDisplay"
+    },
+    {
+      "id": "nuseTaskbarDisplay_main",
+      "section": "tweaks",
+      "title": "Show buttons on the main and active taskbars",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarMode",
+          "value": "1",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarDisplay"
+    },
+    {
+      "id": "nuseTaskbarDisplay_active",
+      "section": "tweaks",
+      "title": "Show buttons on the active display only",
+      "category": "Taskbar",
+      "kind": "Selection",
+      "registry": [
+        {
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "MMTaskbarMode",
+          "value": "2",
+          "default": "<RemoveEntry>",
+          "type": "DWord"
+        }
+      ],
+      "choice": "taskbarDisplay"
     }
   ],
   "presets": {
