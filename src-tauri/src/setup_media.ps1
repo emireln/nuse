@@ -4,15 +4,6 @@ $ErrorActionPreference = 'Stop'
 $system = [Environment]::SystemDirectory
 $mounted = $false
 
-function Get-UsbVolume([char]$Letter) {
-    $partition = Get-Partition -DriveLetter $Letter -ErrorAction SilentlyContinue
-    if (!$partition -or $partition.IsBoot -or $partition.IsSystem -or $partition.IsReadOnly) { return }
-    $disk = Get-Disk -Number $partition.DiskNumber
-    if ($disk.BusType -ne 'USB' -or $disk.PartitionStyle -ne 'GPT' -or $disk.IsBoot -or $disk.IsSystem -or $disk.IsReadOnly) { return }
-    $volume = Get-Volume -DriveLetter $Letter
-    if ($volume.FileSystem -eq 'FAT32') { $volume }
-}
-
 function Split-SetupWim([string]$Source, [string]$Destination, [string]$Scratch) {
     Add-Type -TypeDefinition @'
 using System;

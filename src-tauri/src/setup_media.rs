@@ -232,7 +232,8 @@ pub(crate) async fn build_setup_media(
         });
         // Serialize paths as JSON data. PowerShell never interprets them as source.
         let script = format!(
-            "$data = ConvertFrom-Json @'\n{data}\n'@\n{}",
+            "$data = ConvertFrom-Json @'\n{data}\n'@\n{}\n{}",
+            include_str!("setup_usb_target.ps1"),
             include_str!("setup_media.ps1")
         );
         let mut log = crate::packages::log_file("setup_media")?;
@@ -284,6 +285,38 @@ mod tests {
         assert!(answer_file(&options).is_err());
         assert!(local_path(r"\\host\share\input.iso", "iso").is_err());
         assert!(local_path(r"C:\images\setup.iso", "iso").is_ok());
+    }
+
+    #[test]
+    fn usb_target_requires_a_fat32_basic_data_partition() {
+        let probe = format!(
+            "{}\n{}",
+            include_str!("setup_usb_target.ps1"),
+            r#"
+            $ErrorActionPreference = 'Stop'
+            function Get-Partition($DriveLetter) {
+                @{ DiskNumber = 2; GptType = $type }
+            }
+            function Get-Disk($Number) {
+                @{ BusType = 'USB'; PartitionStyle = 'GPT' }
+            }
+            function Get-Volume($DriveLetter) {
+                @{ FileSystem = 'FAT32'; UniqueId = 'test' }
+            }
+            $type = '{C12A7328-F81F-11D2-BA4B-00A0C93EC93B}'
+            if (Get-UsbVolume 'E') { exit 1 }
+            $type = 'EBD0A0A2-B9E5-4433-87C0-68B6B72699C7'
+            if ((Get-UsbVolume 'E').UniqueId -ne 'test') { exit 2 }
+            exit 0
+            "#
+        );
+        let output = crate::windows_jobs::powershell_script(&probe).unwrap();
+        assert!(
+            output.status.success(),
+            "{:?} {}",
+            output.status.code(),
+            String::from_utf8_lossy(&output.stderr)
+        );
     }
 
     #[test]

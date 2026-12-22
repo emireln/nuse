@@ -27,7 +27,7 @@ npm run tauri -- dev
 
 Open **Tools → Windows setup media** to export `autounattend.xml` or add it to Microsoft x64 Windows installation media. Select a language available in the image, and optionally provide a computer name, time zone, image index and selected current-user tweaks. Windows applies the included tweaks during the first administrator sign-in.
 
-Nuse uses the Windows Image Mastering API to write BIOS and UEFI boot entries from the source ISO. USB output targets an empty, already prepared GPT USB drive with a FAT32 volume. Nuse checks the destination before copying and splits a large `install.wim` when possible. The source ISO provides the boot files and Secure Boot signatures. Use a fresh file path for XML or ISO output.
+Nuse uses the Windows Image Mastering API to write BIOS and UEFI boot entries from the source ISO. USB output uses an empty FAT32 data volume on an already prepared GPT USB drive. Nuse checks the destination before copying and splits a large `install.wim` when possible. The source ISO provides the boot files and Secure Boot signatures. Use a fresh file path for XML or ISO output.
 
 ## Offline Windows image servicing
 

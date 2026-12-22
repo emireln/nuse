@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.1.19",
+    "date": "2026-12-21",
+    "items": [
+      {
+        "en": "Windows setup media now checks that USB destinations use a FAT32 data partition that Windows Setup can find after booting.",
+        "pt": "A criação de mídia agora verifica se a unidade USB tem uma partição de dados FAT32 que o instalador do Windows consegue encontrar após a inicialização."
+      }
+    ]
+  },
+  {
     "version": "0.1.18",
     "date": "2026-12-21",
     "items": [
