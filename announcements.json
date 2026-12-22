@@ -1,16 +1,6 @@
 [
   {
-    "version": "0.1.19",
-    "date": "2026-12-21",
-    "items": [
-      {
-        "en": "Windows setup media now checks that USB destinations use a FAT32 data partition that Windows Setup can find after booting.",
-        "pt": "A criação de mídia agora verifica se a unidade USB tem uma partição de dados FAT32 que o instalador do Windows consegue encontrar após a inicialização."
-      }
-    ]
-  },
-  {
-    "version": "0.1.18",
+    "version": "0.1.20",
     "date": "2026-12-21",
     "items": [
       {
@@ -24,6 +14,10 @@
       {
         "en": "Approve a deployment plan once and run it later without a prompt. Nuse also creates BIOS and UEFI bootable ISOs with Windows’ built-in tools.",
         "pt": "Aprove um plano de implantação e execute-o depois sem confirmação. O Nuse também cria ISOs inicializáveis por BIOS e UEFI com os recursos do próprio Windows."
+      },
+      {
+        "en": "Windows setup media checks for a FAT32 data partition that Windows Setup can find after booting.",
+        "pt": "A criação de mídia verifica se a unidade USB tem uma partição de dados FAT32 que o instalador do Windows consegue encontrar após a inicialização."
       }
     ]
   },

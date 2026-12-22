@@ -72,7 +72,13 @@ jobs:
           $principal = [Security.Principal.WindowsPrincipal]::new($identity)
           if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
             cargo test --locked --release --manifest-path src-tauri/Cargo.toml services_a_disposable_wim_image -- --ignored
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($LASTEXITCODE -ne 0) {
+              $exitCode = $LASTEXITCODE
+              Get-ChildItem -LiteralPath "$env:LOCALAPPDATA\Nuse\logs" -Filter 'nuse_offline_image_*.log' -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTime -Descending | Select-Object -First 1 |
+                ForEach-Object { Get-Content -LiteralPath $_.FullName }
+              exit $exitCode
+            }
           } else {
             Write-Warning 'The runner is not elevated. Skipped the disposable-image DISM test.'
           }

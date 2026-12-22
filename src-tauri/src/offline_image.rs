@@ -149,6 +149,9 @@ fn accept(
     loop {
         match listener.accept() {
             Ok((mut client, _)) => {
+                // Winsock inherits the listener's nonblocking mode. DISM may
+                // take several minutes between the greeting and image data.
+                client.set_nonblocking(false).map_err(|_| "offlineFailed")?;
                 client
                     .set_read_timeout(Some(Duration::from_secs(3)))
                     .map_err(|_| "offlineFailed")?;
@@ -264,6 +267,31 @@ mod tests {
         assert!(crate::windows_jobs::offline_settings(&["WPFFeaturewsl".into()]).is_ok());
         assert!(crate::windows_jobs::offline_settings(&["WPFTweaksRestorePoint".into()]).is_err());
         assert!(crate::windows_jobs::offline_settings(&["WPFInstall7zip".into()]).is_err());
+    }
+
+    #[test]
+    fn image_connection_waits_for_the_worker_after_the_greeting() {
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        listener.set_nonblocking(true).unwrap();
+        let endpoint = listener.local_addr().unwrap();
+        let key = "100010001000100010001000100010001000100010001000";
+        let (send_acknowledgement, wait_for_acknowledgement) = std::sync::mpsc::channel();
+        let worker = thread::spawn(move || {
+            let mut stream = TcpStream::connect(endpoint).unwrap();
+            stream.write_all(key.as_bytes()).unwrap();
+            wait_for_acknowledgement
+                .recv_timeout(Duration::from_secs(5))
+                .unwrap();
+            thread::sleep(Duration::from_millis(100));
+            stream.write_all(b"image").unwrap();
+            Ok(0)
+        });
+        let mut stream = accept(&listener, key, &worker).unwrap().unwrap();
+        send_acknowledgement.send(()).unwrap();
+        let mut bytes = [0; 5];
+        stream.read_exact(&mut bytes).unwrap();
+        assert_eq!(&bytes, b"image");
+        assert_eq!(worker.join().unwrap().unwrap(), 0);
     }
 
     #[test]
